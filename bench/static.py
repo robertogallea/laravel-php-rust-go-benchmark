@@ -150,3 +150,62 @@ def measure_cold_start(variant: str, profile: str, h, lock, *, get=http_get_stat
                 "anon_bytes": parse_cgroup_anon(stat.stdout) if stat.returncode == 0 else None}
     finally:
         h.runner(["docker", "rm", "-f", name])
+
+
+def collect_runs(variants, profiles, reps: int, measure, *, conditions) -> list[dict]:
+    """Every (variant, profile) once per repetition, repetition by repetition, so slow drift on the machine
+    touches all of them alike. `measure(variant, profile, rep)` returns a dict; the conditions snapshot is
+    attached to each run."""
+    runs = []
+    for rep in range(1, reps + 1):
+        for variant in variants:
+            for profile in profiles:
+                runs.append({"variant": variant, "profile": profile, "rep": rep,
+                             **measure(variant, profile, rep), "conditions": conditions()})
+    return runs
+
+
+def summarize_runs(runs: list[dict], fields: list[str]) -> list[dict]:
+    groups: dict = {}
+    for r in runs:
+        groups.setdefault((r["variant"], r["profile"]), []).append(r)
+    rows = []
+    for (variant, profile), group in groups.items():
+        row = {"variant": variant, "profile": profile}
+        for f in fields:
+            values = [r[f] for r in group if r.get(f) is not None]
+            row[f] = summarize(values) if values else None
+        rows.append(row)
+    return rows
+
+
+def _mb(n) -> str:
+    return "-" if n is None else f"{n / 1e6:.1f} MB"
+
+
+def _mib(cell) -> str:
+    return "-" if cell is None else f"{cell['median'] / 1024 ** 2:.1f} MiB"
+
+
+def _s(cell) -> str:
+    return "-" if cell is None else f"{cell['median']:.2f} s"
+
+
+def _minutes(cell) -> str:
+    total = round(cell["median"])
+    return f"{total // 60} min {total % 60} s" if total >= 60 else f"{total} s"
+
+
+def render_tables(images, cold, build) -> str:
+    out = ["| Variant | Stored size | gzip of docker save | Added over its base |", "|---|---|---|---|"]
+    for i in images:
+        out.append(f"| {i['variant']} | {_mb(i['size_bytes'])} | {_mb(i['compressed_bytes'])} | {_mb(i['added_bytes'])} |")
+    out += ["", "| Variant | Profile | First 200 on /up | First 200 on / | Idle memory (docker stats) | Idle anon memory |",
+            "|---|---|---|---|---|---|"]
+    for c in cold:
+        out.append(f"| {c['variant']} | {c['profile']} | {_s(c['up_s'])} | {_s(c['home_s'])} | "
+                   f"{_mib(c['memory_bytes'])} | {_mib(c['anon_bytes'])} |")
+    out += ["", "| Variant | Clean build |", "|---|---|"]
+    for b in build:
+        out.append(f"| {b['variant']} | {_minutes(b['seconds'])} |")
+    return "\n".join(out) + "\n"

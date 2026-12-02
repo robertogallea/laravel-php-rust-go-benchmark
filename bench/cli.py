@@ -13,6 +13,8 @@ from .workloads import WORKLOADS, ready_workloads
 
 RAW_DIR = ROOT / "results" / "raw"
 FIGURES_DIR = ROOT / "figures"
+STATIC_DIR = ROOT / "results" / "static"
+RUST_APP_CRATE = "codice-fiscale-studio"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -52,6 +54,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     v = sub.add_parser("verify", help="check opcache/JIT/caches inside a running php-fpm-tuned container")
     v.add_argument("--container", required=True)
+
+    m = sub.add_parser("machine", help="record the machine specs and tool versions into results/machine.json")
+    m.add_argument("--out", type=Path, default=ROOT / "results" / "machine.json")
+
+    st = sub.add_parser("static", help="non-load metrics: image size, cold start, idle memory, clean build time")
+    st.add_argument("what", choices=["images", "coldstart", "build", "report"])
+    st.add_argument("--variants", nargs="+", choices=list(VARIANTS))
+    st.add_argument("--profiles", nargs="+", choices=list(PROFILES), help="coldstart only")
+    st.add_argument("--runs", type=int, default=PROTOCOL.runs)
+    st.add_argument("--cpuset", default=None, help="pin the containers to these CPUs (coldstart); builds are not pinned")
+    st.add_argument("--port", type=int, default=18300, help="host port for the container")
+    st.add_argument("--prefix", default="bench-static", help="container name prefix")
+    st.add_argument("--out", type=Path, default=STATIC_DIR)
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -103,6 +118,60 @@ def parity_command(args, harness: Harness, lock: Lock) -> int:
         print("MISMATCH", m)
     print("parity:", "FAILED" if mismatches else "ok", "->", args.out)
     return 1 if mismatches else 0
+
+
+def write_json(path: Path, doc: dict) -> Path:
+    import json
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=1) + "\n")
+    return path
+
+
+def static_images(variants, lock: Lock, runner) -> list[dict]:
+    from .static import measure_image
+
+    return [{"variant": v, **measure_image(v, lock, runner)} for v in variants]
+
+
+def static_command(args, lock: Lock) -> int:
+    import json
+    import time
+
+    from . import static
+    from .machine import conditions
+    from .variants import get_variant
+
+    variants = args.variants or list(VARIANTS)
+    out = args.out
+    if args.what == "report":
+        load = lambda name: json.loads((out / f"{name}.json").read_text())
+        print(static.render_tables(load("images")["images"], load("coldstart")["summary"], load("build")["summary"]))
+        return 0
+    now = lambda: conditions(subprocess_runner)
+    if args.what == "images":
+        doc = {"kind": "images", "conditions": now(), "images": static_images(variants, lock, subprocess_runner)}
+    elif args.what == "coldstart":
+        profiles = args.profiles or list(PROFILES)
+        harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset)
+        runs = static.collect_runs(variants, profiles, args.runs,
+                                   lambda v, p, rep: static.measure_cold_start(v, p, harness, lock), conditions=now)
+        doc = {"kind": "coldstart", "cpuset": args.cpuset, "protocol": "docker run -> first 200 on /up, then on /",
+               "runs": runs,
+               "summary": static.summarize_runs(runs, ["up_s", "home_s", "memory_bytes", "anon_bytes"])}
+    else:
+        def measure(v, _profile, rep):
+            r = static.time_build(v, lock, subprocess_runner, clock=time.monotonic, rep=rep,
+                                  app_crate=RUST_APP_CRATE if get_variant(v).source == "rust-showcase" else None)
+            split = r.pop("rust_split")
+            return {**r, "before_app_crate_s": split and split["before_app_crate_s"],
+                    "app_crate_s": split and split["app_crate_s"]}
+
+        runs = static.collect_runs(variants, [None], args.runs, measure, conditions=now)
+        doc = {"kind": "build", "method": "docker build --no-cache --progress=plain (no --pull), throwaway tag", "runs": runs,
+               "summary": static.summarize_runs(runs, ["seconds", "before_app_crate_s", "app_crate_s"])}
+    print("wrote", write_json(out / f"{args.what}.json", doc))
+    return 0
 
 
 def _lock() -> Lock:
@@ -166,6 +235,12 @@ def main(argv=None) -> int:
         for line in found:
             print("PROBLEM:", line)
         return 1 if found else 0
+    elif args.command == "machine":
+        from .machine import collect_machine
+
+        print("wrote", write_json(args.out, collect_machine(subprocess_runner)))
+    elif args.command == "static":
+        return static_command(args, _lock())
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records
