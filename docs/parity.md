@@ -31,7 +31,7 @@ A 20 second run at 50 connections ended with 200 as the only status code in both
 | `/people` | 9,283 B | 18,432 B |
 | calculate | 10,810 B | 30,374 B |
 
-Neither app compresses these responses for oha, so the sizes are raw HTML.
+The sizes are raw HTML. oha asks for compressed bodies by default and FrankenPHP's Caddy then answers with zstd (the home page shrank from 50.7 KB to 7.5 KB), while nginx and the Rust server send plain bodies. The load runs therefore send `Accept-Encoding: identity` on every request in every variant.
 The calculate sizes depend on the protocol.
 The Rust htmx request returns only the result panel.
 The same POST without the htmx header returns the whole page (30,081 B).

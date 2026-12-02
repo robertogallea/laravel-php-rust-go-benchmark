@@ -1,6 +1,8 @@
 # Variants
 
-All PHP variants build from the same pinned PHP showcase commit (`ba601b0`) on `php:8.4-fpm-alpine` (PHP 8.4.24, nginx 1.30). The application files, vendor packages and database are identical.
+All PHP variants build from the same pinned PHP showcase commit (`ba601b0`). The FPM variants run on `php:8.4.28-fpm-alpine` (PHP 8.4.28 NTS, nginx 1.30) and Octane on FrankenPHP 1.14.0 (PHP 8.4.28 ZTS). The application files, vendor packages and database are identical.
+
+The showcase's Dockerfile says `FROM php:8.4-fpm-alpine`, a moving tag; the copy on this machine was PHP 8.4.24 when tickets 04 and 07 were measured, while Octane's base was 8.4.28 and the live site reports 8.4.28. `bench build` now passes `--build-context php:8.4-fpm-alpine=docker-image://php:8.4.28-fpm-alpine`, which replaces that base image without editing the showcase. Both FPM images were rebuilt on 2026-12-02 and report PHP 8.4.28 (`docker run --rm --entrypoint php IMAGE -v`). The non-load metrics in `docs/non-load-metrics.md` were measured on the 8.4.24 images; sizes and start times are unlikely to move with a patch release.
 
 ## php-fpm-deployed
 
@@ -90,7 +92,7 @@ JIT A/B on the tuned image (`cpu1`, c10, `/`, two alternating pairs): 96 and 97 
 
 ### Verification
 
-`bench verify --container <name>` reads `/__bench/status` from inside the running container and fails on any missing piece. Output of a `cpu1` container started by the harness's own `docker run` arguments: PHP 8.4.24 `fpm-fcgi`; `opcache_enabled: true`; `validate_timestamps: false`; `jit_enabled: true`, `jit_on: true`, `opcache.jit=tracing`, `jit_buffer_size` 134217712 (128 MB); `zend.assertions=-1`; `classmap_authoritative: true`; config, routes and events caches present; 687 compiled views; `SESSION_DRIVER=file`, `CACHE_STORE=file`. `/`, `/people` and the decode request all answer 200 (50,721, 18,432 and 58,011 bytes), `/people` lists the three seeded codes and decode renders MILANO and 1985-04-12.
+`bench verify --container <name>` reads `/__bench/status` from inside the running container and fails on any missing piece. Output of a `cpu1` container started by the harness's own `docker run` arguments: PHP 8.4.24 `fpm-fcgi` (before the 8.4.28 pin); `opcache_enabled: true`; `validate_timestamps: false`; `jit_enabled: true`, `jit_on: true`, `opcache.jit=tracing`, `jit_buffer_size` 134217712 (128 MB); `zend.assertions=-1`; `classmap_authoritative: true`; config, routes and events caches present; 687 compiled views; `SESSION_DRIVER=file`, `CACHE_STORE=file`. `/`, `/people` and the decode request all answer 200 (50,721, 18,432 and 58,011 bytes), `/people` lists the three seeded codes and decode renders MILANO and 1985-04-12.
 
 ### Rebuilding
 
