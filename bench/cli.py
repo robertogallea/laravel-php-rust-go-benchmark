@@ -44,6 +44,10 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--replays", type=int, default=50, help="times the calculate request is replayed")
     q.add_argument("--out", type=Path, default=ROOT / "results" / "parity.json")
 
+    lk = sub.add_parser("leakcheck", help="check a running variant for request state leaking between clients")
+    lk.add_argument("url", help="base URL, e.g. http://127.0.0.1:38001")
+    lk.add_argument("--samples", type=int, default=20)
+
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
     c.add_argument("--profile", default="cpu1", choices=list(PROFILES))
@@ -140,6 +144,12 @@ def main(argv=None) -> int:
     elif args.command == "parity":
         return parity_command(args, Harness(host_port=args.port, name_prefix=args.prefix, replay_times=args.replays),
                               _lock())
+    elif args.command == "leakcheck":
+        from .leakcheck import check_leaks, check_livewire
+
+        findings = check_leaks(args.url, args.samples) + check_livewire(args.url)
+        print("\n".join(findings) if findings else "no leaks found; livewire ok")
+        return 1 if findings else 0
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records

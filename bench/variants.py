@@ -22,6 +22,9 @@ class Variant:
     build_secrets: dict = field(default_factory=dict)  # secret id -> key into sources.SECRET_PATHS
     env: dict = field(default_factory=dict)
     docker_args: tuple = ()  # extra `docker run` words the image needs outside the app
+    dockerfile: str | None = None  # path relative to the repo root, when the variant is a build overlay
+    build_contexts: dict = field(default_factory=dict)  # named BuildKit contexts: name -> path relative to the repo root
+    profile_env: dict = field(default_factory=dict)  # CPU profile -> extra env (e.g. worker counts)
 
 
 VARIANTS = {
@@ -59,6 +62,31 @@ VARIANTS = {
             "LOG_CHANNEL": "stderr",
             "PORT": "10000",
         },
+    ),
+    # Laravel Octane on FrankenPHP: same PHP 8.4 and revision, Octane added by overlays/php-octane.
+    "php-octane-frankenphp": Variant(
+        name="php-octane-frankenphp",
+        source="php-showcase",
+        port=10000,
+        build_secrets={"composer_auth": "php-showcase"},
+        dockerfile="overlays/php-octane/Dockerfile",
+        build_contexts={"overlay": "overlays/php-octane"},
+        env={
+            "APP_ENV": "production",
+            "APP_DEBUG": "false",
+            "APP_KEY": BENCH_APP_KEY,
+            "DB_CONNECTION": "sqlite",
+            "DB_DATABASE": "/app/database/database.sqlite",
+            "SESSION_DRIVER": "file",
+            "CACHE_STORE": "file",
+            "QUEUE_CONNECTION": "sync",
+            "LOG_CHANNEL": "stderr",
+            "OCTANE_SERVER": "frankenphp",
+            "PORT": "10000",
+        },
+        # One worker per CPU of quota. Measured on the home page, /people and decode (c=10): more workers
+        # than CPUs bought no throughput and cost memory and tail latency (see overlays/php-octane/README.md).
+        profile_env={"free": {"OCTANE_WORKERS": "1"}, "cpu1": {"OCTANE_WORKERS": "1"}},
     ),
 }
 

@@ -19,6 +19,7 @@ bench prepare    # git archive the pinned commits into build/ (showcase repos ar
 bench build      # docker build every variant; the PHP image gets composer_auth as a build secret read from its original path
 bench run        # run cells; defaults to the full protocol
 bench parity     # start each variant, run the four workloads once, fail on a value mismatch; writes results/parity.json
+bench leakcheck http://127.0.0.1:38001   # request state leaking between clients (Octane)
 bench chart      # raw JSON -> figures/latency-<workload>-<profile>-c<N>.png
 pytest           # harness tests
 ```
@@ -47,6 +48,8 @@ Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `c
 - `bench/observe.py`, `bench/parity.py`: what each response means, and the parity check built on it.
 - `bench/http.py`: the small HTTP client that prepares and replays requests.
 - `docs/parity.md`: parity results, response sizes and the `/` size gap.
+- `overlays/php-octane/`: build overlay for `php-octane-frankenphp` (Laravel Octane on FrankenPHP); its README lists every change against the showcase Dockerfile.
+- `bench/leakcheck.py`: the leak and Livewire checks behind `bench leakcheck`.
 - `docs/setup-notes.md`: dataset and `/people` parity, and the harness-level deviations from the showcases' own images.
 
 `results/raw/` currently holds the smoke run (5 s warm-up, 15 s measured, 1 run).

@@ -8,7 +8,7 @@ from typing import Callable
 
 from .protocol import PROFILES, Cell, Protocol
 from .records import build_record, write_record
-from .sources import BUILD_ROOT, SECRET_PATHS, SOURCES, Lock
+from .sources import BUILD_ROOT, ROOT, SECRET_PATHS, SOURCES, Lock
 from .variants import get_variant
 from .workloads import get_workload
 
@@ -71,6 +71,10 @@ def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT) -> 
     argv = ["docker", "build"]
     for secret_id, source in v.build_secrets.items():
         argv += ["--secret", f"id={secret_id},src={SECRET_PATHS[source]}"]
+    if v.dockerfile:
+        argv += ["-f", str(ROOT / v.dockerfile)]
+    for name, path in v.build_contexts.items():
+        argv += ["--build-context", f"{name}={ROOT / path}"]
     return argv + ["-t", lock.image_tag(variant_name), str(build_root / v.source)]
 
 
@@ -82,7 +86,7 @@ def _docker_run_argv(variant: str, profile: str, lock: Lock, host_port: int, pre
     v = get_variant(variant)
     argv = ["docker", "run", "-d", "--name", container_name(variant, prefix), *PROFILES[profile].docker_args()]
     argv += ["-p", f"{host_port}:{v.port}", *v.docker_args]
-    for k, val in v.env.items():
+    for k, val in {**v.env, **v.profile_env.get(profile, {})}.items():
         argv += ["-e", f"{k}={val}"]
     return argv + [lock.image_tag(variant)]
 

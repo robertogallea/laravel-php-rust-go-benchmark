@@ -182,3 +182,22 @@ def test_container_names_and_host_port_are_configurable_so_parallel_runs_do_not_
     assert docker_run[docker_run.index("--name") + 1] == "t03-rust"
     assert "18042:10000" in docker_run
     assert all("bench-rust" not in c for c in runner.calls)
+
+
+def test_octane_build_uses_the_overlay_dockerfile_and_context_with_the_secret():
+    argv = build_argv("php-octane-frankenphp", LOCK, build_root=Path("/b"))
+    assert argv[argv.index("-f") + 1].endswith("overlays/php-octane/Dockerfile")
+    assert argv[argv.index("--build-context") + 1].startswith("overlay=")
+    assert argv[argv.index("--build-context") + 1].endswith("overlays/php-octane")
+    assert argv[argv.index("--secret") + 1].startswith("id=composer_auth,src=")
+    assert argv[-1] == "/b/php-showcase"
+    assert "-f" not in build_argv("rust", LOCK, build_root=Path("/b"))
+
+
+def test_per_profile_env_sizes_octane_workers(tmp_path):
+    for profile, workers in (("free", "1"), ("cpu1", "1")):
+        runner = FakeRunner()
+        run_cell(Cell("php-octane-frankenphp", "home", profile, 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+        docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+        assert f"OCTANE_WORKERS={workers}" in docker_run
+
