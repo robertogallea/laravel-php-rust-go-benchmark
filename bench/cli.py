@@ -33,7 +33,12 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--warmup", type=int, default=PROTOCOL.warmup_s, help="seconds")
     r.add_argument("--duration", type=int, default=PROTOCOL.measured_s, help="measured seconds")
     r.add_argument("--port", type=int, default=18000, help="host port for the container")
+    r.add_argument("--name-prefix", default="bench-", help="container name prefix, for parallel runs")
     r.add_argument("--out", type=Path, default=RAW_DIR)
+
+    lk = sub.add_parser("leakcheck", help="check a running variant for request state leaking between clients")
+    lk.add_argument("url", help="base URL, e.g. http://127.0.0.1:38001")
+    lk.add_argument("--samples", type=int, default=20)
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -105,11 +110,17 @@ def main(argv=None) -> int:
 
         lock = _lock()
         plan = plan_run(args)
-        harness = Harness(host_port=args.port, provenance={"versions": collect_versions(subprocess_runner)})
+        harness = Harness(host_port=args.port, name_prefix=args.name_prefix, provenance={"versions": collect_versions(subprocess_runner)})
         for cell in plan.cells:
             for run in range(1, plan.protocol.runs + 1):
                 path = run_cell(cell, run, plan.protocol, harness, lock, out_dir=args.out)
                 print("saved", path)
+    elif args.command == "leakcheck":
+        from .leakcheck import check_leaks, check_livewire
+
+        findings = check_leaks(args.url, args.samples) + check_livewire(args.url)
+        print("\n".join(findings) if findings else "no leaks found; livewire ok")
+        return 1 if findings else 0
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records

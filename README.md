@@ -17,7 +17,8 @@ uv venv .venv && uv pip install -e '.[dev]' -p .venv/bin/python
 bench lock       # pin each showcase ref to a commit -> sources.lock.json
 bench prepare    # git archive the pinned commits into build/ (showcase repos are never modified)
 bench build      # docker build every variant; the PHP image gets composer_auth as a build secret read from its original path
-bench run        # run cells; defaults to the full protocol
+bench run        # run cells; defaults to the full protocol (--port and --name-prefix keep parallel runs apart)
+bench leakcheck http://127.0.0.1:38001   # request state leaking between clients (Octane)
 bench chart      # raw JSON -> figures/latency-<workload>-<profile>-c<N>.png
 pytest           # harness tests
 ```
@@ -41,6 +42,8 @@ Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `c
 - `bench/runner.py`: starts the container, waits for `/up`, warms up, measures, saves, removes the container.
 - `bench/records.py`: one raw record per run (oha JSON plus variant, workload, profile, concurrency, run index, commits, tool versions, timestamp) in `results/raw/`.
 - `bench/results.py`, `bench/chart.py`: oha parsing, medians, charts.
+- `overlays/php-octane/`: build overlay for `php-octane-frankenphp` (Laravel Octane on FrankenPHP); its README lists every change against the showcase Dockerfile.
+- `bench/leakcheck.py`: the leak and Livewire checks behind `bench leakcheck`.
 - `docs/setup-notes.md`: dataset and `/people` parity, and the harness-level deviations from the showcases' own images.
 
 `results/raw/` currently holds the smoke run (5 s warm-up, 15 s measured, 1 run).

@@ -7,7 +7,7 @@ from typing import Callable
 
 from .protocol import PROFILES, Cell, Protocol
 from .records import build_record, write_record
-from .sources import BUILD_ROOT, SECRET_PATHS, SOURCES, Lock
+from .sources import BUILD_ROOT, ROOT, SECRET_PATHS, SOURCES, Lock
 from .variants import get_variant
 from .workloads import get_workload
 
@@ -45,6 +45,7 @@ class Harness:
     sleep: Callable = None
     oha: str = "oha"
     host_port: int = 18000
+    name_prefix: str = "bench-"  # parallel runs on one Docker daemon use distinct prefixes
     provenance: dict = field(default_factory=dict)
 
     def __post_init__(self):
@@ -59,18 +60,22 @@ def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT) -> 
     argv = ["docker", "build"]
     for secret_id, source in v.build_secrets.items():
         argv += ["--secret", f"id={secret_id},src={SECRET_PATHS[source]}"]
+    if v.dockerfile:
+        argv += ["-f", str(ROOT / v.dockerfile)]
+    for name, path in v.build_contexts.items():
+        argv += ["--build-context", f"{name}={ROOT / path}"]
     return argv + ["-t", lock.image_tag(variant_name), str(build_root / v.source)]
 
 
-def container_name(variant: str) -> str:
-    return f"bench-{variant}"
+def container_name(variant: str, prefix: str = "bench-") -> str:
+    return f"{prefix}{variant}"
 
 
-def _docker_run_argv(cell: Cell, lock: Lock, host_port: int) -> list[str]:
+def _docker_run_argv(cell: Cell, lock: Lock, host_port: int, prefix: str = "bench-") -> list[str]:
     v = get_variant(cell.variant)
-    argv = ["docker", "run", "-d", "--name", container_name(cell.variant), *PROFILES[cell.profile].docker_args()]
+    argv = ["docker", "run", "-d", "--name", container_name(cell.variant, prefix), *PROFILES[cell.profile].docker_args()]
     argv += ["-p", f"{host_port}:{v.port}", *v.docker_args]
-    for k, val in v.env.items():
+    for k, val in {**v.env, **v.profile_env.get(cell.profile, {})}.items():
         argv += ["-e", f"{k}={val}"]
     return argv + [lock.image_tag(cell.variant)]
 
@@ -98,9 +103,9 @@ def run_cell(cell: Cell, run: int, protocol: Protocol, h: Harness, lock: Lock, *
     variant = get_variant(cell.variant)
     base = f"http://127.0.0.1:{h.host_port}"
     path = get_workload(cell.workload).path_for(cell.variant)
-    name = container_name(cell.variant)
+    name = container_name(cell.variant, h.name_prefix)
     h.runner(["docker", "rm", "-f", name])  # a leftover from an interrupted run
-    started = h.runner(_docker_run_argv(cell, lock, h.host_port))
+    started = h.runner(_docker_run_argv(cell, lock, h.host_port, h.name_prefix))
     if started.returncode:
         raise RuntimeError(f"docker run failed: {started.stderr}")
     try:

@@ -33,3 +33,7 @@ Both apps seed the same three people (Mario Rossi, Giulia Bianchi, Luca Verdi, t
 - Every request sends `Host: localhost`. The Rust app's TrustHosts answers 400 to any other Host than its `APP_URL` host (outside local/testing); `/up` is exempt.
 - The PHP image runs as `www-data` but its start script creates directories under `/tmp/nginx`, which the build leaves root-owned, so a container started with plain `docker run` stops. The harness mounts a tmpfs owned by uid 82 at `/tmp/nginx`.
 - Variant environments: `php-fpm-deployed` mirrors the PHP `render.yaml` (`SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`); `rust` mirrors the Rust `render.yaml`. `APP_KEY` is a throwaway constant.
+
+## Octane variant
+
+`php-octane-frankenphp` is the same PHP revision on FrankenPHP (PHP 8.4.28) with Laravel Octane 2.23.0, built by an overlay Dockerfile instead of the showcase's. The change list, worker sizing and leak-check method are in `overlays/php-octane/README.md`. Its environment differs from `php-fpm-deployed` on purpose: `SESSION_DRIVER=file`, `CACHE_STORE=file`, Laravel caches built at container start, opcache with `validate_timestamps=0` and JIT.

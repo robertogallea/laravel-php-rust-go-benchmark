@@ -69,3 +69,21 @@ def test_matrix_defaults_cover_everything_defined():
 
 def test_decode_input_is_marios_known_code():
     assert "cf=RSSMRA85D12F205O" in get_workload("decode").path_for("rust")
+
+
+def test_octane_variant_builds_from_the_php_source_with_an_overlay_dockerfile():
+    v = get_variant("php-octane-frankenphp")
+    assert v.source == "php-showcase"
+    assert v.health_path == "/up"
+    assert v.build_secrets == {"composer_auth": "php-showcase"}
+    assert v.dockerfile == "overlays/php-octane/Dockerfile"
+    assert v.build_contexts == {"overlay": "overlays/php-octane"}
+
+
+def test_octane_production_env_and_per_profile_worker_sizing():
+    v = get_variant("php-octane-frankenphp")
+    assert v.env["APP_ENV"] == "production" and v.env["APP_DEBUG"] == "false"
+    assert v.env["OCTANE_SERVER"] == "frankenphp"
+    assert v.env["SESSION_DRIVER"] == "file" and v.env["CACHE_STORE"] == "file"
+    assert v.profile_env["free"]["OCTANE_WORKERS"] == "1"
+    assert v.profile_env["cpu1"]["OCTANE_WORKERS"] == "1"

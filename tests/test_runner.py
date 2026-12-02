@@ -125,3 +125,31 @@ def test_rust_container_needs_no_extra_mounts(tmp_path):
     runner = FakeRunner()
     run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
     assert "--tmpfs" not in next(c for c in runner.calls if c[:2] == ["docker", "run"])
+
+
+def test_octane_build_uses_the_overlay_dockerfile_and_context_with_the_secret():
+    argv = build_argv("php-octane-frankenphp", LOCK, build_root=Path("/b"))
+    assert argv[argv.index("-f") + 1].endswith("overlays/php-octane/Dockerfile")
+    assert argv[argv.index("--build-context") + 1].startswith("overlay=")
+    assert argv[argv.index("--build-context") + 1].endswith("overlays/php-octane")
+    assert argv[argv.index("--secret") + 1].startswith("id=composer_auth,src=")
+    assert argv[-1] == "/b/php-showcase"
+    assert "-f" not in build_argv("rust", LOCK, build_root=Path("/b"))
+
+
+def test_per_profile_env_sizes_octane_workers(tmp_path):
+    for profile, workers in (("free", "1"), ("cpu1", "1")):
+        runner = FakeRunner()
+        run_cell(Cell("php-octane-frankenphp", "home", profile, 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+        docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+        assert f"OCTANE_WORKERS={workers}" in docker_run
+
+
+def test_container_names_take_a_prefix_so_parallel_runs_do_not_collide(tmp_path):
+    runner = FakeRunner()
+    h = harness(runner)
+    h.name_prefix = "t05-"
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+    assert docker_run[docker_run.index("--name") + 1] == "t05-rust"
+    assert runner.calls[-1] == ["docker", "rm", "-f", "t05-rust"]
