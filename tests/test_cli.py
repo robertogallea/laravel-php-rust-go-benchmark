@@ -49,3 +49,10 @@ def test_summarize_writes_csv_json_and_markdown_tables_from_the_raw_records(tmp_
     assert json.loads((out / "load-summary.json").read_text())[0]["variant"] == "rust"
     assert (out / "load-summary.csv").read_text().startswith("workload,")
     assert "### home, cpu1" in (out / "load-tables.md").read_text()
+
+
+def test_render_commands_default_to_the_agreed_probe_settings():
+    args = build_parser().parse_args(["render", "cold"])
+    assert (args.what, args.idle_min, args.target, args.dir.name) == ("cold", 17, 3, "render")
+    args = build_parser().parse_args(["render", "warm"])
+    assert (args.n, args.out) == (30, None)
