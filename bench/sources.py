@@ -7,11 +7,19 @@ path.
 """
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-SHOWCASES = Path("/home/roberto/code/test/codice-fiscale-2-test")
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def showcases_root(environ=os.environ) -> Path:
+    """Directory holding the two showcase clones: $BENCH_SHOWCASES_DIR, else the directory next to this repo."""
+    return Path(environ["BENCH_SHOWCASES_DIR"]) if environ.get("BENCH_SHOWCASES_DIR") else ROOT.parent
+
+
+SHOWCASES = showcases_root()
 LOCK_PATH = ROOT / "sources.lock.json"
 BUILD_ROOT = ROOT / "build"
 
