@@ -15,6 +15,7 @@ from .workloads import WORKLOADS, ready_workloads
 RAW_DIR = ROOT / "results" / "raw"
 FIGURES_DIR = ROOT / "figures"
 STATIC_DIR = ROOT / "results" / "static"
+RENDER_DIR = ROOT / "results" / "render"
 RUST_APP_CRATE = "codice-fiscale-studio"
 
 
@@ -32,6 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--workloads", nargs="+", choices=list(WORKLOADS))
     r.add_argument("--profiles", nargs="+", choices=list(PROFILES))
     r.add_argument("--concurrencies", nargs="+", type=int)
+    r.add_argument("--quick", action="store_true",
+                   help="the compressed protocol (10 s warm-up, 15 s windows, warm containers); writes to results/quick/raw")
     r.add_argument("--runs", type=int, default=PROTOCOL.runs)
     r.add_argument("--warmup", type=int, default=PROTOCOL.warmup_s, help="seconds")
     r.add_argument("--duration", type=int, default=PROTOCOL.measured_s, help="measured seconds")
@@ -73,6 +76,16 @@ def build_parser() -> argparse.ArgumentParser:
     sm = sub.add_parser("summarize", help="raw records -> medians, spread and flags (CSV, JSON, markdown tables)")
     sm.add_argument("--raw", type=Path, default=RAW_DIR)
     sm.add_argument("--out", type=Path, default=ROOT / "results")
+    sm.add_argument("--prefix", default="load-", help="output file name prefix (load-summary.csv ...)")
+
+    rd = sub.add_parser("render", help="light probes of the live Render services: cold start, sequential warm latency")
+    rd.add_argument("what", choices=["check", "cold", "warm", "report"])
+    rd.add_argument("--idle-min", type=float, default=17, help="cold: minutes without our traffic before each probe")
+    rd.add_argument("--target", type=int, default=3, help="cold: cold samples wanted per service")
+    rd.add_argument("--max-rounds", type=int, default=8, help="cold: give up after this many rounds")
+    rd.add_argument("-n", type=int, default=30, help="warm: sequential requests per workload and service")
+    rd.add_argument("--out", type=Path, default=None, help="default: results/render/<what>.json")
+    rd.add_argument("--dir", type=Path, default=RENDER_DIR, help="where the JSON records live")
 
     fg = sub.add_parser("figures", help="raw records + static/render results -> every figure, the cover, ALT.md and tables.md")
     fg.add_argument("--dataset", choices=["quick", "full"], required=True)
@@ -131,6 +144,24 @@ def parity_command(args, harness: Harness, lock: Lock) -> int:
     return 1 if mismatches else 0
 
 
+def quick_command(args, lock: Lock) -> int:
+    from .machine import conditions
+    from .matrix import quick_groups, run_groups
+    from .protocol import QUICK
+    from .runner import run_group
+
+    out = args.out if args.out != RAW_DIR else ROOT / "results" / "quick" / "raw"
+    harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset, oha_cpuset=args.oha_cpuset,
+                      provenance={"versions": collect_versions(subprocess_runner)},
+                      conditions=lambda: conditions(subprocess_runner))
+    groups = quick_groups(args.variants, args.workloads)
+    failures = run_groups(groups, out, QUICK, lambda g: [print("saved", p, flush=True) for p in run_group(g, QUICK, harness, lock, out_dir=out)],
+                          log=lambda m: print(time.strftime("%H:%M:%S"), m, flush=True))
+    for g, err in failures:
+        print("STILL FAILING", g, err)
+    return 1 if failures else 0
+
+
 def write_json(path: Path, doc: dict) -> Path:
     import json
 
@@ -185,6 +216,66 @@ def static_command(args, lock: Lock) -> int:
     return 0
 
 
+def render_command(args) -> int:
+    import json
+    import time
+    from dataclasses import asdict
+
+    from . import render
+    from .http import Client
+    from .workloads import get_workload, replay_check
+    from urllib.parse import urlparse
+
+    out = args.out or args.dir / f"{args.what}.json"
+    clock = lambda: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    probe = lambda url, request=None: render.probe(url, request, runner=subprocess_runner, clock=clock)
+    header = {"started_at": clock(), "curl": subprocess_runner(["curl", "--version"]).stdout.splitlines()[0],
+              "services": render.SERVICES, "cold_threshold_s": render.COLD_THRESHOLD_S,
+              "note": "egress located only through the Cloudflare colo in cf-ray; times are curl's, cumulative per request"}
+    if args.what == "report":
+        print(render.render_report(args.dir))
+        return 0
+    if args.what == "check":
+        samples = {s: [asdict(probe(base + path)) for path in ("/up", "/")] for s, base in render.SERVICES.items()}
+        print("wrote", write_json(out, {**header, "kind": "check", "samples": samples}))
+        return 0
+    if args.what == "cold":
+        records = []
+
+        def keep(record):
+            records.append(record)
+            print(clock(), record["service"], "round", record["round"], "idle", record["idle_s"], "cold", record["cold"],
+                  "up_ttfb", record["up"].ttfb_s, flush=True)
+            write_json(out, {**header, "kind": "cold", "idle_min": args.idle_min, "target": args.target,
+                             "complete": False, "records": [_dump(r) for r in records]})
+
+        done = render.cold_campaign(render.SERVICES, probe, time.sleep, time.monotonic, idle_s=args.idle_min * 60,
+                                    target=args.target, max_rounds=args.max_rounds, on_record=keep)
+        print("wrote", write_json(out, {**header, "kind": "cold", "idle_min": args.idle_min, "target": args.target,
+                                        "complete": True, "records": [_dump(r) for r in done]}))
+        return 0
+
+    def client_for(service):
+        base = render.SERVICES[service]
+        return Client(base, host=urlparse(base).hostname)
+
+    targets = render.warm_targets(client_for)
+    for (service, workload), (_url, request) in targets.items():  # warm both services and check calculate is right
+        if workload == "calculate":
+            replay_check(client_for(service), request, 3)
+    rows = render.warm_run(targets, probe, args.n)
+    doc = {**header, "kind": "warm", "n": args.n, "summary": render.summarize_warm(rows),
+           "samples": [{**r, "sample": asdict(r["sample"])} for r in rows]}
+    print("wrote", write_json(out, doc))
+    return 0
+
+
+def _dump(record: dict) -> dict:
+    from dataclasses import asdict
+
+    return {**record, "up": asdict(record["up"]), "home": asdict(record["home"])}
+
+
 def _lock() -> Lock:
     if not LOCK_PATH.exists():
         sys.exit("sources.lock.json is missing: run `bench lock` first")
@@ -222,6 +313,8 @@ def main(argv=None) -> int:
         from .runner import run_cell
 
         lock = _lock()
+        if args.quick:
+            return quick_command(args, lock)
         plan = plan_run(args)
         harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset, oha_cpuset=args.oha_cpuset,
                           provenance={"versions": collect_versions(subprocess_runner)},
@@ -261,6 +354,8 @@ def main(argv=None) -> int:
         print("wrote", write_json(args.out, collect_machine(subprocess_runner)))
     elif args.command == "static":
         return static_command(args, _lock())
+    elif args.command == "render":
+        return render_command(args)
     elif args.command == "summarize":
         import json
 
@@ -269,9 +364,9 @@ def main(argv=None) -> int:
 
         rows = summarize_records(load_records(args.raw))
         args.out.mkdir(parents=True, exist_ok=True)
-        (args.out / "load-summary.json").write_text(json.dumps(rows, indent=1) + "\n")
-        (args.out / "load-summary.csv").write_text(to_csv(rows))
-        (args.out / "load-tables.md").write_text(render_markdown(rows))
+        (args.out / f"{args.prefix}summary.json").write_text(json.dumps(rows, indent=1) + "\n")
+        (args.out / f"{args.prefix}summary.csv").write_text(to_csv(rows))
+        (args.out / f"{args.prefix}tables.md").write_text(render_markdown(rows))
         print(f"{len(rows)} cells -> {args.out}")
     elif args.command == "figures":
         from .figures import build_figures

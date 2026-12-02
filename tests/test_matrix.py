@@ -81,3 +81,31 @@ def test_run_matrix_resumes_retries_once_and_reports_what_still_fails(tmp_path):
     run_matrix(todo, tmp_path, P, run_one, log=lambda m: None)
     assert ran == []  # the one failing cell still fails, nothing else is repeated
     assert attempts[todo[2]] == 1
+
+
+def test_the_full_protocol_is_the_default_and_quick_is_its_own_named_protocol():
+    from bench.protocol import PROTOCOL, QUICK
+
+    assert PROTOCOL.name == "full" and (PROTOCOL.warmup_s, PROTOCOL.measured_s, PROTOCOL.runs) == (30, 60, 3)
+    assert QUICK.name == "quick" and (QUICK.warmup_s, QUICK.measured_s, QUICK.runs) == (10, 15, 3)
+
+
+def test_quick_groups_cover_cpu1_at_three_concurrencies_and_free_at_ten_with_variants_adjacent():
+    from bench.matrix import quick_groups
+
+    groups = quick_groups(["rust", "php-fpm-deployed"], ["home", "people"])
+    assert len(groups) == 2 * 2 * 2
+    by_profile = {(g.profile, g.concurrencies) for g in groups}
+    assert by_profile == {("cpu1", (1, 10, 50)), ("free", (10,))}
+    assert [g.profile for g in groups] == ["cpu1"] * 4 + ["free"] * 4
+    assert [g.variant for g in groups[:2]] == ["rust", "php-fpm-deployed"] and groups[0].workload == groups[1].workload
+
+
+def test_a_full_run_record_is_not_valid_for_the_quick_protocol_and_the_other_way_round(tmp_path):
+    from bench.protocol import QUICK
+
+    cell = Cell("rust", "home", "cpu1", 1)
+    quick = Protocol(name="quick", warmup_s=30, measured_s=60, concurrencies=(1,), runs=3)  # same durations, other name
+    path = save(tmp_path, cell, 1)  # a record without a protocol field is a full-protocol record
+    assert is_valid_record(path, cell, 1, Protocol(warmup_s=30, measured_s=60))
+    assert not is_valid_record(path, cell, 1, quick)

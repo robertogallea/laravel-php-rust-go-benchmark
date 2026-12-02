@@ -1,6 +1,7 @@
 """The full matrix as a resumable sequence of runs."""
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 from .protocol import Cell, Protocol
@@ -28,6 +29,7 @@ def is_valid_record(path: Path, cell: Cell, run: int, protocol: Protocol) -> boo
         meta, oha = rec["meta"], rec["oha"]
         return (meta["variant"], meta["workload"], meta["profile"], meta["concurrency"], meta["run"]) == \
                (cell.variant, cell.workload, cell.profile, cell.concurrency, run) \
+               and meta.get("protocol", "full") == protocol.name \
                and meta["warmup_s"] == protocol.warmup_s and meta["measured_s"] == protocol.measured_s \
                and bool(rec.get("memory")) and "requestsPerSec" in oha["summary"] \
                and "p99" in oha["latencyPercentiles"] and "statusCodeDistribution" in oha
@@ -56,4 +58,46 @@ def run_matrix(order: list, out_dir: Path, protocol: Protocol, run_one, log=prin
                 log(f"FAILED {label}: {type(e).__name__}: {e}")
                 if attempt == attempts:
                     failures.append((cell, run, str(e)))
+    return failures
+
+
+@dataclass(frozen=True)
+class Group:
+    """Cells that share one container in the quick protocol."""
+
+    variant: str
+    workload: str
+    profile: str
+    concurrencies: tuple[int, ...]
+
+
+QUICK_CONCURRENCIES = {"cpu1": (1, 10, 50), "free": (10,)}
+
+
+def quick_groups(variants=None, workloads=None) -> list[Group]:
+    """cpu1 at 1/10/50 and free at 10, for every variant and workload. Variants of one (profile, workload) are
+    adjacent so drift hits them alike."""
+    from .variants import VARIANTS
+    from .workloads import ready_workloads
+
+    variants = list(variants if variants is not None else VARIANTS)
+    workloads = list(workloads if workloads is not None else ready_workloads())
+    return [Group(v, w, profile, concs) for profile, concs in QUICK_CONCURRENCIES.items()
+            for w in workloads for v in variants]
+
+
+def run_groups(groups: list, out_dir: Path, protocol: Protocol, run_group_fn, log=print, attempts: int = 2) -> list:
+    """Run each group (a group skips what is already recorded); a failing group is retried once, then logged
+    and returned so the rest can carry on. Returns [(group, error)]."""
+    failures = []
+    for i, g in enumerate(groups, 1):
+        for attempt in range(1, attempts + 1):
+            try:
+                log(f"[{i}/{len(groups)}] {g.variant} {g.workload} {g.profile} c{list(g.concurrencies)}" + (" (retry)" if attempt > 1 else ""))
+                run_group_fn(g)
+                break
+            except Exception as e:
+                log(f"FAILED {g}: {type(e).__name__}: {e}")
+                if attempt == attempts:
+                    failures.append((g, str(e)))
     return failures
