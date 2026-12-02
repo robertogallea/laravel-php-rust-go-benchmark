@@ -84,7 +84,7 @@ Adjust the CPU numbers to your machine; the three sets must not overlap.
 
 ## Machine
 
-Intel Core Ultra 7 155H (16 cores, 22 threads), 31 GiB RAM, Ubuntu 24.04.5 LTS, kernel 7.0.0-44-generic, Docker 29.10.1, oha 1.17.0 (`results/machine.json`).
+Intel Core Ultra 7 155H (16 cores, 22 threads), 32 GB RAM, Ubuntu 24.04.5 LTS, kernel 7.0.0-44-generic, Docker 29.10.1, oha 1.17.0 (`results/machine.json`).
 Containers ran on CPUs 6 and 8, oha on CPUs 0, 1 and 3.
 
 ## Caveats

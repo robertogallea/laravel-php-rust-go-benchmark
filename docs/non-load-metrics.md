@@ -14,7 +14,7 @@ bench static report     # prints the tables below from the JSON
 
 ## Machine
 
-Intel Core Ultra 7 155H, 16 cores and 22 threads (6 performance cores with two threads each, 8 efficiency cores, 2 low-power cores), 33 GB RAM (30.8 GiB), Ubuntu 24.04.5 LTS, kernel 7.0.0-44-generic, Docker 29.10.1 (overlay2, BuildKit 0.35.1, buildx 0.39.1), oha 1.17.0.
+Intel Core Ultra 7 155H, 16 cores and 22 threads (6 performance cores with two threads each, 8 efficiency cores, 2 low-power cores), 32 GB RAM (30.8 GiB), Ubuntu 24.04.5 LTS, kernel 7.0.0-44-generic, Docker 29.10.1 (overlay2, BuildKit 0.35.1, buildx 0.39.1), oha 1.17.0.
 
 The machine is shared. `nproc` is 22. During the cold start runs the load average was 3 to 5, and during the builds 6 to 15 (the builds themselves are most of that). Four unrelated containers (`nexus-compose-mcpo-1`, `-open-webui-1`, `-postgres-1`, `-neo4j-1`) were running throughout and were not touched. No benchmark container was left behind.
 
