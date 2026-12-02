@@ -1,0 +1,116 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from bench.protocol import Cell, Protocol
+from bench.records import load_records
+from bench.runner import Harness, Result, build_argv, run_cell
+from bench.sources import SOURCES, Lock
+
+LOCK = Lock(commits={"rust-showcase": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+                     "php-showcase": "ba601b0af96c7372cce924b74d457bf2f547dcee"})
+OHA_JSON = json.dumps({
+    "summary": {"requestsPerSec": 50.0, "sizePerRequest": 100},
+    "latencyPercentiles": {"p50": 0.01, "p95": 0.02, "p99": 0.03},
+    "statusCodeDistribution": {"200": 10},
+    "errorDistribution": {},
+})
+FAST = Protocol(warmup_s=1, measured_s=2, concurrencies=(10,), runs=1)
+
+
+class FakeRunner:
+    def __init__(self, fail_on=None):
+        self.calls = []
+        self.fail_on = fail_on
+
+    def __call__(self, argv, timeout=None):
+        self.calls.append(list(argv))
+        if self.fail_on and self.fail_on in argv:
+            return Result(1, "", "boom")
+        if argv[0] == "oha" and "json" in argv:
+            return Result(0, OHA_JSON, "")
+        return Result(0, "", "")
+
+
+def harness(runner, statuses=(200,)):
+    seq = iter(statuses)
+    return Harness(runner=runner, probe=lambda url: next(seq, statuses[-1]), sleep=lambda s: None,
+                   oha="oha", host_port=18000, provenance={"versions": {"oha": "1.17.0"}})
+
+
+def test_image_tag_pins_the_source_commit():
+    assert LOCK.image_tag("rust") == "bench/rust:7f59eb9"
+    assert LOCK.image_tag("php-fpm-deployed") == "bench/php-fpm-deployed:ba601b0"
+
+
+def test_php_build_passes_composer_auth_as_a_secret_from_its_original_path():
+    argv = build_argv("php-fpm-deployed", LOCK, build_root=Path("/b"))
+    secret = argv[argv.index("--secret") + 1]
+    assert secret.startswith("id=composer_auth,src=")
+    assert secret.endswith("auth.json")
+    assert argv[-1] == "/b/php-showcase"
+    assert argv[argv.index("-t") + 1] == "bench/php-fpm-deployed:ba601b0"
+    assert "--secret" not in build_argv("rust", LOCK, build_root=Path("/b"))
+
+
+def test_sources_name_a_pinned_ref_and_never_a_secret_value():
+    assert SOURCES["rust-showcase"].ref == "deps/laravel-rust-0.1.4"
+    assert "auth" not in json.dumps({k: v.ref for k, v in SOURCES.items()})
+
+
+def test_run_cell_starts_a_limited_container_warms_up_measures_and_saves(tmp_path):
+    runner = FakeRunner()
+    path = run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+
+    docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+    assert "--cpus=1" in docker_run
+    assert "--memory=512m" not in docker_run
+    assert "18000:10000" in docker_run
+    assert "bench/rust:7f59eb9" in docker_run
+    assert "APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" in docker_run
+
+    oha_calls = [c for c in runner.calls if c[0] == "oha"]
+    assert len(oha_calls) == 2
+    warmup, measured = oha_calls
+    assert warmup[warmup.index("-z") + 1] == "1s" and "json" not in warmup
+    assert measured[measured.index("-z") + 1] == "2s"
+    assert measured[measured.index("-c") + 1] == "10"
+    assert measured[-1] == "http://127.0.0.1:18000/"
+
+    assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
+    rec = load_records(tmp_path)[0]
+    assert path.parent == tmp_path
+    assert rec["meta"]["variant"] == "rust"
+    assert rec["meta"]["sources"]["rust-showcase"]["commit"].startswith("7f59eb9")
+    assert rec["meta"]["versions"]["oha"] == "1.17.0"
+
+
+def test_free_profile_adds_the_memory_limit(tmp_path):
+    runner = FakeRunner()
+    run_cell(Cell("php-fpm-deployed", "home", "free", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+    assert "--cpus=0.1" in docker_run and "--memory=512m" in docker_run
+    assert "SESSION_DRIVER=database" in docker_run
+
+
+def test_run_cell_waits_for_the_health_path_before_load(tmp_path):
+    runner = FakeRunner()
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner, statuses=(0, 502, 200)), LOCK, out_dir=tmp_path)
+    assert any(c[0] == "oha" for c in runner.calls)
+
+
+def test_container_is_removed_even_when_the_load_run_fails(tmp_path):
+    runner = FakeRunner(fail_on="json")
+    with pytest.raises(RuntimeError, match="oha"):
+        run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
+    assert load_records(tmp_path) == []
+
+
+def test_a_container_that_never_becomes_healthy_is_an_error_and_is_removed(tmp_path):
+    runner = FakeRunner()
+    with pytest.raises(TimeoutError):
+        run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner, statuses=(503,)), LOCK,
+                 out_dir=tmp_path, health_timeout_s=3)
+    assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
