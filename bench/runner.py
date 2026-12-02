@@ -71,6 +71,11 @@ def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT) -> 
     argv = ["docker", "build"]
     for secret_id, source in v.build_secrets.items():
         argv += ["--secret", f"id={secret_id},src={SECRET_PATHS[source]}"]
+    if v.overlay:
+        overlay_dir = ROOT / "overlays" / v.overlay
+        base = lock.image_tag(v.base_variant)
+        return argv + ["-f", str(overlay_dir / "Dockerfile"), "--build-arg", f"BASE={base}",
+                       "-t", lock.image_tag(variant_name), str(overlay_dir)]
     if v.dockerfile:
         argv += ["-f", str(ROOT / v.dockerfile)]
     for name, path in v.build_contexts.items():

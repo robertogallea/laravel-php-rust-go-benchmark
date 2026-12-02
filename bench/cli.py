@@ -48,6 +48,9 @@ def build_parser() -> argparse.ArgumentParser:
     lk.add_argument("url", help="base URL, e.g. http://127.0.0.1:38001")
     lk.add_argument("--samples", type=int, default=20)
 
+    v = sub.add_parser("verify", help="check opcache/JIT/caches inside a running php-fpm-tuned container")
+    v.add_argument("--container", required=True)
+
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
     c.add_argument("--profile", default="cpu1", choices=list(PROFILES))
@@ -150,6 +153,17 @@ def main(argv=None) -> int:
         findings = check_leaks(args.url, args.samples) + check_livewire(args.url)
         print("\n".join(findings) if findings else "no leaks found; livewire ok")
         return 1 if findings else 0
+    elif args.command == "verify":
+        import json
+
+        from .verify import fetch_status, problems
+
+        status = fetch_status(subprocess_runner, args.container)
+        print(json.dumps(status, indent=1))
+        found = problems(status)
+        for line in found:
+            print("PROBLEM:", line)
+        return 1 if found else 0
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records

@@ -1,0 +1,10 @@
+cpu1 static n=1 c=10 rps=87 p50=107.3ms p99=191.0ms ok= {'200': 859}
+cpu1 static n=1 c=50 rps=93 p50=538.8ms p99=839.9ms ok= {'200': 878}
+cpu1 static n=2 c=10 rps=93 p50=99.5ms p99=196.4ms ok= {'200': 924}
+cpu1 static n=2 c=50 rps=89 p50=579.1ms p99=1001.6ms ok= {'200': 836}
+cpu1 static n=4 c=10 rps=89 p50=102.9ms p99=190.6ms ok= {'200': 876}
+cpu1 static n=4 c=50 rps=90 p50=513.9ms p99=1052.9ms ok= {'200': 847}
+cpu1 static n=8 c=10 rps=76 p50=104.1ms p99=287.3ms ok= {'200': 746}
+cpu1 static n=8 c=50 rps=77 p50=689.8ms p99=1174.0ms ok= {'200': 717}
+cpu1 static n=16 c=10 rps=72 p50=105.2ms p99=292.6ms ok= {'200': 708}
+cpu1 static n=16 c=50 rps=65 p50=798.7ms p99=1303.7ms ok= {'200': 603}
