@@ -70,6 +70,10 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("--prefix", default="bench-static", help="container name prefix")
     st.add_argument("--out", type=Path, default=STATIC_DIR)
 
+    sm = sub.add_parser("summarize", help="raw records -> medians, spread and flags (CSV, JSON, markdown tables)")
+    sm.add_argument("--raw", type=Path, default=RAW_DIR)
+    sm.add_argument("--out", type=Path, default=ROOT / "results")
+
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
     c.add_argument("--profile", default="cpu1", choices=list(PROFILES))
@@ -252,6 +256,18 @@ def main(argv=None) -> int:
         print("wrote", write_json(args.out, collect_machine(subprocess_runner)))
     elif args.command == "static":
         return static_command(args, _lock())
+    elif args.command == "summarize":
+        import json
+
+        from .records import load_records
+        from .summary import render_markdown, summarize_records, to_csv
+
+        rows = summarize_records(load_records(args.raw))
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "load-summary.json").write_text(json.dumps(rows, indent=1) + "\n")
+        (args.out / "load-summary.csv").write_text(to_csv(rows))
+        (args.out / "load-tables.md").write_text(render_markdown(rows))
+        print(f"{len(rows)} cells -> {args.out}")
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records

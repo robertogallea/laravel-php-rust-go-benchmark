@@ -30,3 +30,22 @@ def test_collect_versions_reads_tool_versions_through_the_runner():
         return Result(0, {"oha": "oha 1.17.0\n", "docker": "Docker version 29.10.1, build x\n"}[argv[0]])
 
     assert collect_versions(fake) == {"oha": "oha 1.17.0", "docker": "Docker version 29.10.1, build x"}
+
+
+def test_summarize_writes_csv_json_and_markdown_tables_from_the_raw_records(tmp_path):
+    import json
+
+    from bench.cli import main
+    from bench.protocol import Cell
+    from bench.records import build_record, write_record
+
+    oha = {"summary": {"requestsPerSec": 5.0, "sizePerRequest": 9}, "latencyPercentiles": {"p50": 0.1, "p95": 0.2, "p99": 0.3},
+           "statusCodeDistribution": {"200": 3}, "errorDistribution": {}}
+    mem = {"anon_mean_bytes": 1, "anon_peak_bytes": 2, "usage_mean_bytes": 3, "usage_peak_bytes": 4}
+    raw = tmp_path / "raw"
+    write_record(raw, build_record(Cell("rust", "home", "cpu1", 10), 1, oha, {}, measured_s=60, warmup_s=30, memory=mem))
+    out = tmp_path / "out"
+    assert main(["summarize", "--raw", str(raw), "--out", str(out)]) == 0
+    assert json.loads((out / "load-summary.json").read_text())[0]["variant"] == "rust"
+    assert (out / "load-summary.csv").read_text().startswith("workload,")
+    assert "### home, cpu1" in (out / "load-tables.md").read_text()
