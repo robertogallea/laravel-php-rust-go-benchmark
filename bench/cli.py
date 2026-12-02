@@ -32,6 +32,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--workloads", nargs="+", choices=list(WORKLOADS))
     r.add_argument("--profiles", nargs="+", choices=list(PROFILES))
     r.add_argument("--concurrencies", nargs="+", type=int)
+    r.add_argument("--quick", action="store_true",
+                   help="the compressed protocol (10 s warm-up, 15 s windows, warm containers); writes to results/quick/raw")
     r.add_argument("--runs", type=int, default=PROTOCOL.runs)
     r.add_argument("--warmup", type=int, default=PROTOCOL.warmup_s, help="seconds")
     r.add_argument("--duration", type=int, default=PROTOCOL.measured_s, help="measured seconds")
@@ -73,6 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
     sm = sub.add_parser("summarize", help="raw records -> medians, spread and flags (CSV, JSON, markdown tables)")
     sm.add_argument("--raw", type=Path, default=RAW_DIR)
     sm.add_argument("--out", type=Path, default=ROOT / "results")
+    sm.add_argument("--prefix", default="load-", help="output file name prefix (load-summary.csv ...)")
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -124,6 +127,24 @@ def parity_command(args, harness: Harness, lock: Lock) -> int:
         print("MISMATCH", m)
     print("parity:", "FAILED" if mismatches else "ok", "->", args.out)
     return 1 if mismatches else 0
+
+
+def quick_command(args, lock: Lock) -> int:
+    from .machine import conditions
+    from .matrix import quick_groups, run_groups
+    from .protocol import QUICK
+    from .runner import run_group
+
+    out = args.out if args.out != RAW_DIR else ROOT / "results" / "quick" / "raw"
+    harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset, oha_cpuset=args.oha_cpuset,
+                      provenance={"versions": collect_versions(subprocess_runner)},
+                      conditions=lambda: conditions(subprocess_runner))
+    groups = quick_groups(args.variants, args.workloads)
+    failures = run_groups(groups, out, QUICK, lambda g: [print("saved", p, flush=True) for p in run_group(g, QUICK, harness, lock, out_dir=out)],
+                          log=lambda m: print(time.strftime("%H:%M:%S"), m, flush=True))
+    for g, err in failures:
+        print("STILL FAILING", g, err)
+    return 1 if failures else 0
 
 
 def write_json(path: Path, doc: dict) -> Path:
@@ -217,6 +238,8 @@ def main(argv=None) -> int:
         from .runner import run_cell
 
         lock = _lock()
+        if args.quick:
+            return quick_command(args, lock)
         plan = plan_run(args)
         harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset, oha_cpuset=args.oha_cpuset,
                           provenance={"versions": collect_versions(subprocess_runner)},
@@ -264,9 +287,9 @@ def main(argv=None) -> int:
 
         rows = summarize_records(load_records(args.raw))
         args.out.mkdir(parents=True, exist_ok=True)
-        (args.out / "load-summary.json").write_text(json.dumps(rows, indent=1) + "\n")
-        (args.out / "load-summary.csv").write_text(to_csv(rows))
-        (args.out / "load-tables.md").write_text(render_markdown(rows))
+        (args.out / f"{args.prefix}summary.json").write_text(json.dumps(rows, indent=1) + "\n")
+        (args.out / f"{args.prefix}summary.csv").write_text(to_csv(rows))
+        (args.out / f"{args.prefix}tables.md").write_text(render_markdown(rows))
         print(f"{len(rows)} cells -> {args.out}")
     elif args.command == "chart":
         from .chart import render_latency_chart

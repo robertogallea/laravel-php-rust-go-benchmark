@@ -301,3 +301,69 @@ def test_the_php_fpm_images_are_built_on_a_pinned_php_patch_release_through_a_na
         argv = build_argv(name, LOCK, build_root=Path("/b"))
         ctx = [argv[i + 1] for i, w in enumerate(argv) if w == "--build-context"]
         assert "php:8.4-fpm-alpine=docker-image://php:8.4.28-fpm-alpine" in ctx
+
+
+def quick_harness(runner):
+    return harness(runner)
+
+
+def test_a_group_starts_one_container_warms_up_once_and_interleaves_the_concurrencies(tmp_path):
+    from bench.matrix import Group
+    from bench.protocol import QUICK
+    from bench.runner import run_group
+
+    runner = FakeRunner()
+    run_group(Group("rust", "home", "cpu1", (1, 10, 50)), QUICK, harness(runner), LOCK, out_dir=tmp_path)
+    assert len([c for c in runner.calls if c[:2] == ["docker", "run"]]) == 1
+    oha = [c for c in runner.calls if c[0] == "oha"]
+    assert len(oha) == 1 + 9
+    warm, measured = oha[0], oha[1:]
+    assert warm[warm.index("-z") + 1] == "10s" and warm[warm.index("-c") + 1] == "10"
+    assert [m[m.index("-c") + 1] for m in measured] == ["1", "10", "50"] * 3
+    assert all(m[m.index("-z") + 1] == "15s" for m in measured)
+    recs = load_records(tmp_path)
+    assert len(recs) == 9
+    assert {r["meta"]["protocol"] for r in recs} == {"quick"}
+    assert sorted((r["meta"]["concurrency"], r["meta"]["run"]) for r in recs) == [(c, r) for c in (1, 10, 50) for r in (1, 2, 3)]
+    assert all(r["memory"]["samples"] >= 1 for r in recs)
+    assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
+
+
+def test_a_group_only_measures_the_runs_that_are_not_yet_recorded(tmp_path):
+    from bench.matrix import Group
+    from bench.protocol import QUICK
+    from bench.runner import run_group
+
+    g = Group("rust", "home", "cpu1", (1, 10))
+    run_group(g, QUICK, harness(FakeRunner()), LOCK, out_dir=tmp_path)
+    (tmp_path / "rust__home__cpu1__c10__run2.json").unlink()
+    runner = FakeRunner()
+    run_group(g, QUICK, harness(runner), LOCK, out_dir=tmp_path)
+    measured = [c for c in runner.calls if c[0] == "oha"][1:]
+    assert len(measured) == 1 and measured[0][measured[0].index("-c") + 1] == "10"
+    runner = FakeRunner()
+    run_group(g, QUICK, harness(runner), LOCK, out_dir=tmp_path)
+    assert runner.calls == []  # nothing left: not even a container is started
+
+
+def test_a_group_replays_the_calculate_request_once_before_any_load(tmp_path):
+    from bench.matrix import Group
+    from bench.protocol import QUICK
+    from bench.runner import run_group
+    from bench.workloads import Request
+
+    h = harness(FakeRunner())
+    h.client_factory = lambda base: object()
+    h.prepare_request = lambda workload, variant, client: Request("POST", "/calculate")
+    checked = []
+    h.replay_check = lambda client, request, times: checked.append(times) or times
+    run_group(Group("rust", "calculate", "free", (10,)), QUICK, h, LOCK, out_dir=tmp_path)
+    assert checked == [h.replay_times]
+
+
+def test_run_quick_takes_a_flag_and_defaults_to_its_own_directory():
+    from bench.cli import build_parser
+
+    args = build_parser().parse_args(["run", "--quick"])
+    assert args.quick is True
+    assert str(args.out).endswith("results/raw")  # main() swaps in results/quick/raw for --quick

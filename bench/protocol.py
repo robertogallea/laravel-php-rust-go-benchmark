@@ -6,6 +6,7 @@ from itertools import product
 
 @dataclass(frozen=True)
 class Protocol:
+    name: str = "full"
     warmup_s: int = 30
     measured_s: int = 60
     concurrencies: tuple[int, ...] = (1, 10, 50)
@@ -13,6 +14,9 @@ class Protocol:
 
 
 PROTOCOL = Protocol()
+# The compressed protocol for a first draft: one warm container per (variant, workload, profile) group, one
+# 10 s warm-up, 15 s windows. Its records carry protocol "quick" and are never mixed with full ones.
+QUICK = Protocol(name="quick", warmup_s=10, measured_s=15, concurrencies=(1, 10, 50), runs=3)
 
 
 @dataclass(frozen=True)

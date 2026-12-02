@@ -173,34 +173,68 @@ def prepare_workload(workload_name: str, variant: str, base: str, h: Harness):
     return request
 
 
+def _measure(cell: Cell, run: int, protocol: Protocol, h: Harness, lock: Lock, url: str, request, read, idle, out_dir: Path) -> Path:
+    """One measured window against a warm container: sample memory around oha, save the record."""
+    import json
+
+    sampler = MemorySampler(read, h.sample_interval_s)
+    sampler.start()
+    try:
+        res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True, request=request))
+    finally:
+        memory = sampler.stop()
+    if res.returncode:
+        raise RuntimeError(f"oha run failed: {res.stderr}")
+    provenance = {"sources": lock.sources_meta(), "image": lock.image_tag(cell.variant), "cpuset": h.cpuset,
+                  "oha_cpuset": h.oha_cpuset, "conditions": h.conditions() if h.conditions else None,
+                  "protocol": protocol.name, **h.provenance}
+    record = build_record(cell, run, json.loads(res.stdout), provenance,
+                          measured_s=protocol.measured_s, warmup_s=protocol.warmup_s, memory=memory, idle=idle)
+    return write_record(out_dir, record)
+
+
+def _idle_reading(read) -> dict:
+    try:
+        return read()
+    except Exception as e:
+        raise RuntimeError(f"cannot read container memory: {e}") from e
+
+
 def run_cell(cell: Cell, run: int, protocol: Protocol, h: Harness, lock: Lock, *, out_dir: Path,
              health_timeout_s: int = 120) -> Path:
     """Start the variant's container, warm up, measure once, save the raw record, remove the container."""
-    import json
-
     with running(cell.variant, cell.profile, h, lock, health_timeout_s=health_timeout_s) as base:
         request = prepare_workload(cell.workload, cell.variant, base, h)
         url = base + request.path
         read = h.memory_reader(container_name(cell.variant, h.name_prefix))
-        try:
-            idle = read()
-        except Exception as e:
-            raise RuntimeError(f"cannot read container memory: {e}") from e
+        idle = _idle_reading(read)
         warm = h.runner(_oha_argv(h, url, protocol.warmup_s, cell.concurrency, json_out=False, request=request))
         if warm.returncode:
             raise RuntimeError(f"oha warm-up failed: {warm.stderr}")
-        sampler = MemorySampler(read, h.sample_interval_s)
-        sampler.start()
-        try:
-            res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True, request=request))
-        finally:
-            memory = sampler.stop()
-        if res.returncode:
-            raise RuntimeError(f"oha run failed: {res.stderr}")
-        provenance = {"sources": lock.sources_meta(), "image": lock.image_tag(cell.variant), "cpuset": h.cpuset,
-                      "oha_cpuset": h.oha_cpuset, "conditions": h.conditions() if h.conditions else None,
-                      **h.provenance}
-        record = build_record(cell, run, json.loads(res.stdout), provenance,
-                              measured_s=protocol.measured_s, warmup_s=protocol.warmup_s,
-                              memory=memory, idle=idle)
-        return write_record(out_dir, record)
+        return _measure(cell, run, protocol, h, lock, url, request, read, idle, out_dir)
+
+
+def run_group(group, protocol: Protocol, h: Harness, lock: Lock, *, out_dir: Path, health_timeout_s: int = 120) -> list[Path]:
+    """Quick protocol: one container for the group's cells, one warm-up (at the middle concurrency), then the
+    measured windows interleaved c1,c10,c50,c1,... for `protocol.runs` rounds. Windows already recorded are
+    skipped, and a group with nothing left starts no container."""
+    from .matrix import is_valid_record, _path
+
+    todo = [(Cell(group.variant, group.workload, group.profile, c), run)
+            for run in range(1, protocol.runs + 1) for c in group.concurrencies]
+    todo = [(cell, run) for cell, run in todo if not is_valid_record(_path(out_dir, cell, run), cell, run, protocol)]
+    if not todo:
+        return []
+    saved = []
+    with running(group.variant, group.profile, h, lock, health_timeout_s=health_timeout_s) as base:
+        request = prepare_workload(group.workload, group.variant, base, h)
+        url = base + request.path
+        read = h.memory_reader(container_name(group.variant, h.name_prefix))
+        idle = _idle_reading(read)
+        middle = sorted(group.concurrencies)[len(group.concurrencies) // 2]
+        warm = h.runner(_oha_argv(h, url, protocol.warmup_s, middle, json_out=False, request=request))
+        if warm.returncode:
+            raise RuntimeError(f"oha warm-up failed: {warm.stderr}")
+        for cell, run in todo:
+            saved.append(_measure(cell, run, protocol, h, lock, url, request, read, idle, out_dir))
+    return saved
