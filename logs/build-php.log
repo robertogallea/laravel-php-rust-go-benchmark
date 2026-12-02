@@ -1,0 +1,931 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.38kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.9s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/php:8.4-fpm-alpine
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/composer:2.8
+#6 DONE 1.7s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 258B done
+#7 DONE 0.0s
+
+#8 [assets 1/9] FROM docker.io/library/node:22-alpine
+#8 DONE 0.0s
+
+#9 [runtime  1/11] FROM docker.io/library/php:8.4-fpm-alpine
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 725.86kB 0.0s done
+#10 DONE 0.0s
+
+#11 [assets 2/9] WORKDIR /app
+#11 DONE 0.0s
+
+#12 [vendor 1/4] FROM docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c
+#12 resolve docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c 0.0s done
+#12 ...
+
+#13 [runtime  2/11] WORKDIR /app
+#13 DONE 0.1s
+
+#14 [assets 3/9] COPY package.json package-lock.json ./
+#14 DONE 0.0s
+
+#12 [vendor 1/4] FROM docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c
+#12 sha256:f413b510cd4a8a8656c38f987bbade3f59c7bba10d1ef2fe4a7afdecf50f70c3 0B / 216B 0.2s
+#12 sha256:805d739ba8da4383b57f6a4598ebda6df35143471694058b52abb2f86b2a5fc7 11.77kB / 11.77kB done
+#12 sha256:1329c5084d624e0d041d09a190180a44c4d82bf87d29e37124d02a5a4e0e5809 0B / 3.46MB 0.2s
+#12 sha256:fc671ef6f9c8e605c15a2d5b9c5be998079cc5cb98e73b58591ca25b97d06def 0B / 933B 0.2s
+#12 sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c 10.10kB / 10.10kB done
+#12 sha256:0d264a0f1e5be23ba363447768df7b30c33d542711ea12e37770ed7b13bf4eaa 3.80kB / 3.80kB done
+#12 sha256:1329c5084d624e0d041d09a190180a44c4d82bf87d29e37124d02a5a4e0e5809 1.05MB / 3.46MB 0.3s
+#12 extracting sha256:1329c5084d624e0d041d09a190180a44c4d82bf87d29e37124d02a5a4e0e5809
+#12 sha256:f413b510cd4a8a8656c38f987bbade3f59c7bba10d1ef2fe4a7afdecf50f70c3 216B / 216B 0.3s done
+#12 sha256:1329c5084d624e0d041d09a190180a44c4d82bf87d29e37124d02a5a4e0e5809 3.46MB / 3.46MB 0.3s done
+#12 extracting sha256:1329c5084d624e0d041d09a190180a44c4d82bf87d29e37124d02a5a4e0e5809 0.1s done
+#12 sha256:aa5a2611d454825d1788a2b6b2ad376f47fe60d51390ede78cf08cfbd90122e5 0B / 13.67MB 0.4s
+#12 sha256:ad217014f3d0bb47bf766b15315a769b1fd80034bcc74e903a36e5c3a155b48c 0B / 487B 0.4s
+#12 extracting sha256:fc671ef6f9c8e605c15a2d5b9c5be998079cc5cb98e73b58591ca25b97d06def
+#12 ...
+
+#15 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#15 DONE 0.6s
+
+#12 [vendor 1/4] FROM docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c
+#12 sha256:fc671ef6f9c8e605c15a2d5b9c5be998079cc5cb98e73b58591ca25b97d06def 933B / 933B 0.4s done
+#12 extracting sha256:fc671ef6f9c8e605c15a2d5b9c5be998079cc5cb98e73b58591ca25b97d06def done
+#12 extracting sha256:f413b510cd4a8a8656c38f987bbade3f59c7bba10d1ef2fe4a7afdecf50f70c3 done
+#12 sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4 0B / 19.96MB 0.5s
+#12 ...
+
+#15 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#15 DONE 0.6s
+
+#16 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#16 DONE 0.6s
+
+#12 [vendor 1/4] FROM docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c
+#12 sha256:aa5a2611d454825d1788a2b6b2ad376f47fe60d51390ede78cf08cfbd90122e5 7.34MB / 13.67MB 0.6s
+#12 extracting sha256:aa5a2611d454825d1788a2b6b2ad376f47fe60d51390ede78cf08cfbd90122e5 0.0s done
+#12 sha256:aa5a2611d454825d1788a2b6b2ad376f47fe60d51390ede78cf08cfbd90122e5 13.67MB / 13.67MB 0.7s done
+#12 sha256:ad217014f3d0bb47bf766b15315a769b1fd80034bcc74e903a36e5c3a155b48c 487B / 487B 0.7s done
+#12 sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4 1.05MB / 19.96MB 0.8s
+#12 sha256:fb47194af07c23ba476c82020f5c6462ec00ed66bd357a5c32d2cbb7da720585 0B / 2.45kB 0.8s
+#12 extracting sha256:ad217014f3d0bb47bf766b15315a769b1fd80034bcc74e903a36e5c3a155b48c done
+#12 sha256:4cb8c0d2cc28beed1de437b76f9be01318026f15cc601009f46c36954cdd96e0 0B / 20.07kB 0.8s
+#12 sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4 6.29MB / 19.96MB 0.9s
+#12 sha256:fb47194af07c23ba476c82020f5c6462ec00ed66bd357a5c32d2cbb7da720585 2.45kB / 2.45kB 0.8s done
+#12 sha256:4cb8c0d2cc28beed1de437b76f9be01318026f15cc601009f46c36954cdd96e0 20.07kB / 20.07kB 0.9s
+#12 sha256:5ed107248614865eca656b1bffadfb13a230adca7df1bcde3220f3bd98d898f3 0B / 20.07kB 0.9s
+#12 sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4 12.58MB / 19.96MB 1.0s
+#12 sha256:4cb8c0d2cc28beed1de437b76f9be01318026f15cc601009f46c36954cdd96e0 20.07kB / 20.07kB 0.9s done
+#12 sha256:5ed107248614865eca656b1bffadfb13a230adca7df1bcde3220f3bd98d898f3 20.07kB / 20.07kB 1.0s done
+#12 sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 0B / 33.95MB 1.0s
+#12 sha256:554aa2fcd32d16117f10c09421ba2fefb8c6b62265e19c47aeff94a9a50deec8 0B / 256B 1.0s
+#12 extracting sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4
+#12 sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4 19.96MB / 19.96MB 1.0s done
+#12 sha256:f5f21bf3d69502cdd5dd65e973522f62173298ce2c1cf733ba7570f1abbd3da8 0B / 974.20kB 1.1s
+#12 sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 4.19MB / 33.95MB 1.2s
+#12 sha256:554aa2fcd32d16117f10c09421ba2fefb8c6b62265e19c47aeff94a9a50deec8 256B / 256B 1.1s done
+#12 sha256:32e3b4ee80e6d8bd5ea2e0a6ee500ea0d4d914f4446a9eef230e6700da8ed8bc 0B / 418B 1.2s
+#12 sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 11.53MB / 33.95MB 1.3s
+#12 extracting sha256:800a2b6306a04e9d843a5fc18f1a71fa23b74b09cb7480943467be42458dcfd4 0.3s done
+#12 sha256:f5f21bf3d69502cdd5dd65e973522f62173298ce2c1cf733ba7570f1abbd3da8 974.20kB / 974.20kB 1.2s done
+#12 sha256:63fa2707690f38f404a79ec9eca786e5f68c185bcaf824c7c6d9536839799046 0B / 92B 1.3s
+#12 extracting sha256:fb47194af07c23ba476c82020f5c6462ec00ed66bd357a5c32d2cbb7da720585
+#12 sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 24.12MB / 33.95MB 1.5s
+#12 sha256:63fa2707690f38f404a79ec9eca786e5f68c185bcaf824c7c6d9536839799046 92B / 92B 1.4s done
+#12 extracting sha256:fb47194af07c23ba476c82020f5c6462ec00ed66bd357a5c32d2cbb7da720585 done
+#12 extracting sha256:4cb8c0d2cc28beed1de437b76f9be01318026f15cc601009f46c36954cdd96e0 done
+#12 extracting sha256:5ed107248614865eca656b1bffadfb13a230adca7df1bcde3220f3bd98d898f3 done
+#12 sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 32.51MB / 33.95MB 1.7s
+#12 sha256:32e3b4ee80e6d8bd5ea2e0a6ee500ea0d4d914f4446a9eef230e6700da8ed8bc 418B / 418B 1.6s done
+#12 sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 33.95MB / 33.95MB 1.7s done
+#12 extracting sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 0.1s
+#12 extracting sha256:d9c585fc0858fb182174b42e967fd91eba8f0c5fe46c0b8474a14a97ba00f9b2 0.6s done
+#12 extracting sha256:554aa2fcd32d16117f10c09421ba2fefb8c6b62265e19c47aeff94a9a50deec8 done
+#12 extracting sha256:f5f21bf3d69502cdd5dd65e973522f62173298ce2c1cf733ba7570f1abbd3da8
+#12 extracting sha256:f5f21bf3d69502cdd5dd65e973522f62173298ce2c1cf733ba7570f1abbd3da8 0.1s done
+#12 ...
+
+#17 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#17 DONE 3.0s
+
+#17 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#17 DONE 3.1s
+
+#12 [vendor 1/4] FROM docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c
+#12 extracting sha256:32e3b4ee80e6d8bd5ea2e0a6ee500ea0d4d914f4446a9eef230e6700da8ed8bc done
+#12 extracting sha256:63fa2707690f38f404a79ec9eca786e5f68c185bcaf824c7c6d9536839799046
+#12 extracting sha256:63fa2707690f38f404a79ec9eca786e5f68c185bcaf824c7c6d9536839799046 done
+#12 ...
+
+#18 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#18 DONE 3.7s
+
+#19 [assets 4/9] RUN npm ci
+#19 2.450 
+#19 2.450 added 66 packages, and audited 67 packages in 2s
+#19 2.450 
+#19 2.450 20 packages are looking for funding
+#19 2.450   run `npm fund` for details
+#19 2.459 
+#19 2.459 4 vulnerabilities (2 high, 2 critical)
+#19 2.459 
+#19 2.459 To address all issues, run:
+#19 2.459   npm audit fix
+#19 2.459 
+#19 2.459 Run `npm audit` for details.
+#19 2.460 npm notice
+#19 2.460 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#19 2.460 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#19 2.460 npm notice To update run: npm install -g npm@12.2.3
+#19 2.460 npm notice
+#19 DONE 3.6s
+
+#18 [runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/
+#18 DONE 3.7s
+
+#20 [runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx
+#20 4.292 ( 1/28) Upgrading zlib (1.3.2-r0 -> 1.4-r0)
+#20 4.351 ( 2/28) Upgrading zstd-libs (1.5.7-r2 -> 1.6.0-r1)
+#20 4.541 ( 3/28) Installing libintl (1.0-r0)
+#20 4.584 ( 4/28) Installing gettext-envsubst (1.0-r0)
+#20 4.642 ( 5/28) Installing libgomp (15.2.0-r5)
+#20 4.733 ( 6/28) Installing gettext-libs (1.0-r0)
+#20 4.915 ( 7/28) Upgrading xz-libs (5.8.3-r0 -> 5.8.4-r0)
+#20 4.988 ( 8/28) Upgrading libxml2 (2.13.9-r2 -> 2.13.9-r5)
+#20 5.204 ( 9/28) Installing gettext (1.0-r0)
+#20 ...
+
+#12 [vendor 1/4] FROM docker.io/library/composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c
+#12 DONE 5.3s
+
+#21 [vendor 2/4] WORKDIR /app
+#21 DONE 0.3s
+
+#20 [runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx
+#20 ...
+
+#22 [vendor 3/4] COPY composer.json composer.lock ./
+#22 DONE 0.5s
+
+#23 [vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH="$(cat /run/secrets/composer_auth)"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader
+#23 0.838 Installing dependencies from lock file
+#23 0.842 Verifying lock file contents can be installed on current platform.
+#23 0.855 Package operations: 80 installs, 0 updates, 0 removals
+#23 0.856   - Downloading doctrine/inflector (2.1.0)
+#23 0.857   - Downloading doctrine/lexer (3.0.1)
+#23 0.857   - Downloading dragonmantank/cron-expression (v3.6.0)
+#23 0.857   - Downloading symfony/polyfill-mbstring (v1.38.2)
+#23 0.857   - Downloading symfony/deprecation-contracts (v3.7.1)
+#23 0.857   - Downloading symfony/http-foundation (v8.1.4)
+#23 0.858   - Downloading fruitcake/php-cors (v1.4.0)
+#23 0.858   - Downloading symfony/polyfill-php80 (v1.37.0)
+#23 0.858   - Downloading psr/http-message (2.0)
+#23 0.858   - Downloading psr/http-client (1.0.3)
+#23 0.858   - Downloading ralouphie/getallheaders (3.0.3)
+#23 0.859   - Downloading psr/http-factory (1.1.0)
+#23 0.859   - Downloading guzzlehttp/psr7 (2.13.0)
+#23 0.859   - Downloading guzzlehttp/promises (2.5.2)
+#23 0.859   - Downloading guzzlehttp/guzzle (7.15.3)
+#23 0.859   - Downloading guzzlehttp/uri-template (v1.0.10)
+#23 0.859   - Downloading laravel/serializable-closure (v2.0.15)
+#23 0.859   - Downloading symfony/var-dumper (v8.1.2)
+#23 0.859   - Downloading symfony/polyfill-intl-normalizer (v1.38.0)
+#23 0.859   - Downloading symfony/polyfill-intl-grapheme (v1.41.0)
+#23 0.859   - Downloading symfony/polyfill-ctype (v1.37.0)
+#23 0.860   - Downloading symfony/string (v8.1.2)
+#23 0.860   - Downloading psr/container (2.0.2)
+#23 0.860   - Downloading symfony/service-contracts (v3.7.1)
+#23 0.860   - Downloading symfony/polyfill-php85 (v1.41.0)
+#23 0.860   - Downloading symfony/console (v8.1.4)
+#23 0.860   - Downloading nikic/php-parser (v5.8.0)
+#23 0.860   - Downloading psy/psysh (v0.12.24)
+#23 0.860   - Downloading voku/portable-ascii (2.1.1)
+#23 0.860   - Downloading phpoption/phpoption (1.9.5)
+#23 0.860   - Downloading graham-campbell/result-type (v1.1.4)
+#23 0.860   - Downloading vlucas/phpdotenv (v5.6.4)
+#23 0.860   - Downloading symfony/css-selector (v8.1.0)
+#23 0.860   - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
+#23 0.861   - Downloading symfony/polyfill-uuid (v1.37.0)
+#23 0.861   - Downloading symfony/uid (v8.1.4)
+#23 0.861   - Downloading symfony/routing (v8.1.2)
+#23 0.861   - Downloading symfony/process (v8.1.0)
+#23 0.861   - Downloading symfony/polyfill-php86 (v1.41.0)
+#23 0.861   - Downloading symfony/polyfill-php84 (v1.38.1)
+#23 0.861   - Downloading symfony/polyfill-intl-idn (v1.38.1)
+#23 0.861   - Downloading symfony/mime (v8.1.4)
+#23 0.861   - Downloading psr/event-dispatcher (1.0.0)
+#23 0.861   - Downloading symfony/event-dispatcher-contracts (v3.7.1)
+#23 0.861   - Downloading symfony/event-dispatcher (v8.1.2)
+#23 0.861   - Downloading psr/log (3.0.2)
+#23 0.862   - Downloading egulias/email-validator (4.0.4)
+#23 0.862   - Downloading symfony/mailer (v8.1.2)
+#23 0.862   - Downloading symfony/error-handler (v8.1.2)
+#23 0.862   - Downloading symfony/http-kernel (v8.1.4)
+#23 0.862   - Downloading symfony/finder (v8.1.1)
+#23 0.862   - Downloading ramsey/collection (2.1.1)
+#23 0.862   - Downloading brick/math (0.18.0)
+#23 0.862   - Downloading ramsey/uuid (4.9.3)
+#23 0.862   - Downloading psr/simple-cache (3.0.0)
+#23 0.862   - Downloading nunomaduro/termwind (v2.4.0)
+#23 0.862   - Downloading symfony/translation-contracts (v3.7.1)
+#23 0.862   - Downloading symfony/translation (v8.1.4)
+#23 0.862   - Downloading psr/clock (1.0.0)
+#23 0.862   - Downloading symfony/clock (v8.1.0)
+#23 0.863   - Downloading carbonphp/carbon-doctrine-types (3.2.0)
+#23 0.863   - Downloading nesbot/carbon (3.13.2)
+#23 0.863   - Downloading monolog/monolog (3.10.0)
+#23 0.863   - Downloading league/uri-interfaces (7.8.1)
+#23 0.863   - Downloading league/uri (7.8.1)
+#23 0.863   - Downloading league/mime-type-detection (1.17.0)
+#23 0.863   - Downloading league/flysystem-local (3.31.0)
+#23 0.863   - Downloading league/flysystem (3.35.2)
+#23 0.863   - Downloading nette/utils (v4.1.5)
+#23 0.863   - Downloading nette/schema (v1.3.5)
+#23 0.863   - Downloading dflydev/dot-access-data (v3.0.3)
+#23 0.863   - Downloading league/config (v1.2.0)
+#23 0.864   - Downloading league/commonmark (2.10.0)
+#23 0.864   - Downloading laravel/prompts (v0.3.22)
+#23 0.864   - Downloading laravel/framework (v13.25.0)
+#23 0.864   - Downloading laravel/tinker (v3.0.2)
+#23 0.864   - Downloading livewire/livewire (v3.8.4)
+#23 0.864   - Downloading livewire/flux (v2.16.0)
+#23 0.864   - Downloading livewire/flux-pro (2.16.0)
+#23 0.864   - Downloading robertogallea/laravel-codicefiscale (3.2.0)
+#23 4.913   - Installing doctrine/inflector (2.1.0): Extracting archive
+#23 4.915   - Installing doctrine/lexer (3.0.1): Extracting archive
+#23 4.915   - Installing dragonmantank/cron-expression (v3.6.0): Extracting archive
+#23 4.916   - Installing symfony/polyfill-mbstring (v1.38.2): Extracting archive
+#23 4.916   - Installing symfony/deprecation-contracts (v3.7.1): Extracting archive
+#23 4.916   - Installing symfony/http-foundation (v8.1.4): Extracting archive
+#23 4.917   - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+#23 4.917   - Installing symfony/polyfill-php80 (v1.37.0): Extracting archive
+#23 4.917   - Installing psr/http-message (2.0): Extracting archive
+#23 4.917   - Installing psr/http-client (1.0.3): Extracting archive
+#23 4.918   - Installing ralouphie/getallheaders (3.0.3): Extracting archive
+#23 4.918   - Installing psr/http-factory (1.1.0): Extracting archive
+#23 4.918   - Installing guzzlehttp/psr7 (2.13.0): Extracting archive
+#23 4.919   - Installing guzzlehttp/promises (2.5.2): Extracting archive
+#23 4.919   - Installing guzzlehttp/guzzle (7.15.3): Extracting archive
+#23 4.919   - Installing guzzlehttp/uri-template (v1.0.10): Extracting archive
+#23 4.919   - Installing laravel/serializable-closure (v2.0.15): Extracting archive
+#23 4.919   - Installing symfony/var-dumper (v8.1.2): Extracting archive
+#23 4.919   - Installing symfony/polyfill-intl-normalizer (v1.38.0): Extracting archive
+#23 4.919   - Installing symfony/polyfill-intl-grapheme (v1.41.0): Extracting archive
+#23 4.919   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+#23 4.919   - Installing symfony/string (v8.1.2): Extracting archive
+#23 4.920   - Installing psr/container (2.0.2): Extracting archive
+#23 4.920   - Installing symfony/service-contracts (v3.7.1): Extracting archive
+#23 4.920   - Installing symfony/polyfill-php85 (v1.41.0): Extracting archive
+#23 4.920   - Installing symfony/console (v8.1.4): Extracting archive
+#23 4.920   - Installing nikic/php-parser (v5.8.0): Extracting archive
+#23 4.920   - Installing psy/psysh (v0.12.24): Extracting archive
+#23 4.920   - Installing voku/portable-ascii (2.1.1): Extracting archive
+#23 4.920   - Installing phpoption/phpoption (1.9.5): Extracting archive
+#23 4.922   - Installing graham-campbell/result-type (v1.1.4): Extracting archive
+#23 4.922   - Installing vlucas/phpdotenv (v5.6.4): Extracting archive
+#23 4.922   - Installing symfony/css-selector (v8.1.0): Extracting archive
+#23 4.922   - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+#23 4.922   - Installing symfony/polyfill-uuid (v1.37.0): Extracting archive
+#23 4.923   - Installing symfony/uid (v8.1.4): Extracting archive
+#23 4.923   - Installing symfony/routing (v8.1.2): Extracting archive
+#23 4.923   - Installing symfony/process (v8.1.0): Extracting archive
+#23 4.923   - Installing symfony/polyfill-php86 (v1.41.0): Extracting archive
+#23 4.924   - Installing symfony/polyfill-php84 (v1.38.1): Extracting archive
+#23 4.924   - Installing symfony/polyfill-intl-idn (v1.38.1): Extracting archive
+#23 4.924   - Installing symfony/mime (v8.1.4): Extracting archive
+#23 4.924   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+#23 4.925   - Installing symfony/event-dispatcher-contracts (v3.7.1): Extracting archive
+#23 4.925   - Installing symfony/event-dispatcher (v8.1.2): Extracting archive
+#23 4.925   - Installing psr/log (3.0.2): Extracting archive
+#23 4.925   - Installing egulias/email-validator (4.0.4): Extracting archive
+#23 4.925   - Installing symfony/mailer (v8.1.2): Extracting archive
+#23 4.926   - Installing symfony/error-handler (v8.1.2): Extracting archive
+#23 4.926   - Installing symfony/http-kernel (v8.1.4): Extracting archive
+#23 4.926   - Installing symfony/finder (v8.1.1): Extracting archive
+#23 4.926   - Installing ramsey/collection (2.1.1): Extracting archive
+#23 4.927   - Installing brick/math (0.18.0): Extracting archive
+#23 4.927   - Installing ramsey/uuid (4.9.3): Extracting archive
+#23 4.927   - Installing psr/simple-cache (3.0.0): Extracting archive
+#23 4.927   - Installing nunomaduro/termwind (v2.4.0): Extracting archive
+#23 4.927   - Installing symfony/translation-contracts (v3.7.1): Extracting archive
+#23 4.928   - Installing symfony/translation (v8.1.4): Extracting archive
+#23 4.928   - Installing psr/clock (1.0.0): Extracting archive
+#23 4.928   - Installing symfony/clock (v8.1.0): Extracting archive
+#23 4.928   - Installing carbonphp/carbon-doctrine-types (3.2.0): Extracting archive
+#23 4.928   - Installing nesbot/carbon (3.13.2): Extracting archive
+#23 4.929   - Installing monolog/monolog (3.10.0): Extracting archive
+#23 4.929   - Installing league/uri-interfaces (7.8.1): Extracting archive
+#23 4.929   - Installing league/uri (7.8.1): Extracting archive
+#23 4.929   - Installing league/mime-type-detection (1.17.0): Extracting archive
+#23 4.929   - Installing league/flysystem-local (3.31.0): Extracting archive
+#23 4.930   - Installing league/flysystem (3.35.2): Extracting archive
+#23 4.930   - Installing nette/utils (v4.1.5): Extracting archive
+#23 4.930   - Installing nette/schema (v1.3.5): Extracting archive
+#23 4.930   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+#23 4.930   - Installing league/config (v1.2.0): Extracting archive
+#23 4.930   - Installing league/commonmark (2.10.0): Extracting archive
+#23 4.931   - Installing laravel/prompts (v0.3.22): Extracting archive
+#23 4.931   - Installing laravel/framework (v13.25.0): Extracting archive
+#23 4.931   - Installing laravel/tinker (v3.0.2): Extracting archive
+#23 4.931   - Installing livewire/livewire (v3.8.4): Extracting archive
+#23 4.931   - Installing livewire/flux (v2.16.0): Extracting archive
+#23 4.931   - Installing livewire/flux-pro (2.16.0): Extracting archive
+#23 4.931   - Installing robertogallea/laravel-codicefiscale (3.2.0): Extracting archive
+#23 5.663 Generating optimized autoload files
+#23 6.745 55 packages you are using are looking for funding.
+#23 6.745 Use the `composer fund` command to find out more!
+#23 DONE 7.1s
+
+#20 [runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx
+#20 5.960 (10/28) Installing pkgconf (2.5.1-r0)
+#20 6.004 (11/28) Installing zlib-dev (1.4-r0)
+#20 6.042 (12/28) Upgrading xz (5.8.3-r0 -> 5.8.4-r0)
+#20 6.089 (13/28) Installing xz-dev (5.8.4-r0)
+#20 6.134 (14/28) Installing libxml2-utils (2.13.9-r5)
+#20 6.170 (15/28) Installing libxml2-dev (2.13.9-r5)
+#20 6.229 (16/28) Installing libbz2 (1.0.8-r6)
+#20 6.266 (17/28) Installing libzip (1.11.4-r2)
+#20 6.308 (18/28) Installing libzip-tools (1.11.4-r2)
+#20 6.344 (19/28) Installing bzip2-dev (1.0.8-r6)
+#20 6.373 (20/28) Installing libstdc++ (15.2.0-r5)
+#20 6.673 (21/28) Installing zstd (1.6.0-r1)
+#20 6.738 (22/28) Installing zstd-dev (1.6.0-r1)
+#20 6.781 (23/28) Installing libzip-dev (1.11.4-r2)
+#20 6.814 (24/28) Installing pcre2 (10.49-r0)
+#20 6.928 (25/28) Installing nginx (1.30.8-r1)
+#20 6.994   Executing nginx-1.30.8-r1.pre-install
+#20 7.173   Executing nginx-1.30.8-r1.post-install
+#20 7.179 (26/28) Upgrading sqlite-libs (3.53.2-r0 -> 3.53.4-r0)
+#20 7.422 (27/28) Installing sqlite (3.53.4-r0)
+#20 7.707 (28/28) Installing sqlite-dev (3.53.4-r0)
+#20 7.776 Executing busybox-1.37.0-r31.trigger
+#20 7.785 OK: 45.2 MiB in 63 packages
+#20 8.985 ( 1/24) Upgrading musl (1.2.6-r2 -> 1.2.6-r3)
+#20 9.027 ( 2/24) Installing m4 (1.4.20-r1)
+#20 9.059 ( 3/24) Installing perl (5.42.3-r0)
+#20 9.318 ( 4/24) Installing autoconf (2.73-r0)
+#20 9.358 ( 5/24) Installing dpkg-dev (1.23.7-r0)
+#20 9.400 ( 6/24) Installing libmd (1.2.0-r0)
+#20 9.429 ( 7/24) Installing dpkg (1.23.7-r0)
+#20 9.467 ( 8/24) Installing libmagic (5.47-r2)
+#20 9.512 ( 9/24) Installing file (5.47-r2)
+#20 9.543 (10/24) Installing libstdc++-dev (15.2.0-r5)
+#20 9.661 (11/24) Installing jansson (2.15.0-r0)
+#20 9.691 (12/24) Installing binutils (2.45.1-r1)
+#20 9.769 (13/24) Installing libgcc-static (15.2.0-r5)
+#20 9.823 (14/24) Installing libatomic (15.2.0-r5)
+#20 9.851 (15/24) Installing gmp (6.3.0-r4)
+#20 9.885 (16/24) Installing isl26 (0.26-r2)
+#20 9.928 (17/24) Installing mpfr4 (4.2.2-r0)
+#20 9.962 (18/24) Installing mpc1 (1.3.1-r1)
+#20 9.993 (19/24) Installing gcc (15.2.0-r5)
+#20 11.73 (20/24) Installing musl-dev (1.2.6-r3)
+#20 11.85 (21/24) Installing g++ (15.2.0-r5)
+#20 12.48 (22/24) Installing make (4.4.1-r4)
+#20 12.51 (23/24) Installing re2c (4.5.1-r0)
+#20 12.64 (24/24) Installing .phpize-deps (20261202.094324)
+#20 12.64 Executing busybox-1.37.0-r31.trigger
+#20 12.64 OK: 360.0 MiB in 86 packages
+#20 12.70 Configuring for:
+#20 12.70 PHP Version:             8.4
+#20 12.70 PHP Api Version:         20240924
+#20 12.70 Zend Module Api No:      20240924
+#20 12.70 Zend Extension Api No:   420240924
+#20 13.30 checking for grep that handles long lines and -e... /bin/grep
+#20 13.33 checking for egrep... /bin/grep -E
+#20 13.34 checking for a sed that does not truncate output... /bin/sed
+#20 13.35 checking build system type... x86_64-pc-linux-musl
+#20 13.36 checking host system type... x86_64-pc-linux-musl
+#20 13.36 checking target system type... x86_64-pc-linux-musl
+#20 13.38 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#20 13.40 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#20 13.43 checking for gawk... no
+#20 13.43 checking for nawk... no
+#20 13.43 checking for awk... awk
+#20 13.43 checking if awk is broken... no
+#20 13.44 checking for pkg-config... /usr/bin/pkg-config
+#20 13.44 checking pkg-config is at least version 0.9.0... yes
+#20 13.44 checking for cc... cc
+#20 13.45 checking whether the C compiler works... yes
+#20 13.52 checking for C compiler default output file name... a.out
+#20 13.53 checking for suffix of executables... 
+#20 13.55 checking whether we are cross compiling... no
+#20 13.58 checking for suffix of object files... o
+#20 13.61 checking whether the compiler supports GNU C... yes
+#20 13.63 checking whether cc accepts -g... yes
+#20 13.65 checking for cc option to enable C23 features... unsupported
+#20 13.69 checking for cc option to enable C11 features... none needed
+#20 13.74 checking how to run the C preprocessor... cc -E
+#20 13.78 checking for egrep -e... (cached) /bin/grep -E
+#20 13.78 checking for icc... no
+#20 13.79 checking for suncc... no
+#20 13.79 checking for system library directory... lib
+#20 13.79 checking if compiler supports -Wl,-rpath,... yes
+#20 13.84 checking for PHP prefix... /usr/local
+#20 13.84 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#20 13.84 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#20 13.84 checking for PHP installed headers prefix... /usr/local/include/php
+#20 13.84 checking if debugging is enabled... no
+#20 13.85 checking if PHP is built with thread safety (ZTS)... no
+#20 13.87 
+#20 13.87 Configuring extension
+#20 13.87 checking for sqlite 3 support for PDO... yes, shared
+#20 13.87 checking for PDO includes... /usr/local/include/php/ext
+#20 13.87 checking for sqlite3 >= 3.7.7... yes
+#20 13.88 checking for sqlite3_close_v2 in -lsqlite3... yes
+#20 13.91 checking for sqlite3_column_table_name in -lsqlite3... yes
+#20 13.94 checking for sqlite3_load_extension in -lsqlite3... yes
+#20 13.97 
+#20 13.97 Configuring libtool
+#20 13.97 checking for a sed that does not truncate output... /bin/sed
+#20 13.98 checking for ld used by cc... /usr/x86_64-alpine-linux-musl/bin/ld
+#20 13.98 checking if the linker (/usr/x86_64-alpine-linux-musl/bin/ld) is GNU ld... yes
+#20 13.98 checking for /usr/x86_64-alpine-linux-musl/bin/ld option to reload object files... -r
+#20 13.99 checking for BSD-compatible nm... /usr/bin/nm -B
+#20 13.99 checking whether ln -s works... yes
+#20 13.99 checking how to recognize dependent libraries... pass_all
+#20 14.00 checking for stdio.h... yes
+#20 14.01 checking for stdlib.h... yes
+#20 14.03 checking for string.h... yes
+#20 14.04 checking for inttypes.h... yes
+#20 14.05 checking for stdint.h... yes
+#20 14.07 checking for strings.h... yes
+#20 14.09 checking for sys/stat.h... yes
+#20 14.10 checking for sys/types.h... yes
+#20 14.12 checking for unistd.h... yes
+#20 14.14 checking for dlfcn.h... yes
+#20 14.16 checking the maximum length of command line arguments... 98304
+#20 14.16 checking command to parse /usr/bin/nm -B output from cc object... ok
+#20 14.21 checking for objdir... .libs
+#20 14.21 checking for ar... ar
+#20 14.21 checking for ranlib... ranlib
+#20 14.21 checking for strip... strip
+#20 14.25 checking if cc supports -fno-rtti -fno-exceptions... no
+#20 14.27 checking for cc option to produce PIC... -fPIC
+#20 14.27 checking if cc PIC flag -fPIC works... yes
+#20 14.28 checking if cc static flag -static works... yes
+#20 14.30 checking if cc supports -c -o file.o... yes
+#20 14.32 checking whether the cc linker (/usr/x86_64-alpine-linux-musl/bin/ld -m elf_x86_64) supports shared libraries... yes
+#20 14.34 checking whether -lc should be explicitly linked in... no
+#20 14.36 checking dynamic linker characteristics... GNU/Linux ld.so
+#20 14.36 checking how to hardcode library paths into programs... immediate
+#20 14.36 checking whether stripping libraries is possible... yes
+#20 14.36 checking if libtool supports shared libraries... yes
+#20 14.36 checking whether to build shared libraries... yes
+#20 14.36 checking whether to build static libraries... no
+#20 14.42 
+#20 14.42 creating libtool
+#20 14.45 appending configuration tag "CXX" to libtool
+#20 14.53 
+#20 14.53 Generating files
+#20 14.55 configure: creating build directories
+#20 14.56 configure: creating Makefile
+#20 14.56 configure: patching config.h.in
+#20 14.58 configure: creating ./config.status
+#20 14.61 config.status: creating config.h
+#20 14.64 /bin/sh /usr/src/php/ext/pdo_sqlite/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/pdo_sqlite.c -o pdo_sqlite.lo  -MMD -MF pdo_sqlite.dep -MT pdo_sqlite.lo
+#20 ...
+
+#24 [assets 5/9] COPY --from=vendor /app/vendor ./vendor
+#24 DONE 1.2s
+
+#25 [assets 6/9] COPY vite.config.js ./
+#25 DONE 0.1s
+
+#20 [runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx
+#20 14.68 mkdir .libs
+#20 14.69  cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/pdo_sqlite.c -MMD -MF pdo_sqlite.dep -MT pdo_sqlite.lo  -fPIC -DPIC -o .libs/pdo_sqlite.o
+#20 ...
+
+#26 [assets 7/9] COPY resources ./resources
+#26 DONE 0.3s
+
+#20 [runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx
+#20 15.32 /bin/sh /usr/src/php/ext/pdo_sqlite/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/sqlite_driver.c -o sqlite_driver.lo  -MMD -MF sqlite_driver.dep -MT sqlite_driver.lo
+#20 15.37  cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/sqlite_driver.c -MMD -MF sqlite_driver.dep -MT sqlite_driver.lo  -fPIC -DPIC -o .libs/sqlite_driver.o
+#20 ...
+
+#27 [assets 8/9] COPY public ./public
+#27 DONE 0.4s
+
+#28 [assets 9/9] RUN npm run build
+#28 0.998 
+#28 0.998 > build
+#28 0.998 > vite build
+#28 0.998 
+#28 1.453 vite v8.2.1 building client environment for production...
+#28 2.987 [plugin laravel:fonts] Optimized font fallbacks require the optional "fontaine" package. Install it, or set "optimizedFallbacks: false" on your fonts to disable the feature.
+#28 2.989 [2Ktransforming...✓ 3 modules transformed.
+#28 4.977 rendering chunks...
+#28 4.985 computing gzip size...
+#28 4.991 public/build/manifest.json                                     3.73 kB │ gzip:  0.59 kB
+#28 4.991 public/build/assets/space-grotesk-700-normal-RjhwGPKo.woff2   12.84 kB
+#28 4.991 public/build/assets/ibm-plex-mono-400-normal-CvHOgSBP.woff    13.14 kB
+#28 4.991 public/build/assets/ibm-plex-mono-500-normal-CB9ihrfo.woff    13.15 kB
+#28 4.991 public/build/assets/ibm-plex-mono-600-normal-DWFSQ4vo.woff    13.20 kB
+#28 4.991 public/build/assets/space-grotesk-600-normal-DjKNqYRj.woff2   13.28 kB
+#28 4.991 public/build/assets/space-grotesk-500-normal-lFbtlQH6.woff2   13.31 kB
+#28 4.991 public/build/assets/space-grotesk-400-normal-CJ-V5oYT.woff2   13.38 kB
+#28 4.991 public/build/assets/ibm-plex-mono-400-normal-DMJ8VG8y.woff2   14.70 kB
+#28 4.991 public/build/assets/ibm-plex-mono-500-normal-DSY6xOcd.woff2   14.88 kB
+#28 4.991 public/build/assets/ibm-plex-mono-600-normal-BgSNZQsw.woff2   15.62 kB
+#28 4.991 public/build/assets/space-grotesk-700-normal-CwsQ-cCU.woff    16.41 kB
+#28 4.991 public/build/assets/space-grotesk-600-normal-BflQw4A9.woff    16.88 kB
+#28 4.991 public/build/assets/space-grotesk-500-normal-CNSSEhBt.woff    16.98 kB
+#28 4.991 public/build/assets/space-grotesk-400-normal-BnQMeOim.woff    17.00 kB
+#28 4.991 public/build/fonts-manifest.json                              18.30 kB │ gzip:  1.24 kB
+#28 4.991 public/build/assets/newsreader-400-normal-BFBkh4jY.woff2      22.48 kB
+#28 4.991 public/build/assets/newsreader-500-normal-B66TYsaK.woff2      23.62 kB
+#28 4.991 public/build/assets/newsreader-600-normal-30OJ_TG_.woff2      23.87 kB
+#28 4.991 public/build/assets/newsreader-400-normal-gRTjlS2D.woff       28.28 kB
+#28 4.991 public/build/assets/newsreader-500-normal-DFwuUcdu.woff       29.63 kB
+#28 4.991 public/build/assets/newsreader-600-normal-DUnT2r2g.woff       29.78 kB
+#28 4.991 public/build/assets/fonts-DVjbtAXx.css                         7.62 kB │ gzip:  0.65 kB
+#28 4.991 public/build/assets/app-DSwKBHFN.css                         324.92 kB │ gzip: 42.84 kB
+#28 4.991 public/build/assets/app-BvRk9kiK.js                            0.00 kB │ gzip:  0.02 kB
+#28 4.991 
+#28 4.992 ✓ built in 3.54s
+#28 4.993 [33m[PLUGIN_TIMINGS] [0mYour build spent 99% of 3.5s inside plugin hooks (3.5s).
+#28 4.993 Measured inside the callback, so queue time is excluded and time the callback itself awaited is not:
+#28 4.993   - @tailwindcss/vite:generate:build transform (52%, 1.8s, 1 call)
+#28 4.993   - laravel:fonts buildStart (43%, 1.5s, 1 call)
+#28 4.993 See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+#28 4.993 
+#28 DONE 5.3s
+
+#20 [runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx
+#20 15.82 /bin/sh /usr/src/php/ext/pdo_sqlite/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/sqlite_statement.c -o sqlite_statement.lo  -MMD -MF sqlite_statement.dep -MT sqlite_statement.lo
+#20 15.86  cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/sqlite_statement.c -MMD -MF sqlite_statement.dep -MT sqlite_statement.lo  -fPIC -DPIC -o .libs/sqlite_statement.o
+#20 16.15 /bin/sh /usr/src/php/ext/pdo_sqlite/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/sqlite_sql_parser.c -o sqlite_sql_parser.lo  -MMD -MF sqlite_sql_parser.dep -MT sqlite_sql_parser.lo
+#20 16.19  cc -I. -I/usr/src/php/ext/pdo_sqlite -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_sqlite/sqlite_sql_parser.c -MMD -MF sqlite_sql_parser.dep -MT sqlite_sql_parser.lo  -fPIC -DPIC -o .libs/sqlite_sql_parser.o
+#20 16.33 /bin/sh /usr/src/php/ext/pdo_sqlite/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pdo_sqlite.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pdo_sqlite/modules  pdo_sqlite.lo sqlite_driver.lo sqlite_statement.lo sqlite_sql_parser.lo -lsqlite3
+#20 16.37 cc -shared  .libs/pdo_sqlite.o .libs/sqlite_driver.o .libs/sqlite_statement.o .libs/sqlite_sql_parser.o  -lsqlite3  -Wl,-O1 -Wl,-soname -Wl,pdo_sqlite.so -o .libs/pdo_sqlite.so
+#20 16.38 creating pdo_sqlite.la
+#20 16.38 (cd .libs && rm -f pdo_sqlite.la && ln -s ../pdo_sqlite.la pdo_sqlite.la)
+#20 16.38 /bin/sh /usr/src/php/ext/pdo_sqlite/libtool --tag=CC --mode=install cp ./pdo_sqlite.la /usr/src/php/ext/pdo_sqlite/modules
+#20 16.40 cp ./.libs/pdo_sqlite.so /usr/src/php/ext/pdo_sqlite/modules/pdo_sqlite.so
+#20 16.40 cp ./.libs/pdo_sqlite.lai /usr/src/php/ext/pdo_sqlite/modules/pdo_sqlite.la
+#20 16.41 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pdo_sqlite/modules
+#20 16.41 ----------------------------------------------------------------------
+#20 16.41 Libraries have been installed in:
+#20 16.41    /usr/src/php/ext/pdo_sqlite/modules
+#20 16.41 
+#20 16.41 If you ever happen to want to link against installed libraries
+#20 16.41 in a given directory, LIBDIR, you must either use libtool, and
+#20 16.41 specify the full pathname of the library, or use the `-LLIBDIR'
+#20 16.41 flag during linking and do at least one of the following:
+#20 16.41    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#20 16.41      during execution
+#20 16.41    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#20 16.41      during linking
+#20 16.41    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#20 16.41 
+#20 16.41 See any operating system documentation about shared libraries for
+#20 16.41 more information, such as the ld(1) and ld.so(8) manual pages.
+#20 16.41 ----------------------------------------------------------------------
+#20 16.41 
+#20 16.41 Build complete.
+#20 16.41 Don't forget to run 'make test'.
+#20 16.41 
+#20 16.48 + strip --strip-all modules/pdo_sqlite.so
+#20 16.50 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#20 16.57 
+#20 16.57 warning: pdo_sqlite (pdo_sqlite) is already loaded!
+#20 16.57 
+#20 16.57 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#20 16.58 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#20 16.58 find . -name \*.la -o -name \*.a | xargs rm -f
+#20 16.58 find . -name \*.so | xargs rm -f
+#20 16.58 find . -name .libs -a -type d|xargs rm -rf
+#20 16.58 rm -f libphp.la      modules/* libs/*
+#20 16.58 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#20 16.58 rm -f ext/opcache/jit/ir/minilua
+#20 16.58 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#20 16.58 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#20 16.59 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#20 16.61 Configuring for:
+#20 16.61 PHP Version:             8.4
+#20 16.61 PHP Api Version:         20240924
+#20 16.61 Zend Module Api No:      20240924
+#20 16.61 Zend Extension Api No:   420240924
+#20 17.20 checking for grep that handles long lines and -e... /bin/grep
+#20 17.23 checking for egrep... /bin/grep -E
+#20 17.23 checking for a sed that does not truncate output... /bin/sed
+#20 17.24 checking build system type... x86_64-pc-linux-musl
+#20 17.24 checking host system type... x86_64-pc-linux-musl
+#20 17.24 checking target system type... x86_64-pc-linux-musl
+#20 17.26 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#20 17.28 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#20 17.29 checking for gawk... no
+#20 17.29 checking for nawk... no
+#20 17.29 checking for awk... awk
+#20 17.29 checking if awk is broken... no
+#20 17.29 checking for pkg-config... /usr/bin/pkg-config
+#20 17.29 checking pkg-config is at least version 0.9.0... yes
+#20 17.29 checking for cc... cc
+#20 17.31 checking whether the C compiler works... yes
+#20 17.34 checking for C compiler default output file name... a.out
+#20 17.34 checking for suffix of executables... 
+#20 17.37 checking whether we are cross compiling... no
+#20 17.40 checking for suffix of object files... o
+#20 17.42 checking whether the compiler supports GNU C... yes
+#20 17.43 checking whether cc accepts -g... yes
+#20 17.45 checking for cc option to enable C23 features... unsupported
+#20 17.48 checking for cc option to enable C11 features... none needed
+#20 17.54 checking how to run the C preprocessor... cc -E
+#20 17.58 checking for egrep -e... (cached) /bin/grep -E
+#20 17.58 checking for icc... no
+#20 17.59 checking for suncc... no
+#20 17.60 checking for system library directory... lib
+#20 17.60 checking if compiler supports -Wl,-rpath,... yes
+#20 17.64 checking for PHP prefix... /usr/local
+#20 17.64 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#20 17.64 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#20 17.64 checking for PHP installed headers prefix... /usr/local/include/php
+#20 17.64 checking if debugging is enabled... no
+#20 17.65 checking if PHP is built with thread safety (ZTS)... no
+#20 17.66 
+#20 17.66 Configuring extension
+#20 17.66 checking for zip archive read/write support... yes, shared
+#20 17.66 checking for libzip >= 0.11 libzip != 1.3.1 libzip != 1.7.0... yes
+#20 17.66 checking for zip_file_set_mtime in -lzip... yes
+#20 17.70 checking for zip_file_set_encryption in -lzip... yes
+#20 17.74 checking for zip_libzip_version in -lzip... yes
+#20 17.78 checking for zip_register_progress_callback_with_state in -lzip... yes
+#20 17.82 checking for zip_register_cancel_callback_with_state in -lzip... yes
+#20 17.86 checking for zip_compression_method_supported in -lzip... yes
+#20 17.90 
+#20 17.90 Configuring libtool
+#20 17.90 checking for a sed that does not truncate output... /bin/sed
+#20 17.90 checking for ld used by cc... /usr/x86_64-alpine-linux-musl/bin/ld
+#20 17.91 checking if the linker (/usr/x86_64-alpine-linux-musl/bin/ld) is GNU ld... yes
+#20 17.91 checking for /usr/x86_64-alpine-linux-musl/bin/ld option to reload object files... -r
+#20 17.91 checking for BSD-compatible nm... /usr/bin/nm -B
+#20 17.91 checking whether ln -s works... yes
+#20 17.91 checking how to recognize dependent libraries... pass_all
+#20 17.93 checking for stdio.h... yes
+#20 17.95 checking for stdlib.h... yes
+#20 17.96 checking for string.h... yes
+#20 17.97 checking for inttypes.h... yes
+#20 17.99 checking for stdint.h... yes
+#20 18.00 checking for strings.h... yes
+#20 18.02 checking for sys/stat.h... yes
+#20 18.03 checking for sys/types.h... yes
+#20 18.04 checking for unistd.h... yes
+#20 18.06 checking for dlfcn.h... yes
+#20 18.08 checking the maximum length of command line arguments... 98304
+#20 18.08 checking command to parse /usr/bin/nm -B output from cc object... ok
+#20 18.12 checking for objdir... .libs
+#20 18.12 checking for ar... ar
+#20 18.12 checking for ranlib... ranlib
+#20 18.12 checking for strip... strip
+#20 18.16 checking if cc supports -fno-rtti -fno-exceptions... no
+#20 18.17 checking for cc option to produce PIC... -fPIC
+#20 18.17 checking if cc PIC flag -fPIC works... yes
+#20 18.19 checking if cc static flag -static works... yes
+#20 18.21 checking if cc supports -c -o file.o... yes
+#20 18.23 checking whether the cc linker (/usr/x86_64-alpine-linux-musl/bin/ld -m elf_x86_64) supports shared libraries... yes
+#20 18.24 checking whether -lc should be explicitly linked in... no
+#20 18.26 checking dynamic linker characteristics... GNU/Linux ld.so
+#20 18.27 checking how to hardcode library paths into programs... immediate
+#20 18.27 checking whether stripping libraries is possible... yes
+#20 18.27 checking if libtool supports shared libraries... yes
+#20 18.27 checking whether to build shared libraries... yes
+#20 18.27 checking whether to build static libraries... no
+#20 18.33 
+#20 18.33 creating libtool
+#20 18.36 appending configuration tag "CXX" to libtool
+#20 18.37 
+#20 18.37 Generating files
+#20 18.38 configure: creating build directories
+#20 18.39 configure: creating Makefile
+#20 18.39 configure: patching config.h.in
+#20 18.39 configure: creating ./config.status
+#20 18.42 config.status: creating config.h
+#20 18.45 /bin/sh /usr/src/php/ext/zip/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/php_zip.c -o php_zip.lo  -MMD -MF php_zip.dep -MT php_zip.lo
+#20 18.49 mkdir .libs
+#20 18.49  cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/php_zip.c -MMD -MF php_zip.dep -MT php_zip.lo  -fPIC -DPIC -o .libs/php_zip.o
+#20 20.21 /bin/sh /usr/src/php/ext/zip/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/zip_stream.c -o zip_stream.lo  -MMD -MF zip_stream.dep -MT zip_stream.lo
+#20 20.26  cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/zip_stream.c -MMD -MF zip_stream.dep -MT zip_stream.lo  -fPIC -DPIC -o .libs/zip_stream.o
+#20 20.45 /bin/sh /usr/src/php/ext/zip/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o zip.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/zip/modules  php_zip.lo zip_stream.lo -lzip
+#20 20.50 cc -shared  .libs/php_zip.o .libs/zip_stream.o  -lzip  -Wl,-O1 -Wl,-soname -Wl,zip.so -o .libs/zip.so
+#20 20.51 creating zip.la
+#20 20.51 (cd .libs && rm -f zip.la && ln -s ../zip.la zip.la)
+#20 20.52 /bin/sh /usr/src/php/ext/zip/libtool --tag=CC --mode=install cp ./zip.la /usr/src/php/ext/zip/modules
+#20 20.53 cp ./.libs/zip.so /usr/src/php/ext/zip/modules/zip.so
+#20 20.53 cp ./.libs/zip.lai /usr/src/php/ext/zip/modules/zip.la
+#20 20.54 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/zip/modules
+#20 20.55 ----------------------------------------------------------------------
+#20 20.55 Libraries have been installed in:
+#20 20.55    /usr/src/php/ext/zip/modules
+#20 20.55 
+#20 20.55 If you ever happen to want to link against installed libraries
+#20 20.55 in a given directory, LIBDIR, you must either use libtool, and
+#20 20.55 specify the full pathname of the library, or use the `-LLIBDIR'
+#20 20.55 flag during linking and do at least one of the following:
+#20 20.55    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#20 20.55      during execution
+#20 20.55    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#20 20.55      during linking
+#20 20.55    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#20 20.55 
+#20 20.55 See any operating system documentation about shared libraries for
+#20 20.55 more information, such as the ld(1) and ld.so(8) manual pages.
+#20 20.55 ----------------------------------------------------------------------
+#20 20.55 
+#20 20.55 Build complete.
+#20 20.55 Don't forget to run 'make test'.
+#20 20.55 
+#20 20.56 + strip --strip-all modules/zip.so
+#20 20.58 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#20 20.64 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#20 20.64 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#20 20.67 find . -name \*.la -o -name \*.a | xargs rm -f
+#20 20.68 find . -name \*.so | xargs rm -f
+#20 20.68 find . -name .libs -a -type d|xargs rm -rf
+#20 20.68 rm -f libphp.la      modules/* libs/*
+#20 20.68 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#20 20.68 rm -f ext/opcache/jit/ir/minilua
+#20 20.68 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#20 20.68 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#20 20.68 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#20 20.71 Configuring for:
+#20 20.71 PHP Version:             8.4
+#20 20.71 PHP Api Version:         20240924
+#20 20.71 Zend Module Api No:      20240924
+#20 20.71 Zend Extension Api No:   420240924
+#20 21.30 checking for grep that handles long lines and -e... /bin/grep
+#20 21.33 checking for egrep... /bin/grep -E
+#20 21.33 checking for a sed that does not truncate output... /bin/sed
+#20 21.34 checking build system type... x86_64-pc-linux-musl
+#20 21.35 checking host system type... x86_64-pc-linux-musl
+#20 21.35 checking target system type... x86_64-pc-linux-musl
+#20 21.36 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#20 21.38 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#20 21.39 checking for gawk... no
+#20 21.39 checking for nawk... no
+#20 21.39 checking for awk... awk
+#20 21.39 checking if awk is broken... no
+#20 21.39 checking for pkg-config... /usr/bin/pkg-config
+#20 21.39 checking pkg-config is at least version 0.9.0... yes
+#20 21.39 checking for cc... cc
+#20 21.41 checking whether the C compiler works... yes
+#20 21.43 checking for C compiler default output file name... a.out
+#20 21.43 checking for suffix of executables... 
+#20 21.46 checking whether we are cross compiling... no
+#20 21.49 checking for suffix of object files... o
+#20 21.51 checking whether the compiler supports GNU C... yes
+#20 21.53 checking whether cc accepts -g... yes
+#20 21.55 checking for cc option to enable C23 features... unsupported
+#20 21.59 checking for cc option to enable C11 features... none needed
+#20 21.63 checking how to run the C preprocessor... cc -E
+#20 21.68 checking for egrep -e... (cached) /bin/grep -E
+#20 21.68 checking for icc... no
+#20 21.69 checking for suncc... no
+#20 21.70 checking for system library directory... lib
+#20 21.70 checking if compiler supports -Wl,-rpath,... yes
+#20 21.73 checking for PHP prefix... /usr/local
+#20 21.73 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#20 21.73 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#20 21.73 checking for PHP installed headers prefix... /usr/local/include/php
+#20 21.73 checking if debugging is enabled... no
+#20 21.75 checking if PHP is built with thread safety (ZTS)... no
+#20 21.76 
+#20 21.76 Configuring extension
+#20 21.76 checking whether to enable DOM support... yes, shared
+#20 21.76 checking for libxml-2.0 >= 2.9.4... yes
+#20 21.89 
+#20 21.89 Configuring libtool
+#20 21.89 checking for a sed that does not truncate output... /bin/sed
+#20 21.89 checking for ld used by cc... /usr/x86_64-alpine-linux-musl/bin/ld
+#20 21.90 checking if the linker (/usr/x86_64-alpine-linux-musl/bin/ld) is GNU ld... yes
+#20 21.90 checking for /usr/x86_64-alpine-linux-musl/bin/ld option to reload object files... -r
+#20 21.90 checking for BSD-compatible nm... /usr/bin/nm -B
+#20 21.90 checking whether ln -s works... yes
+#20 21.90 checking how to recognize dependent libraries... pass_all
+#20 21.92 checking for stdio.h... yes
+#20 21.94 checking for stdlib.h... yes
+#20 21.95 checking for string.h... yes
+#20 21.97 checking for inttypes.h... yes
+#20 21.99 checking for stdint.h... yes
+#20 22.01 checking for strings.h... yes
+#20 22.03 checking for sys/stat.h... yes
+#20 22.05 checking for sys/types.h... yes
+#20 22.06 checking for unistd.h... yes
+#20 22.08 checking for dlfcn.h... yes
+#20 22.10 checking the maximum length of command line arguments... 98304
+#20 22.10 checking command to parse /usr/bin/nm -B output from cc object... ok
+#20 22.15 checking for objdir... .libs
+#20 22.15 checking for ar... ar
+#20 22.15 checking for ranlib... ranlib
+#20 22.15 checking for strip... strip
+#20 22.19 checking if cc supports -fno-rtti -fno-exceptions... no
+#20 22.20 checking for cc option to produce PIC... -fPIC
+#20 22.20 checking if cc PIC flag -fPIC works... yes
+#20 22.22 checking if cc static flag -static works... yes
+#20 22.25 checking if cc supports -c -o file.o... yes
+#20 22.28 checking whether the cc linker (/usr/x86_64-alpine-linux-musl/bin/ld -m elf_x86_64) supports shared libraries... yes
+#20 22.31 checking whether -lc should be explicitly linked in... no
+#20 22.36 checking dynamic linker characteristics... GNU/Linux ld.so
+#20 22.37 checking how to hardcode library paths into programs... immediate
+#20 22.37 checking whether stripping libraries is possible... yes
+#20 22.38 checking if libtool supports shared libraries... yes
+#20 22.38 checking whether to build shared libraries... yes
+#20 22.38 checking whether to build static libraries... no
+#20 22.51 
+#20 22.51 creating libtool
+#20 22.53 appending configuration tag "CXX" to libtool
+#20 22.54 
+#20 22.54 Generating files
+#20 22.55 configure: creating build directories
+#20 22.57 configure: creating Makefile
+#20 22.57 configure: patching config.h.in
+#20 22.57 configure: creating ./config.status
+#20 22.60 config.status: creating config.h
+#20 22.70 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/attr.c -o attr.lo  -MMD -MF attr.dep -MT attr.lo
+#20 22.75 mkdir .libs
+#20 22.75  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/attr.c -MMD -MF attr.dep -MT attr.lo  -fPIC -DPIC -o .libs/attr.o
+#20 22.90 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/cdatasection.c -o cdatasection.lo  -MMD -MF cdatasection.dep -MT cdatasection.lo
+#20 22.95  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/cdatasection.c -MMD -MF cdatasection.dep -MT cdatasection.lo  -fPIC -DPIC -o .libs/cdatasection.o
+#20 23.06 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/characterdata.c -o characterdata.lo  -MMD -MF characterdata.dep -MT characterdata.lo
+#20 23.11  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/characterdata.c -MMD -MF characterdata.dep -MT characterdata.lo  -fPIC -DPIC -o .libs/characterdata.o
+#20 23.31 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/comment.c -o comment.lo  -MMD -MF comment.dep -MT comment.lo
+#20 23.36  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/comment.c -MMD -MF comment.dep -MT comment.lo  -fPIC -DPIC -o .libs/comment.o
+#20 23.47 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/document.c -o document.lo  -MMD -MF document.dep -MT document.lo
+#20 23.52  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/document.c -MMD -MF document.dep -MT document.lo  -fPIC -DPIC -o .libs/document.o
+#20 24.25 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/documentfragment.c -o documentfragment.lo  -MMD -MF documentfragment.dep -MT documentfragment.lo
+#20 24.30  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/documentfragment.c -MMD -MF documentfragment.dep -MT documentfragment.lo  -fPIC -DPIC -o .libs/documentfragment.o
+#20 24.42 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/documenttype.c -o documenttype.lo  -MMD -MF documenttype.dep -MT documenttype.lo
+#20 24.47  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/documenttype.c -MMD -MF documenttype.dep -MT documenttype.lo  -fPIC -DPIC -o .libs/documenttype.o
+#20 24.69 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/dom_iterators.c -o dom_iterators.lo  -MMD -MF dom_iterators.dep -MT dom_iterators.lo
+#20 24.74  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/dom_iterators.c -MMD -MF dom_iterators.dep -MT dom_iterators.lo  -fPIC -DPIC -o .libs/dom_iterators.o
+#20 24.94 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/domexception.c -o domexception.lo  -MMD -MF domexception.dep -MT domexception.lo
+#20 24.99  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/domexception.c -MMD -MF domexception.dep -MT domexception.lo  -fPIC -DPIC -o .libs/domexception.o
+#20 25.10 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/domimplementation.c -o domimplementation.lo  -MMD -MF domimplementation.dep -MT domimplementation.lo
+#20 25.15  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/domimplementation.c -MMD -MF domimplementation.dep -MT domimplementation.lo  -fPIC -DPIC -o .libs/domimplementation.o
+#20 25.32 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/element.c -o element.lo  -MMD -MF element.dep -MT element.lo
+#20 25.37  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/element.c -MMD -MF element.dep -MT element.lo  -fPIC -DPIC -o .libs/element.o
+#20 26.00 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/entity.c -o entity.lo  -MMD -MF entity.dep -MT entity.lo
+#20 26.05  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/entity.c -MMD -MF entity.dep -MT entity.lo  -fPIC -DPIC -o .libs/entity.o
+#20 26.21 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/entityreference.c -o entityreference.lo  -MMD -MF entityreference.dep -MT entityreference.lo
+#20 26.26  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/entityreference.c -MMD -MF entityreference.dep -MT entityreference.lo  -fPIC -DPIC -o .libs/entityreference.o
+#20 26.38 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html_collection.c -o html_collection.lo  -MMD -MF html_collection.dep -MT html_collection.lo
+#20 26.43  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html_collection.c -MMD -MF html_collection.dep -MT html_collection.lo  -fPIC -DPIC -o .libs/html_collection.o
+#20 26.57 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html_document.c -o html_document.lo  -MMD -MF html_document.dep -MT html_document.lo
+#20 26.62  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html_document.c -MMD -MF html_document.dep -MT html_document.lo  -fPIC -DPIC -o .libs/html_document.o
+#20 27.09 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html5_parser.c -o html5_parser.lo  -MMD -MF html5_parser.dep -MT html5_parser.lo
+#20 27.13  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html5_parser.c -MMD -MF html5_parser.dep -MT html5_parser.lo  -fPIC -DPIC -o .libs/html5_parser.o
+#20 27.33 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html5_serializer.c -o html5_serializer.lo  -MMD -MF html5_serializer.dep -MT html5_serializer.lo
+#20 27.37  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/html5_serializer.c -MMD -MF html5_serializer.dep -MT html5_serializer.lo  -fPIC -DPIC -o .libs/html5_serializer.o
+#20 27.59 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/infra.c -o infra.lo  -MMD -MF infra.dep -MT infra.lo
+#20 27.64  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/infra.c -MMD -MF infra.dep -MT infra.lo  -fPIC -DPIC -o .libs/infra.o
+#20 27.75 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/inner_html_mixin.c -o inner_html_mixin.lo  -MMD -MF inner_html_mixin.dep -MT inner_html_mixin.lo
+#20 27.80  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/inner_html_mixin.c -MMD -MF inner_html_mixin.dep -MT inner_html_mixin.lo  -fPIC -DPIC -o .libs/inner_html_mixin.o
+#20 28.05 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/namednodemap.c -o namednodemap.lo  -MMD -MF namednodemap.dep -MT namednodemap.lo
+#20 28.09  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/namednodemap.c -MMD -MF namednodemap.dep -MT namednodemap.lo  -fPIC -DPIC -o .libs/namednodemap.o
+#20 28.25 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/namespace_compat.c -o namespace_compat.lo  -MMD -MF namespace_compat.dep -MT namespace_compat.lo
+#20 28.30  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/namespace_compat.c -MMD -MF namespace_compat.dep -MT namespace_compat.lo  -fPIC -DPIC -o .libs/namespace_compat.o
+#20 28.73 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/node.c -o node.lo  -MMD -MF node.dep -MT node.lo
+#20 28.77  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/node.c -MMD -MF node.dep -MT node.lo  -fPIC -DPIC -o .libs/node.o
+#20 29.87 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/nodelist.c -o nodelist.lo  -MMD -MF nodelist.dep -MT nodelist.lo
+#20 29.92  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/nodelist.c -MMD -MF nodelist.dep -MT nodelist.lo  -fPIC -DPIC -o .libs/nodelist.o
+#20 30.12 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/notation.c -o notation.lo  -MMD -MF notation.dep -MT notation.lo
+#20 30.17  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/notation.c -MMD -MF notation.dep -MT notation.lo  -fPIC -DPIC -o .libs/notation.o
+#20 30.32 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/parentnode/css_selectors.c -o parentnode/css_selectors.lo  -MMD -MF parentnode/css_selectors.dep -MT parentnode/css_selectors.lo
+#20 30.38 mkdir parentnode/.libs
+#20 30.38  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/parentnode/css_selectors.c -MMD -MF parentnode/css_selectors.dep -MT parentnode/css_selectors.lo  -fPIC -DPIC -o parentnode/.libs/css_selectors.o
+#20 30.73 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/parentnode/tree.c -o parentnode/tree.lo  -MMD -MF parentnode/tree.dep -MT parentnode/tree.lo
+#20 30.87  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/parentnode/tree.c -MMD -MF parentnode/tree.dep -MT parentnode/tree.lo  -fPIC -DPIC -o parentnode/.libs/tree.o
+#20 31.53 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/php_dom.c -o php_dom.lo  -MMD -MF php_dom.dep -MT php_dom.lo
+#20 31.67  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/php_dom.c -MMD -MF php_dom.dep -MT php_dom.lo  -fPIC -DPIC -o .libs/php_dom.o
+#20 37.43 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/private_data.c -o private_data.lo  -MMD -MF private_data.dep -MT private_data.lo
+#20 37.61  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/private_data.c -MMD -MF private_data.dep -MT private_data.lo  -fPIC -DPIC -o .libs/private_data.o
+#20 38.06 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/processinginstruction.c -o processinginstruction.lo  -MMD -MF processinginstruction.dep -MT processinginstruction.lo
+#20 38.32  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/processinginstruction.c -MMD -MF processinginstruction.dep -MT processinginstruction.lo  -fPIC -DPIC -o .libs/processinginstruction.o
+#20 38.73 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/text.c -o text.lo  -MMD -MF text.dep -MT text.lo
+#20 38.98  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/text.c -MMD -MF text.dep -MT text.lo  -fPIC -DPIC -o .libs/text.o
+#20 39.85 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/token_list.c -o token_list.lo  -MMD -MF token_list.dep -MT token_list.lo
+#20 40.13  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/token_list.c -MMD -MF token_list.dep -MT token_list.lo  -fPIC -DPIC -o .libs/token_list.o
+#20 41.76 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/xml_document.c -o xml_document.lo  -MMD -MF xml_document.dep -MT xml_document.lo
+#20 41.95  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/xml_document.c -MMD -MF xml_document.dep -MT xml_document.lo  -fPIC -DPIC -o .libs/xml_document.o
+#20 42.58 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/xml_serializer.c -o xml_serializer.lo  -MMD -MF xml_serializer.dep -MT xml_serializer.lo
+#20 42.78  cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2 -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/xml_serializer.c -MMD -MF xml_serializer.dep -MT xml_serializer.lo  -fPIC -DPIC -o .libs/xml_serializer.o
+#20 44.21 /bin/sh /usr/src/php/ext/dom/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/dom -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -I/usr/include/libxml2  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/src/php/ext/dom/lexbor -DLEXBOR_STATIC -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/dom/xpath_callbacks.c -o xpath_callbacks.lo  -MMD -MF xpath_callbacks.dep -MT xpath_callbacks.lo

@@ -1,0 +1,7 @@
+build/
+results/tmp/
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+auth.json

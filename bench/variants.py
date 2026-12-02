@@ -1,0 +1,66 @@
+"""The variants under test, declared as data.
+
+Each variant says which source it builds from (see sources.py), how to build
+it, which environment it runs with and where it listens. Later variants
+(tuned FPM, Octane) are new entries here.
+"""
+
+from dataclasses import dataclass, field
+
+# A fixed throwaway key: the benchmark never touches real data. Both apps take
+# the `base64:` form.
+BENCH_APP_KEY = "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
+
+@dataclass(frozen=True)
+class Variant:
+    name: str
+    source: str  # key into sources.SOURCES
+    port: int  # container port
+    image_prefix: str = "bench"
+    health_path: str = "/up"
+    build_secrets: dict = field(default_factory=dict)  # secret id -> key into sources.SECRET_PATHS
+    env: dict = field(default_factory=dict)
+
+
+VARIANTS = {
+    "rust": Variant(
+        name="rust",
+        source="rust-showcase",
+        port=10000,
+        env={
+            "APP_ENV": "production",
+            "APP_DEBUG": "false",
+            "APP_KEY": BENCH_APP_KEY,
+            "APP_URL": "http://localhost",
+            "SERVER_HOST": "0.0.0.0",
+            "PORT": "10000",
+        },
+    ),
+    # Mirrors render.yaml of the PHP showcase.
+    "php-fpm-deployed": Variant(
+        name="php-fpm-deployed",
+        source="php-showcase",
+        port=10000,
+        build_secrets={"composer_auth": "php-showcase"},
+        env={
+            "APP_ENV": "production",
+            "APP_DEBUG": "false",
+            "APP_KEY": BENCH_APP_KEY,
+            "DB_CONNECTION": "sqlite",
+            "DB_DATABASE": "/app/database/database.sqlite",
+            "SESSION_DRIVER": "database",
+            "CACHE_STORE": "database",
+            "QUEUE_CONNECTION": "sync",
+            "LOG_CHANNEL": "stderr",
+            "PORT": "10000",
+        },
+    ),
+}
+
+
+def get_variant(name: str) -> Variant:
+    try:
+        return VARIANTS[name]
+    except KeyError:
+        raise KeyError(f"unknown variant {name!r}; choose from {sorted(VARIANTS)}") from None
