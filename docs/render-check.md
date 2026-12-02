@@ -9,7 +9,7 @@ The probe is sequential and light: one request at a time, about 240 warm request
 
 ## Where the probe ran
 
-The probe ran from the author's machine (a home connection in Italy) with curl 8.5.0, pinned to CPUs 10-15 and away from the load matrix's CPUs.
+The probe ran from the author's machine with curl 8.5.0, pinned to CPUs 10-15 and away from the load matrix's CPUs.
 The egress location comes from the Cloudflare colo code at the end of the `cf-ray` response header, and nothing else was looked up.
 Responses came from two colos: FCO (Rome) and MXP (Milan).
 The colo changes between consecutive requests of the same run, so both services see both colos.
@@ -75,7 +75,7 @@ The PHP sizes run a little above the local ones (`/` is 51,388 B live against 50
 ## Caveats
 
 Network time dominates the warm numbers.
-A fresh connection from Italy to a Cloudflare edge costs 0.1 to 0.4 s in DNS, connect and TLS before the app is asked anything, and the first-byte medians sit near 0.28 s for Rust and near 0.4 s for PHP.
+A fresh connection to the Cloudflare edge costs 0.1 to 0.4 s in DNS, connect and TLS before the app is asked anything, and the first-byte medians sit near 0.28 s for Rust and near 0.4 s for PHP.
 The 0.1 s difference between the two services is much smaller than that fixed cost, and a single-sample difference of that size means little.
 Both services run on Render's free tier, which shares CPU with other tenants, so the app time varies with their neighbours at that moment.
 The colo changed between FCO and MXP inside the run, which adds some spread of its own.
