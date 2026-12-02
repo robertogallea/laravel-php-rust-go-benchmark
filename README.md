@@ -18,6 +18,7 @@ bench lock       # pin each showcase ref to a commit -> sources.lock.json
 bench prepare    # git archive the pinned commits into build/ (showcase repos are never modified)
 bench build      # docker build every variant; the PHP image gets composer_auth as a build secret read from its original path
 bench run        # run cells; defaults to the full protocol
+bench parity     # start each variant, run the four workloads once, fail on a value mismatch; writes results/parity.json
 bench chart      # raw JSON -> figures/latency-<workload>-<profile>-c<N>.png
 pytest           # harness tests
 ```
@@ -31,7 +32,9 @@ bench chart --workload home --profile cpu1 --concurrency 10
 
 ## Protocol (`bench/protocol.py`)
 
-Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `cpu1` (`--cpus=1`), concurrency 1/10/50, 3 runs, median. `bench run` with no flags runs all of it; flags narrow the cell and shorten the durations.
+Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `cpu1` (`--cpus=1`), concurrency 1/10/50, 3 runs, median. `bench run` and `bench parity` take `--port` and `--prefix` (container name prefix) so parallel runs do not collide.
+
+`bench run` with no flags runs all of it; flags narrow the cell and shorten the durations.
 
 ## Layout
 
@@ -41,6 +44,9 @@ Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `c
 - `bench/runner.py`: starts the container, waits for `/up`, warms up, measures, saves, removes the container.
 - `bench/records.py`: one raw record per run (oha JSON plus variant, workload, profile, concurrency, run index, commits, tool versions, timestamp) in `results/raw/`.
 - `bench/results.py`, `bench/chart.py`: oha parsing, medians, charts.
+- `bench/observe.py`, `bench/parity.py`: what each response means, and the parity check built on it.
+- `bench/http.py`: the small HTTP client that prepares and replays requests.
+- `docs/parity.md`: parity results, response sizes and the `/` size gap.
 - `docs/setup-notes.md`: dataset and `/people` parity, and the harness-level deviations from the showcases' own images.
 
 `results/raw/` currently holds the smoke run (5 s warm-up, 15 s measured, 1 run).

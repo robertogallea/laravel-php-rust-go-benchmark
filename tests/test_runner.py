@@ -125,3 +125,60 @@ def test_rust_container_needs_no_extra_mounts(tmp_path):
     runner = FakeRunner()
     run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
     assert "--tmpfs" not in next(c for c in runner.calls if c[:2] == ["docker", "run"])
+
+
+def test_oha_replays_a_post_workload_with_its_headers_and_body(tmp_path):
+    from bench.workloads import Request
+
+    prepared = Request("POST", "/calculate", (("Cookie", "s=1"), ("X-CSRF-TOKEN", "T")), "a=1&b=2")
+    runner = FakeRunner()
+    h = harness(runner)
+    h.client_factory = lambda base: object()
+    h.prepare_request = lambda workload, variant, client: prepared
+    h.replay_check = lambda client, request, times: times
+    run_cell(Cell("rust", "calculate", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    for oha in (c for c in runner.calls if c[0] == "oha"):
+        assert oha[oha.index("-m") + 1] == "POST"
+        assert oha[oha.index("-d") + 1] == "a=1&b=2"
+        sent = [oha[i + 1] for i, w in enumerate(oha) if w == "-H"]
+        assert sent == ["Host: localhost", "Cookie: s=1", "X-CSRF-TOKEN: T"]
+        assert oha[-1] == "http://127.0.0.1:18000/calculate"
+
+
+def test_a_get_workload_sends_no_method_or_body_flags(tmp_path):
+    runner = FakeRunner()
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    oha = next(c for c in runner.calls if c[0] == "oha")
+    assert "-m" not in oha and "-d" not in oha
+
+
+def test_calculate_is_replayed_many_times_before_load_and_a_stale_token_aborts_the_run(tmp_path):
+    from bench.workloads import Request
+
+    runner = FakeRunner()
+    h = harness(runner)
+    h.client_factory = lambda base: object()
+    h.prepare_request = lambda workload, variant, client: Request("POST", "/calculate")
+    checked = []
+    h.replay_check = lambda client, request, times: checked.append(times) or times
+    run_cell(Cell("rust", "calculate", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    assert checked == [h.replay_times] and h.replay_times >= 50
+
+    def failing(client, request, times):
+        raise AssertionError("repetition 7: status 419")
+
+    h.replay_check = failing
+    with pytest.raises(AssertionError, match="419"):
+        run_cell(Cell("rust", "calculate", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
+
+
+def test_container_names_and_host_port_are_configurable_so_parallel_runs_do_not_collide(tmp_path):
+    runner = FakeRunner()
+    h = harness(runner)
+    h.host_port, h.name_prefix = 18042, "t03"
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+    assert docker_run[docker_run.index("--name") + 1] == "t03-rust"
+    assert "18042:10000" in docker_run
+    assert all("bench-rust" not in c for c in runner.calls)

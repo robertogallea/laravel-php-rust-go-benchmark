@@ -1,6 +1,7 @@
 """Drives Docker and oha for one cell of the matrix."""
 
 import subprocess
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -45,9 +46,20 @@ class Harness:
     sleep: Callable = None
     oha: str = "oha"
     host_port: int = 18000
+    name_prefix: str = "bench"  # container names are <prefix>-<variant>; parallel runs use their own
     provenance: dict = field(default_factory=dict)
+    client_factory: Callable = None  # base url -> HTTP client, for workloads that need a session
+    prepare_request: Callable = None  # (workload, variant, client) -> Request
+    replay_check: Callable = None  # (client, request, times) -> times, raises when a replay fails
+    replay_times: int = 50
 
     def __post_init__(self):
+        from .http import Client
+        from .workloads import replay_check
+
+        self.client_factory = self.client_factory or Client
+        self.prepare_request = self.prepare_request or (lambda workload, variant, client: workload.request(variant, client))
+        self.replay_check = self.replay_check or replay_check
         if self.sleep is None:
             import time
 
@@ -62,21 +74,27 @@ def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT) -> 
     return argv + ["-t", lock.image_tag(variant_name), str(build_root / v.source)]
 
 
-def container_name(variant: str) -> str:
-    return f"bench-{variant}"
+def container_name(variant: str, prefix: str = "bench") -> str:
+    return f"{prefix}-{variant}"
 
 
-def _docker_run_argv(cell: Cell, lock: Lock, host_port: int) -> list[str]:
-    v = get_variant(cell.variant)
-    argv = ["docker", "run", "-d", "--name", container_name(cell.variant), *PROFILES[cell.profile].docker_args()]
+def _docker_run_argv(variant: str, profile: str, lock: Lock, host_port: int, prefix: str = "bench") -> list[str]:
+    v = get_variant(variant)
+    argv = ["docker", "run", "-d", "--name", container_name(variant, prefix), *PROFILES[profile].docker_args()]
     argv += ["-p", f"{host_port}:{v.port}", *v.docker_args]
     for k, val in v.env.items():
         argv += ["-e", f"{k}={val}"]
-    return argv + [lock.image_tag(cell.variant)]
+    return argv + [lock.image_tag(variant)]
 
 
-def _oha_argv(h: Harness, url: str, seconds: int, concurrency: int, *, json_out: bool) -> list[str]:
+def _oha_argv(h: Harness, url: str, seconds: int, concurrency: int, *, json_out: bool, request=None) -> list[str]:
     argv = [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui", "-H", HOST_HEADER]
+    if request is not None and request.method != "GET":
+        argv += ["-m", request.method]
+        for name, value in request.headers:
+            argv += ["-H", f"{name}: {value}"]
+        if request.body is not None:
+            argv += ["-d", request.body]
     argv += ["--output-format", "json"] if json_out else ["--output-format", "quiet"]
     return argv + [url]
 
@@ -90,31 +108,50 @@ def wait_healthy(h: Harness, url: str, timeout_s: int) -> None:
         waited += 1
 
 
+@contextmanager
+def running(variant_name: str, profile: str, h: Harness, lock: Lock, *, health_timeout_s: int = 120):
+    """Start the variant's container, wait for its health path, yield its base URL, always remove it."""
+    variant = get_variant(variant_name)
+    base = f"http://127.0.0.1:{h.host_port}"
+    name = container_name(variant_name, h.name_prefix)
+    h.runner(["docker", "rm", "-f", name])  # a leftover from an interrupted run
+    started = h.runner(_docker_run_argv(variant_name, profile, lock, h.host_port, h.name_prefix))
+    if started.returncode:
+        raise RuntimeError(f"docker run failed: {started.stderr}")
+    try:
+        wait_healthy(h, base + variant.health_path, health_timeout_s)
+        yield base
+    finally:
+        h.runner(["docker", "rm", "-f", name])
+
+
+def prepare_workload(workload_name: str, variant: str, base: str, h: Harness):
+    """The fixed request for this workload on this variant. A workload that needs a session is replayed
+    `h.replay_times` times first, so a request that only works once never reaches the load run."""
+    workload = get_workload(workload_name)
+    if not workload.prepare:
+        return workload.request(variant, None)
+    client = h.client_factory(base)
+    request = h.prepare_request(workload, variant, client)
+    h.replay_check(client, request, h.replay_times)
+    return request
+
+
 def run_cell(cell: Cell, run: int, protocol: Protocol, h: Harness, lock: Lock, *, out_dir: Path,
              health_timeout_s: int = 120) -> Path:
     """Start the variant's container, warm up, measure once, save the raw record, remove the container."""
     import json
 
-    variant = get_variant(cell.variant)
-    base = f"http://127.0.0.1:{h.host_port}"
-    path = get_workload(cell.workload).path_for(cell.variant)
-    name = container_name(cell.variant)
-    h.runner(["docker", "rm", "-f", name])  # a leftover from an interrupted run
-    started = h.runner(_docker_run_argv(cell, lock, h.host_port))
-    if started.returncode:
-        raise RuntimeError(f"docker run failed: {started.stderr}")
-    try:
-        wait_healthy(h, base + variant.health_path, health_timeout_s)
-        url = base + path
-        warm = h.runner(_oha_argv(h, url, protocol.warmup_s, cell.concurrency, json_out=False))
+    with running(cell.variant, cell.profile, h, lock, health_timeout_s=health_timeout_s) as base:
+        request = prepare_workload(cell.workload, cell.variant, base, h)
+        url = base + request.path
+        warm = h.runner(_oha_argv(h, url, protocol.warmup_s, cell.concurrency, json_out=False, request=request))
         if warm.returncode:
             raise RuntimeError(f"oha warm-up failed: {warm.stderr}")
-        res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True))
+        res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True, request=request))
         if res.returncode:
             raise RuntimeError(f"oha run failed: {res.stderr}")
         provenance = {"sources": lock.sources_meta(), "image": lock.image_tag(cell.variant), **h.provenance}
         record = build_record(cell, run, json.loads(res.stdout), provenance,
                               measured_s=protocol.measured_s, warmup_s=protocol.warmup_s)
         return write_record(out_dir, record)
-    finally:
-        h.runner(["docker", "rm", "-f", name])
