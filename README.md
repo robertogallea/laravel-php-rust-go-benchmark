@@ -30,9 +30,8 @@ Container and load generator are pinned to disjoint CPUs (`--cpuset`, `--oha-cpu
 - Full: 30 s warm-up, 60 s measured window, a fresh container per run.
 - Quick: 10 s warm-up, 15 s window, one warm container per variant, workload and profile with the three concurrencies interleaved. Records carry `"protocol": "quick"` and live in `results/quick/raw/`.
 
-Which data the post uses: the post currently uses the quick protocol (profile `cpu1`), in `results/quick/raw/`, because the full matrix (288 runs) did not fit the time available.
-The full run is paused at 58 of 288 records, which sit in `results/raw/` (run 1 of the first part of the matrix). `bench run --cpuset 6,8 --oha-cpuset 0,1,3` resumes it: cells with a valid record are skipped.
-Treat `results/raw/` as a partial full-protocol run until the full matrix is completed.
+Which data the post uses: the full protocol. All 288 runs are done and sit in `results/raw/`; `docs/load-results.md` has the method, the medians and the comparison with the quick run.
+The quick protocol records in `results/quick/raw/` and `docs/load-results-quick.md` are kept as the first draft.
 
 ## Prerequisites
 
@@ -62,7 +61,7 @@ bench run --cpuset 6,8 --oha-cpuset 0,1,3                           # full proto
 bench summarize             # raw records -> medians, spread and flags (CSV, JSON, markdown tables)
 bench static images|coldstart|build|report   # non-load metrics -> results/static/
 bench render check|cold|warm|report          # light probes of the live Render services -> results/render/
-bench chart                 # raw JSON -> figures/
+bench figures --dataset full   # raw JSON -> figures/full/
 ```
 
 Adjust the CPU numbers to your machine; the three sets must not overlap.
