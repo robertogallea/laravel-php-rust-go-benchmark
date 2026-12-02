@@ -16,6 +16,9 @@ from .workloads import get_workload
 
 # TrustHosts in the Rust app answers 400 to any Host but its APP_URL's, so every request names localhost.
 HOST_HEADER = "Host: localhost"
+# oha asks for compressed bodies by default; FrankenPHP's Caddy then compresses (zstd) while nginx and the Rust
+# server do not. Asking for identity everywhere keeps the work and the bytes the same in every variant.
+ENCODING_HEADER = "Accept-Encoding: identity"
 
 
 @dataclass
@@ -99,7 +102,7 @@ def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT, *, 
     if v.dockerfile:
         argv += ["-f", str(ROOT / v.dockerfile)]
     for name, path in v.build_contexts.items():
-        argv += ["--build-context", f"{name}={ROOT / path}"]
+        argv += ["--build-context", f"{name}={path if '://' in path else ROOT / path}"]
     return argv + ["-t", tag, str(build_root / v.source)]
 
 
@@ -121,7 +124,7 @@ def _docker_run_argv(variant: str, profile: str, lock: Lock, host_port: int, pre
 
 def _oha_argv(h: Harness, url: str, seconds: int, concurrency: int, *, json_out: bool, request=None) -> list[str]:
     argv = ["taskset", "-c", h.oha_cpuset] if h.oha_cpuset else []
-    argv += [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui", "-H", HOST_HEADER]
+    argv += [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui", "-H", HOST_HEADER, "-H", ENCODING_HEADER]
     if request is not None and request.method != "GET":
         argv += ["-m", request.method]
         for name, value in request.headers:

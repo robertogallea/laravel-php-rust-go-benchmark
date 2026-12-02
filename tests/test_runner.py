@@ -150,7 +150,7 @@ def test_oha_replays_a_post_workload_with_its_headers_and_body(tmp_path):
         assert oha[oha.index("-m") + 1] == "POST"
         assert oha[oha.index("-d") + 1] == "a=1&b=2"
         sent = [oha[i + 1] for i, w in enumerate(oha) if w == "-H"]
-        assert sent == ["Host: localhost", "Cookie: s=1", "X-CSRF-TOKEN: T"]
+        assert sent == ["Host: localhost", "Accept-Encoding: identity", "Cookie: s=1", "X-CSRF-TOKEN: T"]
         assert oha[-1] == "http://127.0.0.1:18000/calculate"
 
 
@@ -285,3 +285,19 @@ def test_run_takes_an_oha_cpuset_option_and_a_plan_in_round_robin_order():
     assert build_parser().parse_args(["run"]).oha_cpuset is None
     plan = plan_run(args)
     assert [r for _, r in run_order(plan.cells, plan.protocol)] == [1, 1, 1, 1, 2, 2, 2, 2]
+
+
+def test_every_request_asks_for_an_uncompressed_body_so_no_variant_spends_cpu_compressing(tmp_path):
+    # oha sends Accept-Encoding by default; FrankenPHP (Caddy) then answers zstd (50.7 KB became 7.5 KB) while nginx and the Rust server do not.
+    runner = FakeRunner()
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    for oha in (c for c in runner.calls if c[0] == "oha"):
+        sent = [oha[i + 1] for i, w in enumerate(oha) if w == "-H"]
+        assert "Accept-Encoding: identity" in sent
+
+
+def test_the_php_fpm_images_are_built_on_a_pinned_php_patch_release_through_a_named_context():
+    for name in ("php-fpm-deployed",):
+        argv = build_argv(name, LOCK, build_root=Path("/b"))
+        ctx = [argv[i + 1] for i, w in enumerate(argv) if w == "--build-context"]
+        assert "php:8.4-fpm-alpine=docker-image://php:8.4.28-fpm-alpine" in ctx

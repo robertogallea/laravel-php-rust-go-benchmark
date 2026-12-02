@@ -63,6 +63,9 @@ VARIANTS = {
         source="php-showcase",
         port=10000,
         build_secrets={"composer_auth": "php-showcase"},
+        # The showcase's `FROM php:8.4-fpm-alpine` follows the moving tag (the local copy was 8.4.24, Octane's base
+        # is 8.4.28). A named context replaces that image without touching the showcase's Dockerfile.
+        build_contexts={"php:8.4-fpm-alpine": "docker-image://php:8.4.28-fpm-alpine"},
         # The image's start script makes dirs under /tmp/nginx, which the build left root-owned,
         # while the image runs as www-data (uid 82): a tmpfs owned by www-data lets it start.
         docker_args=("--tmpfs", "/tmp/nginx:uid=82,gid=82,mode=755"),
