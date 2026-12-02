@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "rust",
+  "workload": "calculate",
+  "profile": "free",
+  "concurrency": 50,
+  "run": 1,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T13:07:50.822441+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/rust:7f59eb9",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    2.72,
+    2.46,
+    2.89
+   ],
+   "containers": [
+    "bench-rust bench/rust:7f59eb9",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.002508484,
+   "slowest": 0.551940173,
+   "fastest": 0.000616107,
+   "average": 0.20324493090347476,
+   "requestsPerSec": 246.35636698325206,
+   "totalData": 159252920,
+   "sizePerRequest": 10810,
+   "sizePerSec": 2654104.370360877
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 246.35636698325206,
+   "latency_ms": {
+    "min": 0.616,
+    "mean": 203.245,
+    "p50": 196.536,
+    "p95": 396.97,
+    "p99": 398.566,
+    "max": 551.94
+   }
+  },
+  "responseTimeHistogram": {
+   "0.000616107": 1,
+   "0.055748513599999994": 12,
+   "0.1108809202": 4470,
+   "0.1660133268": 6,
+   "0.2211457334": 6925,
+   "0.27627813999999995": 18,
+   "0.33141054659999997": 1642,
+   "0.38654295319999993": 13,
+   "0.44167535979999994": 1627,
+   "0.49680776639999996": 17,
+   "0.551940173": 1
+  },
+  "latencyPercentiles": {
+   "p10": 0.104358862,
+   "p25": 0.105878274,
+   "p50": 0.196536199,
+   "p75": 0.198077,
+   "p90": 0.395083366,
+   "p95": 0.396969675,
+   "p99": 0.398565964,
+   "p99.9": 0.456632879,
+   "p99.99": 0.495250578
+  },
+  "firstByteHistogram": {
+   "0.000615972": 1,
+   "0.0557451757": 12,
+   "0.11087437940000001": 4470,
+   "0.1660035831": 6,
+   "0.2211327868": 6925,
+   "0.27626199050000005": 18,
+   "0.3313911942": 1642,
+   "0.38652039790000003": 13,
+   "0.44164960160000005": 1627,
+   "0.49677880530000007": 17,
+   "0.551908009": 1
+  },
+  "firstBytePercentiles": {
+   "p10": 0.104358753,
+   "p25": 0.105878082,
+   "p50": 0.196536029,
+   "p75": 0.198076681,
+   "p90": 0.395082867,
+   "p95": 0.396969486,
+   "p99": 0.398565748,
+   "p99.9": 0.45662529,
+   "p99.99": 0.495250367
+  },
+  "rps": {
+   "mean": 1336.5323442996748,
+   "stddev": 1314.8044966062823,
+   "max": 3949.6030648571186,
+   "min": 6.358609137421797,
+   "percentiles": {
+    "p10": 10.924437002038387,
+    "p25": 11.019701705931453,
+    "p50": 2110.072791181504,
+    "p75": 2604.1186306236623,
+    "p90": 2736.3983897541075,
+    "p95": 2876.723756846429,
+    "p99": 3262.068020644576,
+    "p99.9": 3501.707082208916,
+    "p99.99": 3949.6030648571186
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 6.781489999999997e-05,
+    "fastest": 2.7769e-05,
+    "slowest": 0.000159079
+   },
+   "DNSLookup": {
+    "average": 5.775340000000001e-06,
+    "fastest": 7.76e-07,
+    "slowest": 2.2044e-05
+   },
+   "firstByte": {
+    "average": 0.20324460077993478,
+    "fastest": 0.000615972,
+    "slowest": 0.551908009
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 14732
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 50
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 17346560,
+  "anon_mean_bytes": 17346425.704918034,
+  "usage_peak_bytes": 20185088,
+  "usage_mean_bytes": 19046668.590163935,
+  "cpu_seconds": 5.999797,
+  "throttled_periods": 600
+ },
+ "idle": {
+  "current": 19124224,
+  "anon": 17219584,
+  "inactive_file": 20480,
+  "cpu_usec": 201730,
+  "nr_throttled": 17
+ }
+}

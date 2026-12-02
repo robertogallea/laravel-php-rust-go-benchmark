@@ -1,0 +1,30 @@
+13:45:58 44 of 288 runs already recorded, 244 to go
+13:45:58 [1/244] rust people cpu1 c50 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/rust__people__cpu1__c50__run1.json
+13:47:29 [2/244] php-fpm-deployed people cpu1 c50 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-deployed__people__cpu1__c50__run1.json
+13:49:01 [3/244] php-fpm-tuned people cpu1 c50 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-tuned__people__cpu1__c50__run1.json
+13:50:33 [4/244] php-octane-frankenphp people cpu1 c50 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-octane-frankenphp__people__cpu1__c50__run1.json
+13:52:06 [5/244] rust calculate free c1 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/rust__calculate__free__c1__run1.json
+13:53:38 [6/244] php-fpm-deployed calculate free c1 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-deployed__calculate__free__c1__run1.json
+13:55:22 [7/244] php-fpm-tuned calculate free c1 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-tuned__calculate__free__c1__run1.json
+13:57:07 [8/244] php-octane-frankenphp calculate free c1 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-octane-frankenphp__calculate__free__c1__run1.json
+13:59:10 [9/244] rust calculate free c10 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/rust__calculate__free__c10__run1.json
+14:00:43 [10/244] php-fpm-deployed calculate free c10 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-deployed__calculate__free__c10__run1.json
+14:02:28 [11/244] php-fpm-tuned calculate free c10 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-tuned__calculate__free__c10__run1.json
+14:04:13 [12/244] php-octane-frankenphp calculate free c10 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-octane-frankenphp__calculate__free__c10__run1.json
+14:06:18 [13/244] rust calculate free c50 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/rust__calculate__free__c50__run1.json
+14:07:51 [14/244] php-fpm-deployed calculate free c50 run1
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/raw/php-fpm-deployed__calculate__free__c50__run1.json
+14:09:35 [15/244] php-fpm-tuned calculate free c50 run1

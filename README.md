@@ -31,7 +31,7 @@ Container and load generator are pinned to disjoint CPUs (`--cpuset`, `--oha-cpu
 - Quick: 10 s warm-up, 15 s window, one warm container per variant, workload and profile with the three concurrencies interleaved. Records carry `"protocol": "quick"` and live in `results/quick/raw/`.
 
 Which data the post uses: the post currently uses the quick protocol (profile `cpu1`), in `results/quick/raw/`, because the full matrix (288 runs) did not fit the time available.
-The full run was started and stopped at 44 records, which sit in `results/raw/` (`cpu1`, run 1 only, covering the first part of the matrix).
+The full run is paused at 58 of 288 records, which sit in `results/raw/` (run 1 of the first part of the matrix). `bench run --cpuset 6,8 --oha-cpuset 0,1,3` resumes it: cells with a valid record are skipped.
 Treat `results/raw/` as a partial full-protocol run until the full matrix is completed.
 
 ## Prerequisites
