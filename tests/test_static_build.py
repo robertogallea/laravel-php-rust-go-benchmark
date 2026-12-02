@@ -1,0 +1,55 @@
+from pathlib import Path
+
+from bench.runner import build_argv
+from bench.sources import Lock
+from bench.static import parse_build_log
+
+LOCK = Lock(commits={"rust-showcase": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+                     "php-showcase": "ba601b0af96c7372cce924b74d457bf2f547dcee"})
+
+LOG = """\
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#7 [builder 6/8] RUN scripts/build-css.sh && test -s public/css/app.css && cargo build --release --locked --bin codice-fiscale-studio
+#7 2.114 fetched tailwind
+#7 9.800  Downloading crates ...
+#7 41.250    Compiling serde v1.0.200
+#7 170.500    Compiling laravel-rust v0.1.4
+#7 190.000    Compiling codice-fiscale-studio v0.1.0 (/app)
+#7 235.400     Finished `release` profile [optimized] target(s) in 3m 54s
+#7 DONE 236.0s
+
+#9 [dataset 3/3] RUN mkdir -p /app/storage/codicefiscale
+#9 DONE 12.5s
+
+#10 [runtime 2/2] COPY --from=builder /app/resources ./resources
+#10 CACHED
+"""
+
+
+def test_build_log_gives_each_step_its_duration_and_cached_steps_none():
+    steps = parse_build_log(LOG)["steps"]
+    by = {s["name"].split("]")[0] + "]": s for s in steps}
+    assert by["[builder 6/8]"]["seconds"] == 236.0
+    assert by["[dataset 3/3]"]["seconds"] == 12.5
+    assert by["[runtime 2/2]"]["cached"] is True
+
+
+def test_cargo_step_is_split_at_the_app_crate_compile_line():
+    split = parse_build_log(LOG, app_crate="codice-fiscale-studio")["rust_split"]
+    assert split == {"before_app_crate_s": 190.0, "app_crate_s": 46.0, "step_s": 236.0}
+
+
+def test_no_split_without_an_app_crate_line():
+    assert parse_build_log(LOG, app_crate="nope")["rust_split"] is None
+
+
+def test_clean_build_argv_ignores_the_cache_never_pulls_and_can_use_a_throwaway_tag():
+    argv = build_argv("rust", LOCK, build_root=Path("/b"), no_cache=True, tag="bench-timing/rust:1")
+    assert "--no-cache" in argv and "--progress=plain" in argv
+    assert "--pull" not in argv
+    assert argv[argv.index("-t") + 1] == "bench-timing/rust:1"
+    assert "--no-cache" not in build_argv("rust", LOCK, build_root=Path("/b"))
+    overlay = build_argv("php-fpm-tuned", LOCK, build_root=Path("/b"), no_cache=True, tag="t:1")
+    assert "--no-cache" in overlay and overlay[overlay.index("-t") + 1] == "t:1"

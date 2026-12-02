@@ -67,21 +67,27 @@ class Harness:
             self.sleep = time.sleep
 
 
-def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT) -> list[str]:
+def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT, *, no_cache: bool = False,
+               tag: str | None = None) -> list[str]:
+    """`docker build` words. `no_cache` ignores every cached layer (and prints plain step timings); it never
+    adds --pull, so base images already on the machine are reused. `tag` overrides the image tag."""
     v = get_variant(variant_name)
+    tag = tag or lock.image_tag(variant_name)
     argv = ["docker", "build"]
+    if no_cache:
+        argv += ["--no-cache", "--progress=plain"]
     for secret_id, source in v.build_secrets.items():
         argv += ["--secret", f"id={secret_id},src={SECRET_PATHS[source]}"]
     if v.overlay:
         overlay_dir = ROOT / "overlays" / v.overlay
         base = lock.image_tag(v.base_variant)
         return argv + ["-f", str(overlay_dir / "Dockerfile"), "--build-arg", f"BASE={base}",
-                       "-t", lock.image_tag(variant_name), str(overlay_dir)]
+                       "-t", tag, str(overlay_dir)]
     if v.dockerfile:
         argv += ["-f", str(ROOT / v.dockerfile)]
     for name, path in v.build_contexts.items():
         argv += ["--build-context", f"{name}={ROOT / path}"]
-    return argv + ["-t", lock.image_tag(variant_name), str(build_root / v.source)]
+    return argv + ["-t", tag, str(build_root / v.source)]
 
 
 def container_name(variant: str, prefix: str = "bench") -> str:
