@@ -19,6 +19,13 @@ OHA_JSON = json.dumps({
 FAST = Protocol(warmup_s=1, measured_s=2, concurrencies=(10,), runs=1)
 
 
+MIB = 1024 * 1024
+
+
+def FAKE_READ():
+    return {"current": 50 * MIB, "anon": 30 * MIB, "inactive_file": 10 * MIB, "cpu_usec": 5, "nr_throttled": 0}
+
+
 class FakeRunner:
     def __init__(self, fail_on=None):
         self.calls = []
@@ -28,7 +35,7 @@ class FakeRunner:
         self.calls.append(list(argv))
         if self.fail_on and self.fail_on in argv:
             return Result(1, "", "boom")
-        if argv[0] == "oha" and "json" in argv:
+        if "oha" in argv[:4] and "json" in argv:
             return Result(0, OHA_JSON, "")
         return Result(0, "", "")
 
@@ -36,7 +43,9 @@ class FakeRunner:
 def harness(runner, statuses=(200,)):
     seq = iter(statuses)
     return Harness(runner=runner, probe=lambda url: next(seq, statuses[-1]), sleep=lambda s: None,
-                   oha="oha", host_port=18000, provenance={"versions": {"oha": "1.17.0"}})
+                   oha="oha", host_port=18000, provenance={"versions": {"oha": "1.17.0"}},
+                   memory_reader=lambda name: FAKE_READ, sample_interval_s=0.005,
+                   conditions=lambda: {"loadavg": [1.0, 2.0, 3.0], "containers": ["nexus-compose-x-1 img"]})
 
 
 def test_image_tag_pins_the_source_commit():
@@ -222,3 +231,45 @@ def test_run_takes_a_cpuset_option():
     args = build_parser().parse_args(["run", "--cpuset", "6,8"])
     assert args.cpuset == "6,8"
     assert build_parser().parse_args(["run"]).cpuset is None
+
+
+def test_run_record_carries_memory_sampled_during_the_measured_run_and_the_idle_reading(tmp_path):
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(FakeRunner()), LOCK, out_dir=tmp_path)
+    rec = load_records(tmp_path)[0]
+    assert rec["memory"]["anon_peak_bytes"] == 30 * MIB
+    assert rec["memory"]["usage_mean_bytes"] == 40 * MIB
+    assert rec["memory"]["samples"] >= 1
+    assert rec["idle"]["anon"] == 30 * MIB
+
+
+def test_run_record_carries_the_conditions_at_the_time_of_the_run(tmp_path):
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(FakeRunner()), LOCK, out_dir=tmp_path)
+    meta = load_records(tmp_path)[0]["meta"]
+    assert meta["conditions"]["loadavg"] == [1.0, 2.0, 3.0]
+    assert meta["conditions"]["containers"] == ["nexus-compose-x-1 img"]
+
+
+def test_oha_is_pinned_to_its_own_cpus_when_asked_and_the_record_says_so(tmp_path):
+    runner = FakeRunner()
+    h = harness(runner)
+    h.oha_cpuset = "0,1,3"
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    for oha in (c for c in runner.calls if "oha" in c):
+        assert oha[:3] == ["taskset", "-c", "0,1,3"] and oha[3] == "oha"
+    assert load_records(tmp_path)[0]["meta"]["oha_cpuset"] == "0,1,3"
+
+    runner = FakeRunner()
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    assert all(c[0] == "oha" for c in runner.calls if "oha" in c)
+
+
+def test_container_without_a_readable_cgroup_fails_the_run_instead_of_saving_it_without_memory(tmp_path):
+    h = harness(FakeRunner())
+
+    def broken():
+        raise OSError("no cgroup")
+
+    h.memory_reader = lambda name: broken
+    with pytest.raises(RuntimeError, match="memory"):
+        run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    assert load_records(tmp_path) == []

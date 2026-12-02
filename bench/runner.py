@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from .memory import MemorySampler
 from .protocol import PROFILES, Cell, Protocol
 from .records import build_record, write_record
 from .sources import BUILD_ROOT, ROOT, SECRET_PATHS, SOURCES, Lock
@@ -53,6 +54,10 @@ class Harness:
     replay_check: Callable = None  # (client, request, times) -> times, raises when a replay fails
     replay_times: int = 50
     cpuset: str | None = None  # --cpuset-cpus for the container, e.g. "6,8"; None leaves scheduling to the kernel
+    oha_cpuset: str | None = None  # taskset CPUs for oha, disjoint from `cpuset`; None leaves oha unpinned
+    memory_reader: Callable = None  # container name -> callable returning one cgroup sample
+    sample_interval_s: float = 1.0
+    conditions: Callable = None  # () -> dict: load average and running containers at the time of a run
 
     def __post_init__(self):
         from .http import Client
@@ -61,10 +66,18 @@ class Harness:
         self.client_factory = self.client_factory or Client
         self.prepare_request = self.prepare_request or (lambda workload, variant, client: workload.request(variant, client))
         self.replay_check = self.replay_check or replay_check
+        self.memory_reader = self.memory_reader or self._cgroup_reader
         if self.sleep is None:
             import time
 
             self.sleep = time.sleep
+
+
+    def _cgroup_reader(self, name: str):
+        from .memory import cgroup_reader
+
+        res = self.runner(["docker", "inspect", "-f", "{{.Id}}", name])
+        return cgroup_reader(res.stdout.strip())
 
 
 def build_argv(variant_name: str, lock: Lock, build_root: Path = BUILD_ROOT, *, no_cache: bool = False,
@@ -107,7 +120,8 @@ def _docker_run_argv(variant: str, profile: str, lock: Lock, host_port: int, pre
 
 
 def _oha_argv(h: Harness, url: str, seconds: int, concurrency: int, *, json_out: bool, request=None) -> list[str]:
-    argv = [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui", "-H", HOST_HEADER]
+    argv = ["taskset", "-c", h.oha_cpuset] if h.oha_cpuset else []
+    argv += [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui", "-H", HOST_HEADER]
     if request is not None and request.method != "GET":
         argv += ["-m", request.method]
         for name, value in request.headers:
@@ -164,14 +178,26 @@ def run_cell(cell: Cell, run: int, protocol: Protocol, h: Harness, lock: Lock, *
     with running(cell.variant, cell.profile, h, lock, health_timeout_s=health_timeout_s) as base:
         request = prepare_workload(cell.workload, cell.variant, base, h)
         url = base + request.path
+        read = h.memory_reader(container_name(cell.variant, h.name_prefix))
+        try:
+            idle = read()
+        except Exception as e:
+            raise RuntimeError(f"cannot read container memory: {e}") from e
         warm = h.runner(_oha_argv(h, url, protocol.warmup_s, cell.concurrency, json_out=False, request=request))
         if warm.returncode:
             raise RuntimeError(f"oha warm-up failed: {warm.stderr}")
-        res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True, request=request))
+        sampler = MemorySampler(read, h.sample_interval_s)
+        sampler.start()
+        try:
+            res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True, request=request))
+        finally:
+            memory = sampler.stop()
         if res.returncode:
             raise RuntimeError(f"oha run failed: {res.stderr}")
         provenance = {"sources": lock.sources_meta(), "image": lock.image_tag(cell.variant), "cpuset": h.cpuset,
+                      "oha_cpuset": h.oha_cpuset, "conditions": h.conditions() if h.conditions else None,
                       **h.provenance}
         record = build_record(cell, run, json.loads(res.stdout), provenance,
-                              measured_s=protocol.measured_s, warmup_s=protocol.warmup_s)
+                              measured_s=protocol.measured_s, warmup_s=protocol.warmup_s,
+                              memory=memory, idle=idle)
         return write_record(out_dir, record)

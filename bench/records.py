@@ -7,7 +7,8 @@ from pathlib import Path
 from .protocol import Cell
 
 
-def build_record(cell: Cell, run: int, oha: dict, provenance: dict, *, measured_s: int, warmup_s: int, now=None) -> dict:
+def build_record(cell: Cell, run: int, oha: dict, provenance: dict, *, measured_s: int, warmup_s: int, now=None,
+                 memory: dict | None = None, idle: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     meta = {
         "variant": cell.variant,
@@ -20,7 +21,7 @@ def build_record(cell: Cell, run: int, oha: dict, provenance: dict, *, measured_
         "timestamp": now.isoformat(),
         **provenance,
     }
-    return {"meta": meta, "oha": oha}
+    return {"meta": meta, "oha": oha, "memory": memory, "idle": idle}
 
 
 def record_name(meta: dict) -> str:
