@@ -44,3 +44,9 @@ def test_median_of_an_even_number_of_runs_averages_the_middle_two():
 def test_median_of_nothing_is_an_error():
     with pytest.raises(ValueError):
         median_stats([])
+
+
+def test_the_end_of_run_abort_is_counted_on_its_own():
+    stats = parse_oha(json.loads(FIXTURE.read_text()))
+    assert stats.aborted > 0
+    assert stats.aborted + stats.errors == sum(json.loads(FIXTURE.read_text())["errorDistribution"].values())

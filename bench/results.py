@@ -17,6 +17,7 @@ class Stats:
     responses: int
     non_2xx: int
     errors: int
+    aborted: int = 0  # requests still in flight when the measured window ended; expected, not a failure
 
     @property
     def error_rate(self) -> float:
@@ -38,6 +39,7 @@ def parse_oha(doc: dict) -> Stats:
         responses=sum(status.values()),
         non_2xx=non_2xx,
         errors=errors,
+        aborted=doc.get("errorDistribution", {}).get(END_OF_RUN, 0),
     )
 
 
