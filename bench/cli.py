@@ -15,6 +15,7 @@ from .workloads import WORKLOADS, ready_workloads
 RAW_DIR = ROOT / "results" / "raw"
 FIGURES_DIR = ROOT / "figures"
 STATIC_DIR = ROOT / "results" / "static"
+RENDER_DIR = ROOT / "results" / "render"
 RUST_APP_CRATE = "codice-fiscale-studio"
 
 
@@ -76,6 +77,15 @@ def build_parser() -> argparse.ArgumentParser:
     sm.add_argument("--raw", type=Path, default=RAW_DIR)
     sm.add_argument("--out", type=Path, default=ROOT / "results")
     sm.add_argument("--prefix", default="load-", help="output file name prefix (load-summary.csv ...)")
+
+    rd = sub.add_parser("render", help="light probes of the live Render services: cold start, sequential warm latency")
+    rd.add_argument("what", choices=["check", "cold", "warm", "report"])
+    rd.add_argument("--idle-min", type=float, default=17, help="cold: minutes without our traffic before each probe")
+    rd.add_argument("--target", type=int, default=3, help="cold: cold samples wanted per service")
+    rd.add_argument("--max-rounds", type=int, default=8, help="cold: give up after this many rounds")
+    rd.add_argument("-n", type=int, default=30, help="warm: sequential requests per workload and service")
+    rd.add_argument("--out", type=Path, default=None, help="default: results/render/<what>.json")
+    rd.add_argument("--dir", type=Path, default=RENDER_DIR, help="where the JSON records live")
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -201,6 +211,66 @@ def static_command(args, lock: Lock) -> int:
     return 0
 
 
+def render_command(args) -> int:
+    import json
+    import time
+    from dataclasses import asdict
+
+    from . import render
+    from .http import Client
+    from .workloads import get_workload, replay_check
+    from urllib.parse import urlparse
+
+    out = args.out or args.dir / f"{args.what}.json"
+    clock = lambda: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    probe = lambda url, request=None: render.probe(url, request, runner=subprocess_runner, clock=clock)
+    header = {"started_at": clock(), "curl": subprocess_runner(["curl", "--version"]).stdout.splitlines()[0],
+              "services": render.SERVICES, "cold_threshold_s": render.COLD_THRESHOLD_S,
+              "note": "egress located only through the Cloudflare colo in cf-ray; times are curl's, cumulative per request"}
+    if args.what == "report":
+        print(render.render_report(args.dir))
+        return 0
+    if args.what == "check":
+        samples = {s: [asdict(probe(base + path)) for path in ("/up", "/")] for s, base in render.SERVICES.items()}
+        print("wrote", write_json(out, {**header, "kind": "check", "samples": samples}))
+        return 0
+    if args.what == "cold":
+        records = []
+
+        def keep(record):
+            records.append(record)
+            print(clock(), record["service"], "round", record["round"], "idle", record["idle_s"], "cold", record["cold"],
+                  "up_ttfb", record["up"].ttfb_s, flush=True)
+            write_json(out, {**header, "kind": "cold", "idle_min": args.idle_min, "target": args.target,
+                             "complete": False, "records": [_dump(r) for r in records]})
+
+        done = render.cold_campaign(render.SERVICES, probe, time.sleep, time.monotonic, idle_s=args.idle_min * 60,
+                                    target=args.target, max_rounds=args.max_rounds, on_record=keep)
+        print("wrote", write_json(out, {**header, "kind": "cold", "idle_min": args.idle_min, "target": args.target,
+                                        "complete": True, "records": [_dump(r) for r in done]}))
+        return 0
+
+    def client_for(service):
+        base = render.SERVICES[service]
+        return Client(base, host=urlparse(base).hostname)
+
+    targets = render.warm_targets(client_for)
+    for (service, workload), (_url, request) in targets.items():  # warm both services and check calculate is right
+        if workload == "calculate":
+            replay_check(client_for(service), request, 3)
+    rows = render.warm_run(targets, probe, args.n)
+    doc = {**header, "kind": "warm", "n": args.n, "summary": render.summarize_warm(rows),
+           "samples": [{**r, "sample": asdict(r["sample"])} for r in rows]}
+    print("wrote", write_json(out, doc))
+    return 0
+
+
+def _dump(record: dict) -> dict:
+    from dataclasses import asdict
+
+    return {**record, "up": asdict(record["up"]), "home": asdict(record["home"])}
+
+
 def _lock() -> Lock:
     if not LOCK_PATH.exists():
         sys.exit("sources.lock.json is missing: run `bench lock` first")
@@ -279,6 +349,8 @@ def main(argv=None) -> int:
         print("wrote", write_json(args.out, collect_machine(subprocess_runner)))
     elif args.command == "static":
         return static_command(args, _lock())
+    elif args.command == "render":
+        return render_command(args)
     elif args.command == "summarize":
         import json
 
