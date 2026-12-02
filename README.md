@@ -18,6 +18,7 @@ bench lock       # pin each showcase ref to a commit -> sources.lock.json
 bench prepare    # git archive the pinned commits into build/ (showcase repos are never modified)
 bench build      # docker build every variant; the PHP image gets composer_auth as a build secret read from its original path
 bench run        # run cells; defaults to the full protocol
+bench verify --container NAME   # opcache/JIT/caches inside a running php-fpm-tuned container
 bench chart      # raw JSON -> figures/latency-<workload>-<profile>-c<N>.png
 pytest           # harness tests
 ```
@@ -41,6 +42,8 @@ Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `c
 - `bench/runner.py`: starts the container, waits for `/up`, warms up, measures, saves, removes the container.
 - `bench/records.py`: one raw record per run (oha JSON plus variant, workload, profile, concurrency, run index, commits, tool versions, timestamp) in `results/raw/`.
 - `bench/results.py`, `bench/chart.py`: oha parsing, medians, charts.
+- `overlays/php-fpm-tuned/`: the tuned PHP variant, a Dockerfile layer on the deployed image; `docs/variants.md` lists every setting and why.
+- `bench run --name-prefix t04- --port 28000`: container name prefix and host port are configurable for parallel runs.
 - `docs/setup-notes.md`: dataset and `/people` parity, and the harness-level deviations from the showcases' own images.
 
 `results/raw/` currently holds the smoke run (5 s warm-up, 15 s measured, 1 run).

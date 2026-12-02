@@ -1,0 +1,9 @@
+free static n=1 c=10 rps=9 p50=1096.5ms p99=2089.3ms ok= {'200': 84}
+free static n=1 c=50 rps=9 p50=8174.7ms p99=9981.1ms ok= {'200': 40}
+free dynamic n=1 c=10 rps=9 p50=1099.4ms p99=1979.7ms ok= {'200': 81}
+free static n=2 c=10 rps=7 p50=1396.9ms p99=2777.3ms ok= {'200': 63}
+free static n=2 c=50 rps=6 p50=9180.0ms p99=9984.7ms ok= {'200': 14}
+free dynamic n=2 c=10 rps=6 p50=1699.5ms p99=3283.8ms ok= {'200': 51}
+free static n=4 c=10 rps=6 p50=1597.4ms p99=4974.6ms ok= {'200': 48}
+free static n=4 c=50 rps=6 p50=9082.1ms p99=9885.8ms ok= {'200': 11}
+free dynamic n=4 c=10 rps=5 p50=1699.5ms p99=4777.4ms ok= {'200': 42}

@@ -33,7 +33,11 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--warmup", type=int, default=PROTOCOL.warmup_s, help="seconds")
     r.add_argument("--duration", type=int, default=PROTOCOL.measured_s, help="measured seconds")
     r.add_argument("--port", type=int, default=18000, help="host port for the container")
+    r.add_argument("--name-prefix", default="bench-", help="container name prefix (parallel runs use their own)")
     r.add_argument("--out", type=Path, default=RAW_DIR)
+
+    v = sub.add_parser("verify", help="check opcache/JIT/caches inside a running php-fpm-tuned container")
+    v.add_argument("--container", required=True)
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -105,11 +109,22 @@ def main(argv=None) -> int:
 
         lock = _lock()
         plan = plan_run(args)
-        harness = Harness(host_port=args.port, provenance={"versions": collect_versions(subprocess_runner)})
+        harness = Harness(host_port=args.port, name_prefix=args.name_prefix, provenance={"versions": collect_versions(subprocess_runner)})
         for cell in plan.cells:
             for run in range(1, plan.protocol.runs + 1):
                 path = run_cell(cell, run, plan.protocol, harness, lock, out_dir=args.out)
                 print("saved", path)
+    elif args.command == "verify":
+        import json
+
+        from .verify import fetch_status, problems
+
+        status = fetch_status(subprocess_runner, args.container)
+        print(json.dumps(status, indent=1))
+        found = problems(status)
+        for line in found:
+            print("PROBLEM:", line)
+        return 1 if found else 0
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records

@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+: "${PORT:=10000}"
+: "${PHP_FPM_PM:=static}"
+: "${PHP_FPM_MAX_CHILDREN:=4}"
+
+if [ -n "${APP_KEY:-}" ] && [ "${APP_KEY#base64:}" = "$APP_KEY" ]; then
+    export APP_KEY="base64:${APP_KEY}"
+fi
+
+# Dynamic pools start at half the maximum and keep a quarter to the half spare; static pools ignore these.
+export PHP_FPM_START_SERVERS=$(( (PHP_FPM_MAX_CHILDREN + 1) / 2 ))
+export PHP_FPM_MIN_SPARE=$(( (PHP_FPM_MAX_CHILDREN + 3) / 4 ))
+export PHP_FPM_MAX_SPARE=$(( (PHP_FPM_MAX_CHILDREN + 1) / 2 ))
+
+mkdir -p /tmp/nginx/client_body /tmp/nginx/proxy /tmp/nginx/fastcgi /tmp/nginx/uwsgi /tmp/nginx/scgi
+envsubst '$PORT' < /etc/nginx/http.d/default.conf.template > /tmp/default.conf
+envsubst '$PHP_FPM_PM $PHP_FPM_MAX_CHILDREN $PHP_FPM_START_SERVERS $PHP_FPM_MIN_SPARE $PHP_FPM_MAX_SPARE' \
+    < /usr/local/etc/php-fpm-tuned.conf.template > /usr/local/etc/php-fpm.d/zz-tuned.conf
+
+# Config cache is built here, not in the image, so it captures this container's environment.
+cd /app && php artisan config:cache
+
+php-fpm -D
+exec nginx -g 'daemon off;'

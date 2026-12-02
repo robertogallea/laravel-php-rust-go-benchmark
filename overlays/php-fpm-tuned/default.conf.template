@@ -1,0 +1,36 @@
+server {
+    listen ${PORT};
+    listen [::]:${PORT};
+    server_name _;
+    root /app/public;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        try_files $uri =404;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+        # unix socket instead of TCP loopback
+        fastcgi_pass unix:/tmp/php-fpm.sock;
+        # pages are 50-58 KB; the default 8x4k buffers spill larger responses to a temp file
+        fastcgi_buffer_size 16k;
+        fastcgi_buffers 16 16k;
+    }
+
+    # Inspection endpoint for the harness (opcache/JIT/cache state), reachable from inside the container only.
+    location = /__bench/status {
+        allow 127.0.0.1;
+        deny all;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /opt/bench/status.php;
+        fastcgi_pass unix:/tmp/php-fpm.sock;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}
