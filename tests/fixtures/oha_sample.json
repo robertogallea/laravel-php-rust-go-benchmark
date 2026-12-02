@@ -1,0 +1,4 @@
+{"summary":{"successRate":1.0,"total":2.0,"slowest":0.067,"fastest":0.006,"average":0.0176,"requestsPerSec":113.5,"totalData":6029319,"sizePerRequest":26796,"sizePerSec":3008322.6},
+ "latencyPercentiles":{"p10":0.009,"p25":0.012,"p50":0.0158,"p75":0.0215,"p90":0.0274,"p95":0.0306,"p99":0.0385,"p99.9":0.067,"p99.99":0.067},
+ "statusCodeDistribution":{"200":220,"500":5},
+ "errorDistribution":{"aborted due to deadline":2,"connection closed":1}}
