@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "rust",
+  "workload": "people",
+  "profile": "free",
+  "concurrency": 10,
+  "run": 1,
+  "warmup_s": 10,
+  "measured_s": 15,
+  "timestamp": "2026-12-02T12:33:41.063595+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/rust:7f59eb9",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    0.66,
+    0.93,
+    1.72
+   ],
+   "containers": [
+    "bench-rust bench/rust:7f59eb9",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "quick",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 15.00232985,
+   "slowest": 0.192723624,
+   "fastest": 0.0004001,
+   "average": 0.03777085909731368,
+   "requestsPerSec": 263.69237575455656,
+   "totalData": 36630718,
+   "sizePerRequest": 9283,
+   "sizePerSec": 2441668.618557937
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 263.69237575455656,
+   "latency_ms": {
+    "min": 0.4,
+    "mean": 37.771,
+    "p50": 3.442,
+    "p95": 97.566,
+    "p99": 99.054,
+    "max": 192.724
+   }
+  },
+  "responseTimeHistogram": {
+   "0.0004001": 1,
+   "0.019632452400000003": 2456,
+   "0.03886480480000001": 0,
+   "0.05809715720000001": 0,
+   "0.07732950960000001": 0,
+   "0.09656186200000001": 1016,
+   "0.11579421440000003": 472,
+   "0.1350265668": 0,
+   "0.1542589192": 0,
+   "0.17349127160000002": 0,
+   "0.192723624": 1
+  },
+  "latencyPercentiles": {
+   "p10": 0.00163051,
+   "p25": 0.002259655,
+   "p50": 0.003441875,
+   "p75": 0.095112647,
+   "p90": 0.096765336,
+   "p95": 0.097565825,
+   "p99": 0.099054073,
+   "p99.9": 0.100785551,
+   "p99.99": 0.192723624
+  },
+  "firstByteHistogram": {
+   "0.000399931": 1,
+   "0.0196322532": 2456,
+   "0.038864575400000004": 0,
+   "0.05809689760000001": 0,
+   "0.07732921980000002": 0,
+   "0.09656154200000001": 1016,
+   "0.11579386420000003": 472,
+   "0.1350261864": 0,
+   "0.1542585086": 0,
+   "0.17349083080000002": 0,
+   "0.192723153": 1
+  },
+  "firstBytePercentiles": {
+   "p10": 0.001630361,
+   "p25": 0.002259514,
+   "p50": 0.003441731,
+   "p75": 0.095112074,
+   "p90": 0.096764623,
+   "p95": 0.097565421,
+   "p99": 0.099053615,
+   "p99.9": 0.100785384,
+   "p99.99": 0.192723153
+  },
+  "rps": {
+   "mean": 1744.4070326569358,
+   "stddev": 1771.8010802650786,
+   "max": 5009.4055166727,
+   "min": 10.389363743416748,
+   "percentiles": {
+    "p10": 10.677045096165505,
+    "p25": 10.803636845557213,
+    "p50": 1990.8731136934719,
+    "p75": 3388.340557501186,
+    "p90": 3923.847058725413,
+    "p95": 4225.841357971941,
+    "p99": 4846.769385864498,
+    "p99.9": 5009.4055166727,
+    "p99.99": 5009.4055166727
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 9.074260000000001e-05,
+    "fastest": 7.2315e-05,
+    "slowest": 0.000137897
+   },
+   "DNSLookup": {
+    "average": 1.9902e-05,
+    "fastest": 1.6321e-05,
+    "slowest": 2.6383e-05
+   },
+   "firstByte": {
+    "average": 0.03777057829776984,
+    "fastest": 0.000399931,
+    "slowest": 0.192723153
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 3946
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 10
+  }
+ },
+ "memory": {
+  "samples": 17,
+  "anon_peak_bytes": 20963328,
+  "anon_mean_bytes": 20919717.647058822,
+  "usage_peak_bytes": 23678976,
+  "usage_mean_bytes": 23227452.23529412,
+  "cpu_seconds": 1.493393,
+  "throttled_periods": 151
+ },
+ "idle": {
+  "current": 18366464,
+  "anon": 16977920,
+  "inactive_file": 20480,
+  "cpu_usec": 165002,
+  "nr_throttled": 15
+ }
+}

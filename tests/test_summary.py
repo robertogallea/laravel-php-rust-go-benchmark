@@ -70,3 +70,13 @@ def test_csv_has_one_line_per_cell_and_markdown_names_the_flagged_ones():
     assert len(parsed) == 1 and parsed[0]["variant"] == "rust" and parsed[0]["flag"] == "True"
     md = render_markdown(rows)
     assert "rust" in md and "spread" in md.lower() and "*" in md
+
+
+def test_a_window_without_a_single_response_is_counted_as_stalled_and_kept_out_of_latency_medians():
+    dead = rec(2, 0.07, None, status={}, errors={"aborted due to deadline": 1})
+    dead["oha"]["latencyPercentiles"] = {k: None for k in ("p50", "p95", "p99")}
+    row = one([rec(1, 100, 0.030), dead, rec(3, 110, 0.050)])
+    assert row["stalled_runs"] == 1
+    assert row["p99_ms"] == 40  # median of the two windows that have latencies
+    assert row["rps_min"] == 0.07 and row["flag"]  # the dead window is still in the throughput numbers and the spread
+    assert row["runs"] == 3

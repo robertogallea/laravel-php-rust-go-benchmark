@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "php-fpm-tuned",
+  "workload": "decode",
+  "profile": "free",
+  "concurrency": 10,
+  "run": 1,
+  "warmup_s": 10,
+  "measured_s": 15,
+  "timestamp": "2026-12-02T12:31:31.512106+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/php-fpm-tuned:ba601b0",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    0.73,
+    1.05,
+    1.87
+   ],
+   "containers": [
+    "bench-php-fpm-tuned bench/php-fpm-tuned:ba601b0",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "quick",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 15.001833247,
+   "slowest": 2.794092352,
+   "fastest": 1.301249354,
+   "average": 1.5605318514021735,
+   "requestsPerSec": 6.7991690295849345,
+   "totalData": 5337012,
+   "sizePerRequest": 58011,
+   "sizePerSec": 355757.3205972858
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 6.7991690295849345,
+   "latency_ms": {
+    "min": 1301.249,
+    "mean": 1560.532,
+    "p50": 1501.983,
+    "p95": 2099.467,
+    "p99": 2794.092,
+    "max": 2794.092
+   }
+  },
+  "responseTimeHistogram": {
+   "1.301249354": 1,
+   "1.4505336538": 19,
+   "1.5998179536000001": 61,
+   "1.7491022534": 4,
+   "1.8983865532": 1,
+   "2.0476708529999996": 1,
+   "2.1969551527999998": 1,
+   "2.3462394526": 1,
+   "2.4955237523999996": 1,
+   "2.6448080521999997": 1,
+   "2.794092352": 1
+  },
+  "latencyPercentiles": {
+   "p10": 1.396408774,
+   "p25": 1.498727925,
+   "p50": 1.501983372,
+   "p75": 1.5933440349999999,
+   "p90": 1.600998713,
+   "p95": 2.09946676,
+   "p99": 2.794092352,
+   "p99.9": 2.794092352,
+   "p99.99": 2.794092352
+  },
+  "firstByteHistogram": {
+   "1.301183348": 1,
+   "1.4504658355": 19,
+   "1.599748323": 61,
+   "1.7490308104999999": 4,
+   "1.898313298": 1,
+   "2.0475957855": 1,
+   "2.196878273": 1,
+   "2.3461607605": 1,
+   "2.495443248": 1,
+   "2.6447257355": 1,
+   "2.794008223": 1
+  },
+  "firstBytePercentiles": {
+   "p10": 1.396333825,
+   "p25": 1.497721034,
+   "p50": 1.501963777,
+   "p75": 1.593320253,
+   "p90": 1.600977839,
+   "p95": 2.09937754,
+   "p99": 2.794008223,
+   "p99.9": 2.794008223,
+   "p99.99": 2.794008223
+  },
+  "rps": {
+   "mean": 7.306340857145647,
+   "stddev": 2.353772649659706,
+   "max": 10.140497197095545,
+   "min": 0.7160557878262312,
+   "percentiles": {
+    "p10": 5.06182935980994,
+    "p25": 5.105571501361561,
+    "p50": 9.260123108706665,
+    "p75": 9.615257952851989,
+    "p90": 9.709560914333396,
+    "p95": 9.763074492131425,
+    "p99": 10.140497197095545,
+    "p99.9": 10.140497197095545,
+    "p99.99": 10.140497197095545
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 5.329680000000001e-05,
+    "fastest": 3.3564e-05,
+    "slowest": 0.000107331
+   },
+   "DNSLookup": {
+    "average": 1.2262899999999999e-05,
+    "fastest": 8.146e-06,
+    "slowest": 2.261e-05
+   },
+   "firstByte": {
+    "average": 1.5574850660217392,
+    "fastest": 1.301183348,
+    "slowest": 2.794008223
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 92
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 10
+  }
+ },
+ "memory": {
+  "samples": 17,
+  "anon_peak_bytes": 11493376,
+  "anon_mean_bytes": 11455066.352941176,
+  "usage_peak_bytes": 56512512,
+  "usage_mean_bytes": 55782219.294117644,
+  "cpu_seconds": 1.506953,
+  "throttled_periods": 150
+ },
+ "idle": {
+  "current": 52985856,
+  "anon": 12910592,
+  "inactive_file": 2576384,
+  "cpu_usec": 495425,
+  "nr_throttled": 47
+ }
+}

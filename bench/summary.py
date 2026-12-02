@@ -27,10 +27,11 @@ def summarize_records(records: list[dict]) -> list[dict]:
         stats = [parse_oha(r["oha"]) for r in runs]
         mem = [r["memory"] for r in runs]
         med = lambda xs: statistics.median(xs)
-        rps, p99 = [s.rps for s in stats], [s.p99_ms for s in stats]
+        timed = [s for s in stats if s.p50_ms is not None]  # a stalled window has no latencies
+        rps, p99 = [s.rps for s in stats], [s.p99_ms for s in timed]
         row = {"workload": workload, "profile": profile, "concurrency": concurrency, "variant": variant,
-               "runs": len(runs),
-               "p50_ms": med([s.p50_ms for s in stats]), "p95_ms": med([s.p95_ms for s in stats]), "p99_ms": med(p99),
+               "runs": len(runs), "stalled_runs": len(stats) - len(timed),
+               "p50_ms": med([s.p50_ms for s in timed]), "p95_ms": med([s.p95_ms for s in timed]), "p99_ms": med(p99),
                "rps": med(rps), "rps_min": min(rps), "rps_max": max(rps), "rps_spread": _spread(rps),
                "p99_min_ms": min(p99), "p99_max_ms": max(p99), "p99_spread": _spread(p99),
                "anon_mean_mib": med([m["anon_mean_bytes"] for m in mem]) / MIB,
@@ -38,11 +39,11 @@ def summarize_records(records: list[dict]) -> list[dict]:
                "usage_mean_mib": med([m["usage_mean_bytes"] for m in mem]) / MIB,
                "usage_peak_mib": med([m["usage_peak_bytes"] for m in mem]) / MIB,
                "cpu_seconds": med([m.get("cpu_seconds", 0) for m in mem]),
-               "bytes_per_response": med([s.bytes_per_response for s in stats]),
+               "bytes_per_response": med([s.bytes_per_response for s in timed]),
                "responses": sum(s.responses for s in stats),
                "non_2xx": sum(s.non_2xx for s in stats), "errors": sum(s.errors for s in stats),
                "aborted": sum(s.aborted for s in stats)}
-        row["flag"] = row["rps_spread"] > SPREAD_FLAG or row["p99_spread"] > SPREAD_FLAG
+        row["flag"] = row["stalled_runs"] > 0 or row["rps_spread"] > SPREAD_FLAG or row["p99_spread"] > SPREAD_FLAG
         rows.append(row)
     return rows
 

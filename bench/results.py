@@ -25,15 +25,20 @@ class Stats:
         return (self.non_2xx + self.errors) / total if total else 0.0
 
 
+def _ms(seconds):
+    """oha reports null percentiles for a window in which no request completed."""
+    return None if seconds is None else seconds * 1000
+
+
 def parse_oha(doc: dict) -> Stats:
     pct = doc["latencyPercentiles"]
     status = doc.get("statusCodeDistribution", {})
     non_2xx = sum(n for code, n in status.items() if not code.startswith("2"))
     errors = sum(n for msg, n in doc.get("errorDistribution", {}).items() if msg != END_OF_RUN)
     return Stats(
-        p50_ms=pct["p50"] * 1000,
-        p95_ms=pct["p95"] * 1000,
-        p99_ms=pct["p99"] * 1000,
+        p50_ms=_ms(pct["p50"]),
+        p95_ms=_ms(pct["p95"]),
+        p99_ms=_ms(pct["p99"]),
         rps=doc["summary"]["requestsPerSec"],
         bytes_per_response=doc["summary"]["sizePerRequest"],
         responses=sum(status.values()),
