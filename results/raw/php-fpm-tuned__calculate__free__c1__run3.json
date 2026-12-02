@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "php-fpm-tuned",
+  "workload": "calculate",
+  "profile": "free",
+  "concurrency": 1,
+  "run": 3,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T19:50:28.707296+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/php-fpm-tuned:ba601b0",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    0.31,
+    1.14,
+    2.36
+   ],
+   "containers": [
+    "bench-php-fpm-tuned bench/php-fpm-tuned:ba601b0",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.001648108,
+   "slowest": 0.196890177,
+   "fastest": 0.009694802,
+   "average": 0.11465131362141484,
+   "requestsPerSec": 8.733093448647043,
+   "totalData": 15885602,
+   "sizePerRequest": 30374,
+   "sizePerSec": 264752.76098094345
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 8.733093448647043,
+   "latency_ms": {
+    "min": 9.695,
+    "mean": 114.651,
+    "p50": 101.314,
+    "p95": 193.195,
+    "p99": 194.784,
+    "max": 196.89
+   }
+  },
+  "responseTimeHistogram": {
+   "0.009694802": 1,
+   "0.028414339500000003": 2,
+   "0.047133877000000005": 0,
+   "0.0658534145": 0,
+   "0.084572952": 0,
+   "0.1032924895": 417,
+   "0.12201202700000001": 23,
+   "0.14073156450000002": 0,
+   "0.159451102": 0,
+   "0.1781706395": 1,
+   "0.196890177": 79
+  },
+  "latencyPercentiles": {
+   "p10": 0.099884303,
+   "p25": 0.100504333,
+   "p50": 0.101313692,
+   "p75": 0.102679085,
+   "p90": 0.19228404,
+   "p95": 0.193194706,
+   "p99": 0.194783826,
+   "p99.9": 0.196890177,
+   "p99.99": 0.196890177
+  },
+  "firstByteHistogram": {
+   "0.009687987": 1,
+   "0.028407171600000003": 2,
+   "0.047126356200000004": 0,
+   "0.0658455408": 0,
+   "0.0845647254": 0,
+   "0.10328390999999999": 418,
+   "0.1220030946": 23,
+   "0.14072227920000002": 0,
+   "0.15944146380000002": 0,
+   "0.1781606484": 1,
+   "0.196879833": 78
+  },
+  "firstBytePercentiles": {
+   "p10": 0.099870206,
+   "p25": 0.100492645,
+   "p50": 0.101299349,
+   "p75": 0.102651103,
+   "p90": 0.192276258,
+   "p95": 0.193185672,
+   "p99": 0.194775687,
+   "p99.9": 0.196879833,
+   "p99.99": 0.196879833
+  },
+  "rps": {
+   "mean": 9.68822592863003,
+   "stddev": 7.161888407495105,
+   "max": 103.08591819556311,
+   "min": 5.0786783775572735,
+   "percentiles": {
+    "p10": 5.200500512810959,
+    "p25": 9.738367082293676,
+    "p50": 9.869466436905528,
+    "p75": 9.949109310963443,
+    "p90": 10.010621569804092,
+    "p95": 10.041000921111383,
+    "p99": 10.21685635197031,
+    "p99.9": 103.08591819556311,
+    "p99.99": 103.08591819556311
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 8.9564e-05,
+    "fastest": 8.9564e-05,
+    "slowest": 8.9564e-05
+   },
+   "DNSLookup": {
+    "average": 1.3339e-05,
+    "fastest": 1.3339e-05,
+    "slowest": 1.3339e-05
+   },
+   "firstByte": {
+    "average": 0.1144671257380497,
+    "fastest": 0.009687987,
+    "slowest": 0.196879833
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 523
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 1
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 11329536,
+  "anon_mean_bytes": 11304221.37704918,
+  "usage_peak_bytes": 55349248,
+  "usage_mean_bytes": 54991150.163934425,
+  "cpu_seconds": 6.000672,
+  "throttled_periods": 600
+ },
+ "idle": {
+  "current": 58142720,
+  "anon": 11177984,
+  "inactive_file": 2838528,
+  "cpu_usec": 1349333,
+  "nr_throttled": 131
+ }
+}

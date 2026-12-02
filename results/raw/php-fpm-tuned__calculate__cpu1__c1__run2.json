@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "php-fpm-tuned",
+  "workload": "calculate",
+  "profile": "cpu1",
+  "concurrency": 1,
+  "run": 2,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T16:02:49.519889+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/php-fpm-tuned:ba601b0",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    1.95,
+    1.36,
+    1.05
+   ],
+   "containers": [
+    "bench-php-fpm-tuned bench/php-fpm-tuned:ba601b0",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.002058882,
+   "slowest": 0.017131487,
+   "fastest": 0.007265915,
+   "average": 0.008129495479257034,
+   "requestsPerSec": 122.94578115240348,
+   "totalData": 224038624,
+   "sizePerRequest": 30374,
+   "sizePerSec": 3733848.9407604192
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 122.94578115240348,
+   "latency_ms": {
+    "min": 7.266,
+    "mean": 8.129,
+    "p50": 7.966,
+    "p95": 9.494,
+    "p99": 10.552,
+    "max": 17.131
+   }
+  },
+  "responseTimeHistogram": {
+   "0.007265915": 1,
+   "0.0082524722": 5575,
+   "0.009239029400000001": 1254,
+   "0.0102255866": 433,
+   "0.011212143800000001": 76,
+   "0.012198701": 20,
+   "0.013185258200000001": 8,
+   "0.0141718154": 3,
+   "0.015158372600000001": 2,
+   "0.0161449298": 3,
+   "0.017131487": 1
+  },
+  "latencyPercentiles": {
+   "p10": 0.007611262,
+   "p25": 0.007731948,
+   "p50": 0.007965661,
+   "p75": 0.008244069,
+   "p90": 0.008914363,
+   "p95": 0.009494014,
+   "p99": 0.010552428,
+   "p99.9": 0.013804258,
+   "p99.99": 0.017131487
+  },
+  "firstByteHistogram": {
+   "0.00725543": 1,
+   "0.0082422661": 5560,
+   "0.0092291022": 1272,
+   "0.0102159383": 430,
+   "0.0112027744": 76,
+   "0.0121896105": 20,
+   "0.013176446599999999": 8,
+   "0.014163282699999998": 3,
+   "0.0151501188": 2,
+   "0.0161369549": 3,
+   "0.017123791": 1
+  },
+  "firstBytePercentiles": {
+   "p10": 0.007605174,
+   "p25": 0.007725282,
+   "p50": 0.007958196,
+   "p75": 0.008237127,
+   "p90": 0.008905896,
+   "p95": 0.009474994,
+   "p99": 0.010547899,
+   "p99.9": 0.013793027,
+   "p99.99": 0.017123791
+  },
+  "rps": {
+   "mean": 123.61165346659739,
+   "stddev": 8.358769278586566,
+   "max": 137.57803770250487,
+   "min": 58.34217217241248,
+   "percentiles": {
+    "p10": 112.11112993325936,
+    "p25": 121.23282630935178,
+    "p50": 125.46298979809104,
+    "p75": 129.27298939132334,
+    "p90": 131.3205051584448,
+    "p95": 132.22603723724373,
+    "p99": 134.65365732802653,
+    "p99.9": 137.1006019539382,
+    "p99.99": 137.57803770250487
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 0.00010204824999999999,
+    "fastest": 9.5977e-05,
+    "slowest": 0.000105937
+   },
+   "DNSLookup": {
+    "average": 2.1664375000000004e-05,
+    "fastest": 1.6815e-05,
+    "slowest": 2.6142e-05
+   },
+   "firstByte": {
+    "average": 0.008121573328497847,
+    "fastest": 0.00725543,
+    "slowest": 0.017123791
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 7376
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 1
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 19533824,
+  "anon_mean_bytes": 19482724.721311476,
+  "usage_peak_bytes": 64745472,
+  "usage_mean_bytes": 64221049.704918034,
+  "cpu_seconds": 59.530367,
+  "throttled_periods": 224
+ },
+ "idle": {
+  "current": 66740224,
+  "anon": 19345408,
+  "inactive_file": 2838528,
+  "cpu_usec": 1457805,
+  "nr_throttled": 0
+ }
+}

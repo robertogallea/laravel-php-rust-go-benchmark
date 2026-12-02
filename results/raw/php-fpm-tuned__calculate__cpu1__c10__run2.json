@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "php-fpm-tuned",
+  "workload": "calculate",
+  "profile": "cpu1",
+  "concurrency": 10,
+  "run": 2,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T16:09:00.678987+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/php-fpm-tuned:ba601b0",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    2.17,
+    1.81,
+    1.33
+   ],
+   "containers": [
+    "bench-php-fpm-tuned bench/php-fpm-tuned:ba601b0",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.002084935,
+   "slowest": 0.17822869,
+   "fastest": 0.024612052,
+   "average": 0.08237127097843708,
+   "requestsPerSec": 121.51244424086778,
+   "totalData": 221153094,
+   "sizePerRequest": 30374,
+   "sizePerSec": 3685756.8239432713
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 121.51244424086778,
+   "latency_ms": {
+    "min": 24.612,
+    "mean": 82.371,
+    "p50": 90.204,
+    "p95": 99.869,
+    "p99": 105.012,
+    "max": 178.229
+   }
+  },
+  "responseTimeHistogram": {
+   "0.024612052": 1,
+   "0.0399737158": 880,
+   "0.0553353796": 427,
+   "0.07069704339999999": 0,
+   "0.0860587072": 876,
+   "0.101420371": 4870,
+   "0.11678203479999999": 200,
+   "0.1321436986": 0,
+   "0.1475053624": 0,
+   "0.1628670262": 22,
+   "0.17822869": 5
+  },
+  "latencyPercentiles": {
+   "p10": 0.037970042,
+   "p25": 0.084618118,
+   "p50": 0.090204225,
+   "p75": 0.094727927,
+   "p90": 0.097755818,
+   "p95": 0.099869017,
+   "p99": 0.105012013,
+   "p99.9": 0.161012828,
+   "p99.99": 0.17822869
+  },
+  "firstByteHistogram": {
+   "0.024602296": 1,
+   "0.0399599801": 887,
+   "0.0553176642": 434,
+   "0.0706753483": 0,
+   "0.0860330324": 880,
+   "0.10139071649999999": 4860,
+   "0.1167484006": 194,
+   "0.1321060847": 0,
+   "0.1474637688": 0,
+   "0.1628214529": 20,
+   "0.178179137": 5
+  },
+  "firstBytePercentiles": {
+   "p10": 0.037901031,
+   "p25": 0.084554523,
+   "p50": 0.09013096,
+   "p75": 0.094655012,
+   "p90": 0.097671295,
+   "p95": 0.099735263,
+   "p99": 0.104814817,
+   "p99.9": 0.161004279,
+   "p99.99": 0.178179137
+  },
+  "rps": {
+   "mean": 805.0018582221488,
+   "stddev": 13246.663668943243,
+   "max": 803212.851416548,
+   "min": 12.72884360543375,
+   "percentiles": {
+    "p10": 18.107341697742314,
+    "p25": 93.50875326086609,
+    "p50": 229.150564065502,
+    "p75": 397.1536790130787,
+    "p90": 720.5322139137132,
+    "p95": 1057.5402354404512,
+    "p99": 5533.054467383132,
+    "p99.9": 51993.96870036122,
+    "p99.99": 803212.851416548
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 9.506799999999999e-05,
+    "fastest": 6.6127e-05,
+    "slowest": 0.000169835
+   },
+   "DNSLookup": {
+    "average": 2.20491e-05,
+    "fastest": 1.5029e-05,
+    "slowest": 3.8296e-05
+   },
+   "firstByte": {
+    "average": 0.08220733618349142,
+    "fastest": 0.024602296,
+    "slowest": 0.178179137
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 7281
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 10
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 20127744,
+  "anon_mean_bytes": 20042466.62295082,
+  "usage_peak_bytes": 65843200,
+  "usage_mean_bytes": 65239745.04918033,
+  "cpu_seconds": 59.986747,
+  "throttled_periods": 600
+ },
+ "idle": {
+  "current": 66879488,
+  "anon": 19304448,
+  "inactive_file": 2838528,
+  "cpu_usec": 1446227,
+  "nr_throttled": 0
+ }
+}

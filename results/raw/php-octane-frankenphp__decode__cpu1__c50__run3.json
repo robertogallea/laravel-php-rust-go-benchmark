@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "php-octane-frankenphp",
+  "workload": "decode",
+  "profile": "cpu1",
+  "concurrency": 50,
+  "run": 3,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T19:08:41.556075+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/php-octane-frankenphp:ba601b0",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    4.47,
+    3.35,
+    2.2
+   ],
+   "containers": [
+    "bench-php-octane-frankenphp bench/php-octane-frankenphp:ba601b0",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.002747069,
+   "slowest": 0.718464126,
+   "fastest": 0.009994377,
+   "average": 0.5133820763868748,
+   "requestsPerSec": 97.84552019341146,
+   "totalData": 337682031,
+   "sizePerRequest": 58011,
+   "sizePerSec": 5627776.185175046
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 97.84552019341146,
+   "latency_ms": {
+    "min": 9.994,
+    "mean": 513.382,
+    "p50": 502.009,
+    "p95": 603.721,
+    "p99": 650.659,
+    "max": 718.464
+   }
+  },
+  "responseTimeHistogram": {
+   "0.009994377": 1,
+   "0.0808413519": 5,
+   "0.1516883268": 8,
+   "0.2225353017": 7,
+   "0.2933822766": 7,
+   "0.3642292515": 8,
+   "0.4350762264": 7,
+   "0.5059232013": 3140,
+   "0.5767701762": 2026,
+   "0.6476171511000001": 541,
+   "0.7184641260000001": 71
+  },
+  "latencyPercentiles": {
+   "p10": 0.469693929,
+   "p25": 0.48111149,
+   "p50": 0.502009315,
+   "p75": 0.539024769,
+   "p90": 0.578215856,
+   "p95": 0.603721043,
+   "p99": 0.650658552,
+   "p99.9": 0.716865307,
+   "p99.99": 0.718464126
+  },
+  "firstByteHistogram": {
+   "0.009934942": 1,
+   "0.08078106230000001": 5,
+   "0.15162718260000002": 8,
+   "0.22247330290000003": 7,
+   "0.29331942320000004": 7,
+   "0.3641655435000001": 8,
+   "0.43501166380000006": 7,
+   "0.5058577841": 3142,
+   "0.5767039044000001": 2025,
+   "0.6475500247000001": 540,
+   "0.7183961450000002": 71
+  },
+  "firstBytePercentiles": {
+   "p10": 0.46954733,
+   "p25": 0.48098011,
+   "p50": 0.501824238,
+   "p75": 0.538688152,
+   "p90": 0.578052473,
+   "p95": 0.603586491,
+   "p99": 0.650511214,
+   "p99.9": 0.7167673,
+   "p99.99": 0.718396145
+  },
+  "rps": {
+   "mean": 103.44339086799167,
+   "stddev": 16.01818777173524,
+   "max": 168.3806979817096,
+   "min": 17.62989663767877,
+   "percentiles": {
+    "p10": 83.23199144774867,
+    "p25": 103.010438871846,
+    "p50": 108.78940025707736,
+    "p75": 111.33900969294888,
+    "p90": 113.48055998572842,
+    "p95": 114.90295985432839,
+    "p99": 118.98001290464012,
+    "p99.9": 146.59291674754712,
+    "p99.99": 168.3806979817096
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 5.709662e-05,
+    "fastest": 2.4235e-05,
+    "slowest": 0.000153124
+   },
+   "DNSLookup": {
+    "average": 4.36276e-06,
+    "fastest": 7.45e-07,
+    "slowest": 1.8999e-05
+   },
+   "firstByte": {
+    "average": 0.5132124653818941,
+    "fastest": 0.009934942,
+    "slowest": 0.718396145
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 5821
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 50
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 74498048,
+  "anon_mean_bytes": 70772299.5409836,
+  "usage_peak_bytes": 140935168,
+  "usage_mean_bytes": 131133507.14754099,
+  "cpu_seconds": 60.004538,
+  "throttled_periods": 592
+ },
+ "idle": {
+  "current": 117112832,
+  "anon": 71098368,
+  "inactive_file": 6811648,
+  "cpu_usec": 1361548,
+  "nr_throttled": 3
+ }
+}

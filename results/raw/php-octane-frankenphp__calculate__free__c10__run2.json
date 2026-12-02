@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "php-octane-frankenphp",
+  "workload": "calculate",
+  "profile": "free",
+  "concurrency": 10,
+  "run": 2,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T17:26:10.745810+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/php-octane-frankenphp:ba601b0",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    0.66,
+    0.62,
+    1.12
+   ],
+   "containers": [
+    "bench-php-octane-frankenphp bench/php-octane-frankenphp:ba601b0",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.00187732,
+   "slowest": 5.562131014,
+   "fastest": 2.497691354,
+   "average": 3.055248202957895,
+   "requestsPerSec": 3.3332290410409446,
+   "totalData": 5771060,
+   "sizePerRequest": 30374,
+   "sizePerSec": 96181.32394794877
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 3.3332290410409446,
+   "latency_ms": {
+    "min": 2497.691,
+    "mean": 3055.248,
+    "p50": 3001.414,
+    "p95": 3604.995,
+    "p99": 5261.294,
+    "max": 5562.131
+   }
+  },
+  "responseTimeHistogram": {
+   "2.497691354": 1,
+   "2.8041353200000003": 39,
+   "3.110579286": 104,
+   "3.417023252": 29,
+   "3.723467218": 9,
+   "4.029911184": 2,
+   "4.33635515": 1,
+   "4.642799116000001": 1,
+   "4.949243082000001": 1,
+   "5.255687048": 1,
+   "5.562131014": 2
+  },
+  "latencyPercentiles": {
+   "p10": 2.606980914,
+   "p25": 2.9002939,
+   "p50": 3.00141361,
+   "p75": 3.104519522,
+   "p90": 3.390750725,
+   "p95": 3.604995261,
+   "p99": 5.261293731,
+   "p99.9": 5.562131014,
+   "p99.99": 5.562131014
+  },
+  "firstByteHistogram": {
+   "2.497425637": 1,
+   "2.803865517": 42,
+   "3.1103053970000003": 101,
+   "3.416745277": 29,
+   "3.723185157": 10,
+   "4.029625037000001": 1,
+   "4.336064917": 1,
+   "4.642504797": 1,
+   "4.948944677": 1,
+   "5.255384557": 1,
+   "5.561824437": 2
+  },
+  "firstBytePercentiles": {
+   "p10": 2.604753081,
+   "p25": 2.899418701,
+   "p50": 3.001212248,
+   "p75": 3.104302466,
+   "p90": 3.390665684,
+   "p95": 3.60475267,
+   "p99": 5.261058119,
+   "p99.9": 5.561824437,
+   "p99.99": 5.561824437
+  },
+  "rps": {
+   "mean": 3.4892624566181203,
+   "stddev": 0.8535024938973417,
+   "max": 9.178132640078308,
+   "min": 0.30726814698959154,
+   "percentiles": {
+    "p10": 2.5457910610773844,
+    "p25": 3.313475454038853,
+    "p50": 3.3351976532348764,
+    "p75": 3.3735863471365386,
+    "p90": 4.872597366092158,
+    "p95": 4.9632372520417825,
+    "p99": 5.035086877025239,
+    "p99.9": 9.178132640078308,
+    "p99.99": 9.178132640078308
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 6.19223e-05,
+    "fastest": 3.3456e-05,
+    "slowest": 0.000151655
+   },
+   "DNSLookup": {
+    "average": 1.25581e-05,
+    "fastest": 7.285e-06,
+    "slowest": 2.6367e-05
+   },
+   "firstByte": {
+    "average": 3.0481103344421046,
+    "fastest": 2.497425637,
+    "slowest": 5.561824437
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 190
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 10
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 82997248,
+  "anon_mean_bytes": 78511657.96721311,
+  "usage_peak_bytes": 128184320,
+  "usage_mean_bytes": 123444307.93442623,
+  "cpu_seconds": 5.998379,
+  "throttled_periods": 600
+ },
+ "idle": {
+  "current": 126074880,
+  "anon": 74448896,
+  "inactive_file": 7073792,
+  "cpu_usec": 3562898,
+  "nr_throttled": 354
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "rust",
+  "workload": "people",
+  "profile": "cpu1",
+  "concurrency": 50,
+  "run": 2,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-02T17:07:16.201915+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/rust:7f59eb9",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    1.48,
+    1.58,
+    1.78
+   ],
+   "containers": [
+    "bench-rust bench/rust:7f59eb9",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.002198979,
+   "slowest": 0.031558718,
+   "fastest": 0.000313894,
+   "average": 0.012331008747556837,
+   "requestsPerSec": 4054.6680645012366,
+   "totalData": 2257987637,
+   "sizePerRequest": 9283,
+   "sizePerSec": 37631748.092936836
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 4054.6680645012366,
+   "latency_ms": {
+    "min": 0.314,
+    "mean": 12.331,
+    "p50": 11.431,
+    "p95": 21.079,
+    "p99": 22.869,
+    "max": 31.559
+   }
+  },
+  "responseTimeHistogram": {
+   "0.000313894": 1,
+   "0.0034383764": 73,
+   "0.006562858800000001": 2313,
+   "0.009687341200000001": 22433,
+   "0.012811823600000001": 169971,
+   "0.015936306": 18297,
+   "0.0190607884": 3588,
+   "0.0221852708": 21866,
+   "0.0253097532": 4449,
+   "0.0284342356": 236,
+   "0.031558718": 12
+  },
+  "latencyPercentiles": {
+   "p10": 0.009669049,
+   "p25": 0.010545291,
+   "p50": 0.011430939,
+   "p75": 0.012429781,
+   "p90": 0.0195481,
+   "p95": 0.021079049,
+   "p99": 0.022869162,
+   "p99.9": 0.025325959,
+   "p99.99": 0.027971645
+  },
+  "firstByteHistogram": {
+   "0.000313772": 1,
+   "0.003438251": 73,
+   "0.00656273": 2313,
+   "0.009687209": 22431,
+   "0.012811688": 169973,
+   "0.015936166999999998": 18297,
+   "0.019060646": 3588,
+   "0.022185125": 21866,
+   "0.025309604": 4449,
+   "0.028434083": 236,
+   "0.031558562": 12
+  },
+  "firstBytePercentiles": {
+   "p10": 0.009668991,
+   "p25": 0.010545152,
+   "p50": 0.011430791,
+   "p75": 0.012429634,
+   "p90": 0.019547958,
+   "p95": 0.021078902,
+   "p99": 0.022869004,
+   "p99.9": 0.025325779,
+   "p99.99": 0.027971432
+  },
+  "rps": {
+   "mean": 4092.6795122146887,
+   "stddev": 1340.3077683754357,
+   "max": 8054.253451234151,
+   "min": 73.64851657892748,
+   "percentiles": {
+    "p10": 2911.3022576252756,
+    "p25": 4010.8332606378453,
+    "p50": 4426.781140546466,
+    "p75": 4783.390676041068,
+    "p90": 5102.999972034317,
+    "p95": 5283.113948640843,
+    "p99": 6087.961300037727,
+    "p99.9": 7491.927448255998,
+    "p99.99": 8054.253451234151
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 5.4292299999999995e-05,
+    "fastest": 2.2579e-05,
+    "slowest": 0.000232994
+   },
+   "DNSLookup": {
+    "average": 3.8037200000000002e-06,
+    "fastest": 6.9e-07,
+    "slowest": 2.6124e-05
+   },
+   "firstByte": {
+    "average": 0.012330868127232844,
+    "fastest": 0.000313772,
+    "slowest": 0.031558562
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 243239
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 50
+  }
+ },
+ "memory": {
+  "samples": 62,
+  "anon_peak_bytes": 23998464,
+  "anon_mean_bytes": 23997340.903225806,
+  "usage_peak_bytes": 28282880,
+  "usage_mean_bytes": 27055070.967741936,
+  "cpu_seconds": 59.990491,
+  "throttled_periods": 599
+ },
+ "idle": {
+  "current": 17956864,
+  "anon": 16973824,
+  "inactive_file": 20480,
+  "cpu_usec": 123925,
+  "nr_throttled": 0
+ }
+}
