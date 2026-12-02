@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -37,6 +38,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--port", type=int, default=18000, help="host port for the container")
     r.add_argument("--prefix", default="bench", help="container name prefix")
     r.add_argument("--cpuset", default=None, help="pin the container to these CPUs (--cpuset-cpus), e.g. 6,8")
+    r.add_argument("--oha-cpuset", default=None, help="pin oha to these CPUs (taskset -c), disjoint from --cpuset")
     r.add_argument("--out", type=Path, default=RAW_DIR)
 
     q = sub.add_parser("parity", help="check that the variants compute and show the same things on every workload")
@@ -206,15 +208,24 @@ def main(argv=None) -> int:
 
             subprocess.run(build_argv(name, lock), check=True)
     elif args.command == "run":
+        from .matrix import run_matrix, run_order
+        from .machine import conditions
         from .runner import run_cell
 
         lock = _lock()
         plan = plan_run(args)
-        harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset, provenance={"versions": collect_versions(subprocess_runner)})
-        for cell in plan.cells:
-            for run in range(1, plan.protocol.runs + 1):
-                path = run_cell(cell, run, plan.protocol, harness, lock, out_dir=args.out)
-                print("saved", path)
+        harness = Harness(host_port=args.port, name_prefix=args.prefix, cpuset=args.cpuset, oha_cpuset=args.oha_cpuset,
+                          provenance={"versions": collect_versions(subprocess_runner)},
+                          conditions=lambda: conditions(subprocess_runner))
+
+        def run_one(cell, run):
+            print("saved", run_cell(cell, run, plan.protocol, harness, lock, out_dir=args.out), flush=True)
+
+        failures = run_matrix(run_order(plan.cells, plan.protocol), args.out, plan.protocol, run_one,
+                              log=lambda m: print(time.strftime("%H:%M:%S"), m, flush=True))
+        for cell, run, err in failures:
+            print("STILL FAILING", cell, run, err)
+        return 1 if failures else 0
     elif args.command == "parity":
         return parity_command(args, Harness(host_port=args.port, name_prefix=args.prefix, replay_times=args.replays, cpuset=args.cpuset),
                               _lock())
