@@ -1,0 +1,125 @@
+"""Command line: lock, prepare, build, run, chart."""
+
+import argparse
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from .protocol import PROFILES, PROTOCOL, Cell, Protocol, matrix
+from .runner import Harness, build_argv, subprocess_runner
+from .sources import BUILD_ROOT, LOCK_PATH, ROOT, SOURCES, Lock, export_argv, resolve_lock
+from .variants import VARIANTS
+from .workloads import WORKLOADS, ready_workloads
+
+RAW_DIR = ROOT / "results" / "raw"
+FIGURES_DIR = ROOT / "figures"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="bench", description=__doc__)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("lock", help="pin each showcase ref to a commit in sources.lock.json")
+    sub.add_parser("prepare", help="export the pinned sources into build/")
+    b = sub.add_parser("build", help="docker build variants from the pinned sources")
+    b.add_argument("variants", nargs="*", metavar="VARIANT")
+
+    r = sub.add_parser("run", help="run the cells of the matrix (defaults: the full protocol)")
+    r.add_argument("--variants", nargs="+", choices=list(VARIANTS))
+    r.add_argument("--workloads", nargs="+", choices=list(WORKLOADS))
+    r.add_argument("--profiles", nargs="+", choices=list(PROFILES))
+    r.add_argument("--concurrencies", nargs="+", type=int)
+    r.add_argument("--runs", type=int, default=PROTOCOL.runs)
+    r.add_argument("--warmup", type=int, default=PROTOCOL.warmup_s, help="seconds")
+    r.add_argument("--duration", type=int, default=PROTOCOL.measured_s, help="measured seconds")
+    r.add_argument("--port", type=int, default=18000, help="host port for the container")
+    r.add_argument("--out", type=Path, default=RAW_DIR)
+
+    c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
+    c.add_argument("--workload", default="home", choices=list(WORKLOADS))
+    c.add_argument("--profile", default="cpu1", choices=list(PROFILES))
+    c.add_argument("--concurrency", type=int, default=10)
+    c.add_argument("--raw", type=Path, default=RAW_DIR)
+    c.add_argument("--out", type=Path, default=None)
+    return p
+
+
+@dataclass
+class Plan:
+    cells: list
+    protocol: Protocol
+
+
+def plan_run(args) -> Plan:
+    protocol = Protocol(warmup_s=args.warmup, measured_s=args.duration,
+                        concurrencies=PROTOCOL.concurrencies, runs=args.runs)
+    cells = list(matrix(args.variants, args.workloads, args.profiles, args.concurrencies))
+    return Plan(cells, protocol)
+
+
+def chart_path(args) -> Path:
+    return args.out or FIGURES_DIR / f"latency-{args.workload}-{args.profile}-c{args.concurrency}.png"
+
+
+def collect_versions(runner) -> dict:
+    out = {}
+    for tool in ("oha", "docker"):
+        res = runner([tool, "--version"])
+        out[tool] = res.stdout.strip() if not res.returncode else "unknown"
+    return out
+
+
+def _lock() -> Lock:
+    if not LOCK_PATH.exists():
+        sys.exit("sources.lock.json is missing: run `bench lock` first")
+    return Lock.load(LOCK_PATH)
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.command == "lock":
+        lock = resolve_lock(subprocess_runner)
+        lock.save()
+        print(lock.commits)
+    elif args.command == "prepare":
+        lock = _lock()
+        for name, commit in lock.commits.items():
+            dest = BUILD_ROOT / name
+            if dest.exists():
+                import shutil
+
+                shutil.rmtree(dest)
+            res = subprocess_runner(export_argv(name, commit, dest))
+            if res.returncode:
+                sys.exit(res.stderr)
+            print(f"exported {name}@{commit[:7]} -> {dest}")
+    elif args.command == "build":
+        lock = _lock()
+        for name in args.variants or list(VARIANTS):
+            print("+", " ".join(build_argv(name, lock)))
+            import subprocess
+
+            subprocess.run(build_argv(name, lock), check=True)
+    elif args.command == "run":
+        from .runner import run_cell
+
+        lock = _lock()
+        plan = plan_run(args)
+        harness = Harness(host_port=args.port, provenance={"versions": collect_versions(subprocess_runner)})
+        for cell in plan.cells:
+            for run in range(1, plan.protocol.runs + 1):
+                path = run_cell(cell, run, plan.protocol, harness, lock, out_dir=args.out)
+                print("saved", path)
+    elif args.command == "chart":
+        from .chart import render_latency_chart
+        from .records import load_records
+
+        out = chart_path(args)
+        render_latency_chart(load_records(args.raw), out, workload=args.workload, profile=args.profile,
+                             concurrency=args.concurrency)
+        print("wrote", out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -748,3 +748,72 @@
 #17 110.6    Compiling laravel-rust-notifications v0.1.4
 #17 113.7    Compiling laravel-rust-schedule v0.1.4
 #17 117.3    Compiling laravel-rust v0.1.4
+#17 128.5    Compiling laravel-codicefiscale v0.1.0
+#17 140.3     Finished `release` profile [optimized] target(s) in 1m 57s
+#17 DONE 140.5s
+
+#18 [dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#18 CACHED
+
+#19 [dataset 3/6] WORKDIR /app
+#19 CACHED
+
+#20 [runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app
+#20 CACHED
+
+#21 [runtime 3/9] WORKDIR /app
+#21 CACHED
+
+#22 [runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+#22 DONE 0.1s
+
+#23 [dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+#23 DONE 0.1s
+
+#24 [dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py
+#24 DONE 0.0s
+
+#25 [runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources
+#25 DONE 0.0s
+
+#26 [runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public
+#26 DONE 0.0s
+
+#27 [dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo "dataset refresh: none"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 "https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c "import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill "$(cat /tmp/shim.pid)"     && test -s "/app/storage/codicefiscale/places.json"
+#27 0.150 dataset refresh: none
+#27 0.414 2026-12-02T09:45:36.416396Z  WARN laravel_codicefiscale::provider: no birthplace dataset found; every codice fiscale will fail validation with `unknown_birth_place` until `codice-fiscale:update-places` has run path=/app/storage/codicefiscale/places.json
+#27 0.414 Downloading ANPR comuni archive...
+#27 1.000 Downloading ISTAT suppressed-comuni report...
+#27 1.460 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=1&PageSize=200 HTTP/1.1" 200 -
+#27 1.464 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=2&PageSize=200 HTTP/1.1" 200 -
+#27 1.467 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=3&PageSize=200 HTTP/1.1" 200 -
+#27 1.468 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=4&PageSize=200 HTTP/1.1" 200 -
+#27 1.470 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=5&PageSize=200 HTTP/1.1" 200 -
+#27 1.472 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=6&PageSize=200 HTTP/1.1" 200 -
+#27 1.473 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=7&PageSize=200 HTTP/1.1" 200 -
+#27 1.476 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=8&PageSize=200 HTTP/1.1" 200 -
+#27 1.479 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=9&PageSize=200 HTTP/1.1" 200 -
+#27 1.481 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=10&PageSize=200 HTTP/1.1" 200 -
+#27 1.483 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=11&PageSize=200 HTTP/1.1" 200 -
+#27 1.486 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=12&PageSize=200 HTTP/1.1" 200 -
+#27 1.489 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=13&PageSize=200 HTTP/1.1" 200 -
+#27 1.490 127.0.0.1 - - [02/Dec/2026 09:45:37] "POST /ISTAT_comuni_soppressi.json?PageNum=14&PageSize=200 HTTP/1.1" 200 -
+#27 1.491 Downloading MAECI stati-esteri table...
+#27 1.750 Downloading ISTAT historical foreign-countries report...
+#27 2.057 Wrote 19894 domestic and 285 foreign birthplaces to /app/storage/codicefiscale/places.json.
+#27 DONE 2.1s
+
+#28 [runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage
+#28 DONE 0.0s
+
+#29 [runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint
+#29 DONE 0.0s
+
+#30 [runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage
+#30 DONE 0.2s
+
+#31 exporting to image
+#31 exporting layers 0.1s done
+#31 writing image sha256:0bf5d4d22d28beaa4de41e8eee139f920a7cd74e2dc94080d33451e39c5e12ab done
+#31 naming to docker.io/bench/rust:7f59eb9 done
+#31 DONE 0.1s
