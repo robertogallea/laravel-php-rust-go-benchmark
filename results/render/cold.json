@@ -1,0 +1,208 @@
+{
+ "started_at": "2026-12-02T11:14:17Z",
+ "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+ "services": {
+  "rust": "https://laravel-codicefiscale-rs-showcase.onrender.com",
+  "php": "https://laravel-codicefiscale-showcase.onrender.com"
+ },
+ "cold_threshold_s": 2.0,
+ "note": "egress located only through the Cloudflare colo in cf-ray; times are curl's, cumulative per request",
+ "kind": "cold",
+ "idle_min": 17.0,
+ "target": 3,
+ "complete": true,
+ "records": [
+  {
+   "service": "rust",
+   "round": 1,
+   "idle_s": 1020.0,
+   "cold": true,
+   "up": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/up",
+    "at": "2026-12-02T11:31:17Z",
+    "status": 200,
+    "dns_s": 0.214813,
+    "connect_s": 0.229446,
+    "tls_s": 0.277334,
+    "ttfb_s": 12.580623,
+    "total_s": 12.580667,
+    "size": 212,
+    "cf_ray": "a63a0121eabbea3c-FCO",
+    "colo": "FCO"
+   },
+   "home": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-02T11:31:29Z",
+    "status": 200,
+    "dns_s": 0.001651,
+    "connect_s": 0.022997,
+    "tls_s": 0.078165,
+    "ttfb_s": 0.351431,
+    "total_s": 0.352825,
+    "size": 23993,
+    "cf_ray": "a63a016f5ef1ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "round": 1,
+   "idle_s": 1033.0,
+   "cold": true,
+   "up": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/up",
+    "at": "2026-12-02T11:31:30Z",
+    "status": 200,
+    "dns_s": 0.041917,
+    "connect_s": 0.070099,
+    "tls_s": 0.130607,
+    "ttfb_s": 13.443753,
+    "total_s": 13.443824,
+    "size": 1851,
+    "cf_ray": "a63a0171f9d7a0f9-FCO",
+    "colo": "FCO"
+   },
+   "home": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-02T11:31:43Z",
+    "status": 200,
+    "dns_s": 0.002225,
+    "connect_s": 0.023586,
+    "tls_s": 0.073967,
+    "ttfb_s": 1.020867,
+    "total_s": 1.0273,
+    "size": 51388,
+    "cf_ray": "a63a01c5ae65ea41-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "round": 2,
+   "idle_s": 1034.5,
+   "cold": true,
+   "up": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/up",
+    "at": "2026-12-02T11:48:44Z",
+    "status": 200,
+    "dns_s": 0.226995,
+    "connect_s": 0.255142,
+    "tls_s": 0.310025,
+    "ttfb_s": 12.612975,
+    "total_s": 12.61305,
+    "size": 212,
+    "cf_ray": "a63a1ab4aa87ea71-FCO",
+    "colo": "FCO"
+   },
+   "home": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-02T11:48:57Z",
+    "status": 200,
+    "dns_s": 0.003148,
+    "connect_s": 0.028293,
+    "tls_s": 0.06051,
+    "ttfb_s": 0.328373,
+    "total_s": 0.330374,
+    "size": 23993,
+    "cf_ray": "a63a1b01fe7dbac4-MXP",
+    "colo": "MXP"
+   }
+  },
+  {
+   "service": "php",
+   "round": 2,
+   "idle_s": 1033.0,
+   "cold": true,
+   "up": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/up",
+    "at": "2026-12-02T11:48:57Z",
+    "status": 200,
+    "dns_s": 0.027365,
+    "connect_s": 0.048845,
+    "tls_s": 0.102044,
+    "ttfb_s": 21.43654,
+    "total_s": 21.436616,
+    "size": 1852,
+    "cf_ray": "a63a1b0459e6ea69-FCO",
+    "colo": "FCO"
+   },
+   "home": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-02T11:49:18Z",
+    "status": 200,
+    "dns_s": 0.002586,
+    "connect_s": 0.023965,
+    "tls_s": 0.079678,
+    "ttfb_s": 1.119748,
+    "total_s": 1.126748,
+    "size": 51388,
+    "cf_ray": "a63a1b8a3a38bb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "round": 3,
+   "idle_s": 1042.6,
+   "cold": true,
+   "up": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/up",
+    "at": "2026-12-02T12:06:20Z",
+    "status": 200,
+    "dns_s": 0.415395,
+    "connect_s": 0.436621,
+    "tls_s": 0.529934,
+    "ttfb_s": 12.178996,
+    "total_s": 12.179064,
+    "size": 212,
+    "cf_ray": "a63a347b2e23ea6e-FCO",
+    "colo": "FCO"
+   },
+   "home": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-02T12:06:32Z",
+    "status": 200,
+    "dns_s": 0.002608,
+    "connect_s": 0.024628,
+    "tls_s": 0.053151,
+    "ttfb_s": 0.297855,
+    "total_s": 0.29963,
+    "size": 23993,
+    "cf_ray": "a63a34c46fb9ba9f-MXP",
+    "colo": "MXP"
+   }
+  },
+  {
+   "service": "php",
+   "round": 3,
+   "idle_s": 1032.5,
+   "cold": true,
+   "up": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/up",
+    "at": "2026-12-02T12:06:32Z",
+    "status": 200,
+    "dns_s": 0.033443,
+    "connect_s": 0.058922,
+    "tls_s": 0.09521,
+    "ttfb_s": 11.52823,
+    "total_s": 11.52832,
+    "size": 1852,
+    "cf_ray": "a63a34c69cea5261-MXP",
+    "colo": "MXP"
+   },
+   "home": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-02T12:06:44Z",
+    "status": 200,
+    "dns_s": 0.002776,
+    "connect_s": 0.027846,
+    "tls_s": 0.060428,
+    "ttfb_s": 1.003489,
+    "total_s": 1.008401,
+    "size": 51388,
+    "cf_ray": "a63a350e7ee3995b-MXP",
+    "colo": "MXP"
+   }
+  }
+ ]
+}
