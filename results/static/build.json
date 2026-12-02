@@ -1,0 +1,1953 @@
+{
+ "kind": "build",
+ "method": "docker build --no-cache --progress=plain (no --pull), throwaway tag",
+ "runs": [
+  {
+   "variant": "rust",
+   "profile": null,
+   "rep": 1,
+   "seconds": 121.74366609499702,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/rust:1.100-bookworm",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/9] FROM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/9] COPY Cargo.toml Cargo.lock build.rs* ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/9] COPY --parents database*/** ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/9] COPY src ./src",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 8/9] COPY scripts ./scripts",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/9] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 9/9] RUN scripts/build-css.sh     && test -s public/css/app.css     && cargo build --release --locked --bin codice-fiscale-studio",
+     "seconds": 116.9,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 7.4,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 2.3,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage",
+     "seconds": 0.2,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 42.02,
+   "app_crate_s": 74.88,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     14.95,
+     8.27,
+     6.2
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "rep": 1,
+   "seconds": 58.449031999996805,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/php:8.4-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/library/php:8.4-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 3.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.4,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader",
+     "seconds": 12.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx",
+     "seconds": 54.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 1.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 3.7,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY docker/nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY docker/default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY docker/start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-container     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan package:discover --ansi     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan migrate --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.2,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     7.89,
+     7.52,
+     6.08
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "rep": 1,
+   "seconds": 2.691670319996774,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  1/10] FROM docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  2/10] COPY php-tuned.ini /usr/local/etc/php/conf.d/zz-tuned.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  3/10] COPY php-fpm.conf.template /usr/local/etc/php-fpm-tuned.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  4/10] COPY nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  5/10] COPY default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  6/10] COPY start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  7/10] COPY status.php /opt/bench/status.php",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  8/10] RUN chmod +x /usr/local/bin/start-container     && touch /usr/local/etc/php-fpm.d/zz-tuned.conf     && chown www-data:www-data /usr/local/etc/php-fpm.d/zz-tuned.conf",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  9/10] RUN --mount=from=composer:2.8,source=/usr/bin/composer,target=/usr/bin/composer     cd /app && composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction",
+     "seconds": 1.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0 10/10] RUN cd /app     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=               DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan route:cache && php artisan event:cache && php artisan view:cache     && chown -R www-data:www-data bootstrap/cache storage/framework/views",
+     "seconds": 0.9,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     7.89,
+     7.52,
+     6.08
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "rep": 1,
+   "seconds": 24.81467381100083,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.1,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer require laravel/octane:2.23.0 --update-no-dev --ignore-platform-req=ext-sockets --no-interaction --no-progress --no-scripts --optimize-autoloader",
+     "seconds": 15.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN install-php-extensions zip pdo_sqlite dom pcntl",
+     "seconds": 20.6,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 3.6,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 3.5,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=vendor /app/composer.json /app/composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY --from=overlay php-opcache.ini /usr/local/etc/php/conf.d/zz-bench-opcache.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY --from=overlay start-octane /usr/local/bin/start-octane",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-octane     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan package:discover --ansi     && php artisan octane:install --server=frankenphp --no-interaction     && php artisan migrate --force     && php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.5,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     6.32,
+     7.18,
+     6.0
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": null,
+   "rep": 2,
+   "seconds": 114.93291341599979,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/rust:1.100-bookworm",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.5,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/9] FROM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/9] COPY Cargo.toml Cargo.lock build.rs* ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 12.8,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/9] COPY --parents database*/** ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/9] COPY src ./src",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 8/9] COPY scripts ./scripts",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/9] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 9/9] RUN scripts/build-css.sh     && test -s public/css/app.css     && cargo build --release --locked --bin codice-fiscale-studio",
+     "seconds": 108.6,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 2.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.5,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage",
+     "seconds": 0.8,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 35.88,
+   "app_crate_s": 72.72,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     15.6,
+     10.49,
+     7.35
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "rep": 2,
+   "seconds": 64.73394797500077,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/php:8.4-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/library/php:8.4-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.2,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader",
+     "seconds": 5.5,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 2.7,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx",
+     "seconds": 57.2,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 1.6,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 4.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.5,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY docker/nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY docker/default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY docker/start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-container     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan package:discover --ansi     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan migrate --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 5.4,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     7.89,
+     9.32,
+     7.17
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "rep": 2,
+   "seconds": 2.6969738859988865,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  1/10] FROM docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  2/10] COPY php-tuned.ini /usr/local/etc/php/conf.d/zz-tuned.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  3/10] COPY php-fpm.conf.template /usr/local/etc/php-fpm-tuned.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  4/10] COPY nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  5/10] COPY default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  6/10] COPY start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  7/10] COPY status.php /opt/bench/status.php",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  8/10] RUN chmod +x /usr/local/bin/start-container     && touch /usr/local/etc/php-fpm.d/zz-tuned.conf     && chown www-data:www-data /usr/local/etc/php-fpm.d/zz-tuned.conf",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  9/10] RUN --mount=from=composer:2.8,source=/usr/bin/composer,target=/usr/bin/composer     cd /app && composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction",
+     "seconds": 1.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0 10/10] RUN cd /app     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=               DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan route:cache && php artisan event:cache && php artisan view:cache     && chown -R www-data:www-data bootstrap/cache storage/framework/views",
+     "seconds": 0.9,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     7.42,
+     9.2,
+     7.14
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "rep": 2,
+   "seconds": 24.7174802169975,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.1,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer require laravel/octane:2.23.0 --update-no-dev --ignore-platform-req=ext-sockets --no-interaction --no-progress --no-scripts --optimize-autoloader",
+     "seconds": 6.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN install-php-extensions zip pdo_sqlite dom pcntl",
+     "seconds": 20.2,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 2.5,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 3.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=vendor /app/composer.json /app/composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY --from=overlay php-opcache.ini /usr/local/etc/php/conf.d/zz-bench-opcache.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY --from=overlay start-octane /usr/local/bin/start-octane",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-octane     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan package:discover --ansi     && php artisan octane:install --server=frankenphp --no-interaction     && php artisan migrate --force     && php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.7,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     5.17,
+     8.53,
+     6.97
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": null,
+   "rep": 3,
+   "seconds": 122.41986921100033,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/rust:1.100-bookworm",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/9] FROM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[builder 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/9] COPY Cargo.toml Cargo.lock build.rs* ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/9] COPY --parents database*/** ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 6.7,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/9] COPY src ./src",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 8/9] COPY scripts ./scripts",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/9] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 9/9] RUN scripts/build-css.sh     && test -s public/css/app.css     && cargo build --release --locked --bin codice-fiscale-studio",
+     "seconds": 118.4,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 2.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage",
+     "seconds": 0.2,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 39.27,
+   "app_crate_s": 79.13,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     15.04,
+     10.88,
+     8.0
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "rep": 3,
+   "seconds": 58.98862191400258,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/php:8.4-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/library/php:8.4-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.2,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader",
+     "seconds": 6.9,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 2.9,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx",
+     "seconds": 54.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 4.2,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY docker/nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY docker/default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY docker/start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-container     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan package:discover --ansi     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan migrate --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.4,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     8.69,
+     9.92,
+     7.85
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "rep": 3,
+   "seconds": 2.7481165200006217,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  1/10] FROM docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  2/10] COPY php-tuned.ini /usr/local/etc/php/conf.d/zz-tuned.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  3/10] COPY php-fpm.conf.template /usr/local/etc/php-fpm-tuned.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  4/10] COPY nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  5/10] COPY default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  6/10] COPY start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  7/10] COPY status.php /opt/bench/status.php",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  8/10] RUN chmod +x /usr/local/bin/start-container     && touch /usr/local/etc/php-fpm.d/zz-tuned.conf     && chown www-data:www-data /usr/local/etc/php-fpm.d/zz-tuned.conf",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  9/10] RUN --mount=from=composer:2.8,source=/usr/bin/composer,target=/usr/bin/composer     cd /app && composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction",
+     "seconds": 1.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0 10/10] RUN cd /app     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=               DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan route:cache && php artisan event:cache && php artisan view:cache     && chown -R www-data:www-data bootstrap/cache storage/framework/views",
+     "seconds": 0.9,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     8.69,
+     9.92,
+     7.85
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "rep": 3,
+   "seconds": 25.24399427499884,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.1,
+     "cached": true
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 2.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN install-php-extensions zip pdo_sqlite dom pcntl",
+     "seconds": 20.7,
+     "cached": false
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer require laravel/octane:2.23.0 --update-no-dev --ignore-platform-req=ext-sockets --no-interaction --no-progress --no-scripts --optimize-autoloader",
+     "seconds": 10.3,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.8,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 3.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=vendor /app/composer.json /app/composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY --from=overlay php-opcache.ini /usr/local/etc/php/conf.d/zz-bench-opcache.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY --from=overlay start-octane /usr/local/bin/start-octane",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-octane     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan package:discover --ansi     && php artisan octane:install --server=frankenphp --no-interaction     && php artisan migrate --force     && php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.5,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     9.33,
+     9.96,
+     7.92
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  }
+ ],
+ "summary": [
+  {
+   "variant": "rust",
+   "profile": null,
+   "seconds": {
+    "median": 121.74366609499702,
+    "raw": [
+     121.74366609499702,
+     114.93291341599979,
+     122.41986921100033
+    ],
+    "min": 114.93291341599979,
+    "max": 122.41986921100033
+   },
+   "before_app_crate_s": {
+    "median": 39.27,
+    "raw": [
+     42.02,
+     35.88,
+     39.27
+    ],
+    "min": 35.88,
+    "max": 42.02
+   },
+   "app_crate_s": {
+    "median": 74.88,
+    "raw": [
+     74.88,
+     72.72,
+     79.13
+    ],
+    "min": 72.72,
+    "max": 79.13
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "seconds": {
+    "median": 58.98862191400258,
+    "raw": [
+     58.449031999996805,
+     64.73394797500077,
+     58.98862191400258
+    ],
+    "min": 58.449031999996805,
+    "max": 64.73394797500077
+   },
+   "before_app_crate_s": null,
+   "app_crate_s": null
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "seconds": {
+    "median": 2.6969738859988865,
+    "raw": [
+     2.691670319996774,
+     2.6969738859988865,
+     2.7481165200006217
+    ],
+    "min": 2.691670319996774,
+    "max": 2.7481165200006217
+   },
+   "before_app_crate_s": null,
+   "app_crate_s": null
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "seconds": {
+    "median": 24.81467381100083,
+    "raw": [
+     24.81467381100083,
+     24.7174802169975,
+     25.24399427499884
+    ],
+    "min": 24.7174802169975,
+    "max": 25.24399427499884
+   },
+   "before_app_crate_s": null,
+   "app_crate_s": null
+  }
+ ]
+}

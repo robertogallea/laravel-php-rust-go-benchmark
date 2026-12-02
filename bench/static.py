@@ -20,8 +20,9 @@ def parse_build_log(log: str, app_crate: str | None = None) -> dict:
         elif m := _CACHED.match(line):
             cached.add(m[1])
         elif m := _STEP.match(line):
+            if m[1] not in names:  # BuildKit repeats a step's header when other output interleaves
+                order.append(m[1])
             names[m[1]] = m[2]
-            order.append(m[1])
         elif (m := _LINE.match(line)) and app_crate and re.search(rf"Compiling {re.escape(app_crate)} v", m[3]):
             compiling.setdefault(m[1], float(m[2]))
     steps = [{"name": names[i], "seconds": seconds.get(i), "cached": i in cached} for i in order]

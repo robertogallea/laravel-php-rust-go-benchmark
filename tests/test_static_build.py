@@ -53,3 +53,8 @@ def test_clean_build_argv_ignores_the_cache_never_pulls_and_can_use_a_throwaway_
     assert "--no-cache" not in build_argv("rust", LOCK, build_root=Path("/b"))
     overlay = build_argv("php-fpm-tuned", LOCK, build_root=Path("/b"), no_cache=True, tag="t:1")
     assert "--no-cache" in overlay and overlay[overlay.index("-t") + 1] == "t:1"
+
+
+def test_a_step_header_that_buildkit_prints_again_is_listed_once():
+    log = "#3 [a 1/2] RUN x\n#4 [a 2/2] RUN y\n#3 [a 1/2] RUN x\n#3 DONE 1.0s\n#4 DONE 2.0s\n"
+    assert [s["name"] for s in parse_build_log(log)["steps"]] == ["[a 1/2] RUN x", "[a 2/2] RUN y"]

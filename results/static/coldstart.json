@@ -1,0 +1,913 @@
+{
+ "kind": "coldstart",
+ "cpuset": "6,8",
+ "protocol": "docker run -> first 200 on /up, then on /",
+ "runs": [
+  {
+   "variant": "rust",
+   "profile": "free",
+   "rep": 1,
+   "up_s": 1.6846248560032109,
+   "home_s": 1.7788842230002047,
+   "memory_bytes": 18066964,
+   "anon_bytes": 17297408,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.61,
+     3.99,
+     4.87
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": "cpu1",
+   "rep": 1,
+   "up_s": 0.26319534300273517,
+   "home_s": 0.274252957002318,
+   "memory_bytes": 17815306,
+   "anon_bytes": 21082112,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.61,
+     3.99,
+     4.87
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "free",
+   "rep": 1,
+   "up_s": 2.854879036996863,
+   "home_s": 3.7637383319961373,
+   "memory_bytes": 44847595,
+   "anon_bytes": 18726912,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.44,
+     3.94,
+     4.85
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "cpu1",
+   "rep": 1,
+   "up_s": 0.3613818750018254,
+   "home_s": 0.44340842199744657,
+   "memory_bytes": 44753223,
+   "anon_bytes": 22433792,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.32,
+     3.91,
+     4.83
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "free",
+   "rep": 1,
+   "up_s": 4.627335511002457,
+   "home_s": 6.032778398999653,
+   "memory_bytes": 54704209,
+   "anon_bytes": 15351808,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.38,
+     3.91,
+     4.83
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "cpu1",
+   "rep": 1,
+   "up_s": 0.522204814995348,
+   "home_s": 0.6466951169932145,
+   "memory_bytes": 60387491,
+   "anon_bytes": 24117248,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.07,
+     4.04,
+     4.86
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "free",
+   "rep": 1,
+   "up_s": 16.241085400004522,
+   "home_s": 18.041945784003474,
+   "memory_bytes": 114085068,
+   "anon_bytes": 73035776,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.16,
+     3.83,
+     4.77
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "cpu1",
+   "rep": 1,
+   "up_s": 1.3965417369981878,
+   "home_s": 1.5247188249995816,
+   "memory_bytes": 113560780,
+   "anon_bytes": 76771328,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.31,
+     3.85,
+     4.77
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": "free",
+   "rep": 2,
+   "up_s": 1.5943343920007464,
+   "home_s": 1.6920579350044136,
+   "memory_bytes": 17825792,
+   "anon_bytes": 17305600,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.29,
+     3.84,
+     4.76
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": "cpu1",
+   "rep": 2,
+   "up_s": 0.254627371999959,
+   "home_s": 0.2657572340031038,
+   "memory_bytes": 17804820,
+   "anon_bytes": 21098496,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.29,
+     3.84,
+     4.76
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "free",
+   "rep": 2,
+   "up_s": 2.7920863190011005,
+   "home_s": 3.7031531760003418,
+   "memory_bytes": 44816138,
+   "anon_bytes": 18661376,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.32,
+     3.83,
+     4.75
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "cpu1",
+   "rep": 2,
+   "up_s": 0.3632774919969961,
+   "home_s": 0.4433390460035298,
+   "memory_bytes": 44784680,
+   "anon_bytes": 22454272,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.5,
+     4.06,
+     4.82
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "free",
+   "rep": 2,
+   "up_s": 4.427024632997927,
+   "home_s": 6.026344468002208,
+   "memory_bytes": 54714695,
+   "anon_bytes": 15360000,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.38,
+     4.04,
+     4.81
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "cpu1",
+   "rep": 2,
+   "up_s": 0.504553228005534,
+   "home_s": 0.6300441370040062,
+   "memory_bytes": 60387491,
+   "anon_bytes": 24416256,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.35,
+     4.04,
+     4.81
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "free",
+   "rep": 2,
+   "up_s": 16.239198392002436,
+   "home_s": 18.03744430199731,
+   "memory_bytes": 114504499,
+   "anon_bytes": 73175040,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.99,
+     3.98,
+     4.76
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "cpu1",
+   "rep": 2,
+   "up_s": 1.4120460170015576,
+   "home_s": 1.5476367099981871,
+   "memory_bytes": 113770496,
+   "anon_bytes": 76955648,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.99,
+     3.98,
+     4.76
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": "free",
+   "rep": 3,
+   "up_s": 1.5116900499997428,
+   "home_s": 1.6128119870045339,
+   "memory_bytes": 17825792,
+   "anon_bytes": 17313792,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.36,
+     4.06,
+     4.78
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": "cpu1",
+   "rep": 3,
+   "up_s": 0.4098835670010885,
+   "home_s": 0.42209553500288166,
+   "memory_bytes": 17825792,
+   "anon_bytes": 17309696,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.36,
+     4.06,
+     4.78
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "free",
+   "rep": 3,
+   "up_s": 3.116545741999289,
+   "home_s": 4.12054992299818,
+   "memory_bytes": 44753223,
+   "anon_bytes": 18616320,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.99,
+     3.99,
+     4.75
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "cpu1",
+   "rep": 3,
+   "up_s": 0.3628118690030533,
+   "home_s": 0.442230284003017,
+   "memory_bytes": 44774195,
+   "anon_bytes": 22433792,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.75,
+     3.94,
+     4.73
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "free",
+   "rep": 3,
+   "up_s": 4.638096991002385,
+   "home_s": 6.23499757200625,
+   "memory_bytes": 54725181,
+   "anon_bytes": 15355904,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.04,
+     3.99,
+     4.74
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "cpu1",
+   "rep": 3,
+   "up_s": 0.5280746060016099,
+   "home_s": 0.6580562080052914,
+   "memory_bytes": 60387491,
+   "anon_bytes": 20328448,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.04,
+     3.99,
+     4.74
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "free",
+   "rep": 3,
+   "up_s": 16.005495990997588,
+   "home_s": 17.710201014997438,
+   "memory_bytes": 113770496,
+   "anon_bytes": 72462336,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.55,
+     3.88,
+     4.68
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "cpu1",
+   "rep": 3,
+   "up_s": 1.3972429369969177,
+   "home_s": 1.5260928649950074,
+   "memory_bytes": 113665638,
+   "anon_bytes": 77115392,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.59,
+     3.88,
+     4.68
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  }
+ ],
+ "summary": [
+  {
+   "variant": "rust",
+   "profile": "free",
+   "up_s": {
+    "median": 1.5943343920007464,
+    "raw": [
+     1.6846248560032109,
+     1.5943343920007464,
+     1.5116900499997428
+    ],
+    "min": 1.5116900499997428,
+    "max": 1.6846248560032109
+   },
+   "home_s": {
+    "median": 1.6920579350044136,
+    "raw": [
+     1.7788842230002047,
+     1.6920579350044136,
+     1.6128119870045339
+    ],
+    "min": 1.6128119870045339,
+    "max": 1.7788842230002047
+   },
+   "memory_bytes": {
+    "median": 17825792,
+    "raw": [
+     18066964,
+     17825792,
+     17825792
+    ],
+    "min": 17825792,
+    "max": 18066964
+   },
+   "anon_bytes": {
+    "median": 17305600,
+    "raw": [
+     17297408,
+     17305600,
+     17313792
+    ],
+    "min": 17297408,
+    "max": 17313792
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": "cpu1",
+   "up_s": {
+    "median": 0.26319534300273517,
+    "raw": [
+     0.26319534300273517,
+     0.254627371999959,
+     0.4098835670010885
+    ],
+    "min": 0.254627371999959,
+    "max": 0.4098835670010885
+   },
+   "home_s": {
+    "median": 0.274252957002318,
+    "raw": [
+     0.274252957002318,
+     0.2657572340031038,
+     0.42209553500288166
+    ],
+    "min": 0.2657572340031038,
+    "max": 0.42209553500288166
+   },
+   "memory_bytes": {
+    "median": 17815306,
+    "raw": [
+     17815306,
+     17804820,
+     17825792
+    ],
+    "min": 17804820,
+    "max": 17825792
+   },
+   "anon_bytes": {
+    "median": 21082112,
+    "raw": [
+     21082112,
+     21098496,
+     17309696
+    ],
+    "min": 17309696,
+    "max": 21098496
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "free",
+   "up_s": {
+    "median": 2.854879036996863,
+    "raw": [
+     2.854879036996863,
+     2.7920863190011005,
+     3.116545741999289
+    ],
+    "min": 2.7920863190011005,
+    "max": 3.116545741999289
+   },
+   "home_s": {
+    "median": 3.7637383319961373,
+    "raw": [
+     3.7637383319961373,
+     3.7031531760003418,
+     4.12054992299818
+    ],
+    "min": 3.7031531760003418,
+    "max": 4.12054992299818
+   },
+   "memory_bytes": {
+    "median": 44816138,
+    "raw": [
+     44847595,
+     44816138,
+     44753223
+    ],
+    "min": 44753223,
+    "max": 44847595
+   },
+   "anon_bytes": {
+    "median": 18661376,
+    "raw": [
+     18726912,
+     18661376,
+     18616320
+    ],
+    "min": 18616320,
+    "max": 18726912
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": "cpu1",
+   "up_s": {
+    "median": 0.3628118690030533,
+    "raw": [
+     0.3613818750018254,
+     0.3632774919969961,
+     0.3628118690030533
+    ],
+    "min": 0.3613818750018254,
+    "max": 0.3632774919969961
+   },
+   "home_s": {
+    "median": 0.4433390460035298,
+    "raw": [
+     0.44340842199744657,
+     0.4433390460035298,
+     0.442230284003017
+    ],
+    "min": 0.442230284003017,
+    "max": 0.44340842199744657
+   },
+   "memory_bytes": {
+    "median": 44774195,
+    "raw": [
+     44753223,
+     44784680,
+     44774195
+    ],
+    "min": 44753223,
+    "max": 44784680
+   },
+   "anon_bytes": {
+    "median": 22433792,
+    "raw": [
+     22433792,
+     22454272,
+     22433792
+    ],
+    "min": 22433792,
+    "max": 22454272
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "free",
+   "up_s": {
+    "median": 4.627335511002457,
+    "raw": [
+     4.627335511002457,
+     4.427024632997927,
+     4.638096991002385
+    ],
+    "min": 4.427024632997927,
+    "max": 4.638096991002385
+   },
+   "home_s": {
+    "median": 6.032778398999653,
+    "raw": [
+     6.032778398999653,
+     6.026344468002208,
+     6.23499757200625
+    ],
+    "min": 6.026344468002208,
+    "max": 6.23499757200625
+   },
+   "memory_bytes": {
+    "median": 54714695,
+    "raw": [
+     54704209,
+     54714695,
+     54725181
+    ],
+    "min": 54704209,
+    "max": 54725181
+   },
+   "anon_bytes": {
+    "median": 15355904,
+    "raw": [
+     15351808,
+     15360000,
+     15355904
+    ],
+    "min": 15351808,
+    "max": 15360000
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": "cpu1",
+   "up_s": {
+    "median": 0.522204814995348,
+    "raw": [
+     0.522204814995348,
+     0.504553228005534,
+     0.5280746060016099
+    ],
+    "min": 0.504553228005534,
+    "max": 0.5280746060016099
+   },
+   "home_s": {
+    "median": 0.6466951169932145,
+    "raw": [
+     0.6466951169932145,
+     0.6300441370040062,
+     0.6580562080052914
+    ],
+    "min": 0.6300441370040062,
+    "max": 0.6580562080052914
+   },
+   "memory_bytes": {
+    "median": 60387491,
+    "raw": [
+     60387491,
+     60387491,
+     60387491
+    ],
+    "min": 60387491,
+    "max": 60387491
+   },
+   "anon_bytes": {
+    "median": 24117248,
+    "raw": [
+     24117248,
+     24416256,
+     20328448
+    ],
+    "min": 20328448,
+    "max": 24416256
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "free",
+   "up_s": {
+    "median": 16.239198392002436,
+    "raw": [
+     16.241085400004522,
+     16.239198392002436,
+     16.005495990997588
+    ],
+    "min": 16.005495990997588,
+    "max": 16.241085400004522
+   },
+   "home_s": {
+    "median": 18.03744430199731,
+    "raw": [
+     18.041945784003474,
+     18.03744430199731,
+     17.710201014997438
+    ],
+    "min": 17.710201014997438,
+    "max": 18.041945784003474
+   },
+   "memory_bytes": {
+    "median": 114085068,
+    "raw": [
+     114085068,
+     114504499,
+     113770496
+    ],
+    "min": 113770496,
+    "max": 114504499
+   },
+   "anon_bytes": {
+    "median": 73035776,
+    "raw": [
+     73035776,
+     73175040,
+     72462336
+    ],
+    "min": 72462336,
+    "max": 73175040
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": "cpu1",
+   "up_s": {
+    "median": 1.3972429369969177,
+    "raw": [
+     1.3965417369981878,
+     1.4120460170015576,
+     1.3972429369969177
+    ],
+    "min": 1.3965417369981878,
+    "max": 1.4120460170015576
+   },
+   "home_s": {
+    "median": 1.5260928649950074,
+    "raw": [
+     1.5247188249995816,
+     1.5476367099981871,
+     1.5260928649950074
+    ],
+    "min": 1.5247188249995816,
+    "max": 1.5476367099981871
+   },
+   "memory_bytes": {
+    "median": 113665638,
+    "raw": [
+     113560780,
+     113770496,
+     113665638
+    ],
+    "min": 113560780,
+    "max": 113770496
+   },
+   "anon_bytes": {
+    "median": 76955648,
+    "raw": [
+     76771328,
+     76955648,
+     77115392
+    ],
+    "min": 76771328,
+    "max": 77115392
+   }
+  }
+ ]
+}

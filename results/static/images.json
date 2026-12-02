@@ -1,0 +1,47 @@
+{
+ "kind": "images",
+ "conditions": {
+  "nproc": 22,
+  "loadavg": [
+   3.65,
+   4.04,
+   4.92
+  ],
+  "containers": [
+   "nexus-compose-mcpo-1 nexus-mcpo",
+   "nexus-compose-neo4j-1 neo4j:5-community",
+   "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+   "nexus-compose-postgres-1 postgres:16-alpine"
+  ]
+ },
+ "images": [
+  {
+   "variant": "rust",
+   "image": "bench/rust:7f59eb9",
+   "size_bytes": 130230052,
+   "compressed_bytes": 46136403,
+   "added_bytes": null
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "image": "bench/php-fpm-deployed:ba601b0",
+   "size_bytes": 167121619,
+   "compressed_bytes": 55110513,
+   "added_bytes": null
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "image": "bench/php-fpm-tuned:ba601b0",
+   "size_bytes": 174081739,
+   "compressed_bytes": 56480295,
+   "added_bytes": 6960120
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "image": "bench/php-octane-frankenphp:ba601b0",
+   "size_bytes": 255508447,
+   "compressed_bytes": 84108007,
+   "added_bytes": null
+  }
+ ]
+}

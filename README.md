@@ -21,6 +21,8 @@ bench run        # run cells; defaults to the full protocol
 bench parity     # start each variant, run the four workloads once, fail on a value mismatch; writes results/parity.json
 bench leakcheck http://127.0.0.1:38001   # request state leaking between clients (Octane)
 bench verify --container NAME   # opcache/JIT/caches inside a running php-fpm-tuned container
+bench machine    # CPU, RAM, OS, Docker and oha versions -> results/machine.json
+bench static images|coldstart|build|report   # non-load metrics -> results/static/; see docs/non-load-metrics.md
 bench chart      # raw JSON -> figures/latency-<workload>-<profile>-c<N>.png
 pytest           # harness tests
 ```
@@ -35,6 +37,8 @@ bench chart --workload home --profile cpu1 --concurrency 10
 ## Protocol (`bench/protocol.py`)
 
 Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `cpu1` (`--cpus=1`), concurrency 1/10/50, 3 runs, median. `bench run` and `bench parity` take `--port` and `--prefix` (container name prefix) so parallel runs do not collide.
+
+`bench run`, `bench parity` and `bench static coldstart` take `--cpuset 6,8` (a `--cpuset-cpus` pin for the container; see `docs/non-load-metrics.md`).
 
 `bench run` with no flags runs all of it; flags narrow the cell and shorten the durations.
 
@@ -52,6 +56,7 @@ Warm-up 30 s, measured 60 s, profiles `free` (`--cpus=0.1 --memory=512m`) and `c
 - `overlays/php-octane/`: build overlay for `php-octane-frankenphp` (Laravel Octane on FrankenPHP); its README lists every change against the showcase Dockerfile.
 - `bench/leakcheck.py`: the leak and Livewire checks behind `bench leakcheck`.
 - `overlays/php-fpm-tuned/`: the tuned PHP variant, a Dockerfile layer on the deployed image; `docs/variants.md` lists every setting and why.
+- `bench/static.py`, `bench/machine.py`: the non-load measurements, the machine and conditions records; `docs/non-load-metrics.md` has the results and method.
 - `docs/setup-notes.md`: dataset and `/people` parity, and the harness-level deviations from the showcases' own images.
 
 `results/raw/` currently holds the smoke run (5 s warm-up, 15 s measured, 1 run).

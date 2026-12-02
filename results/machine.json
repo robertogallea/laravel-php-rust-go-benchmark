@@ -1,0 +1,15 @@
+{
+ "cpu": {
+  "model": "Intel(R) Core(TM) Ultra 7 155H",
+  "cores": 16,
+  "sockets": 1,
+  "threads": 22
+ },
+ "memory_bytes": 33069686784,
+ "os": "Ubuntu 24.04.5 LTS",
+ "kernel": "7.0.0-44-generic",
+ "docker": "29.10.1",
+ "buildx": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+ "oha": "oha 1.17.0",
+ "storage_driver": "overlay2"
+}
