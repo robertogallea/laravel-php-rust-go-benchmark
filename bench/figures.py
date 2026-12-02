@@ -1,0 +1,269 @@
+"""Every figure for the post, the cover and the alt texts, regenerated from raw records by `bench figures`."""
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+from . import figdata as fd  # noqa: E402
+from .records import load_records  # noqa: E402
+from .summary import summarize_records  # noqa: E402
+
+# Variant colours: categorical slots 2, 1, 3, 7 of the dataviz reference palette in its dark steps, checked with
+# validate_palette.js against the card surface (adjacent pairs: CVD dE >= 15, normal vision dE >= 19, contrast >= 3:1).
+COLORS = {"rust": "#e76624", "php-fpm-deployed": "#338ced", "php-fpm-tuned": "#00a888", "php-octane-frankenphp": "#9887ef"}
+# A mid-dark neutral card, opaque, so the text and marks keep their contrast on both the light and the dark site theme.
+CARD = "#262a31"
+INK = "#efefef"
+INK2 = "#b4b8c0"
+GRID = "#3d424b"
+DPI = 200
+
+
+def _style():
+    return plt.rc_context({
+        "figure.facecolor": CARD, "axes.facecolor": CARD, "savefig.facecolor": CARD, "text.color": INK,
+        "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": GRID,
+        "axes.titlecolor": INK, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
+        "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans", "font.size": 10,
+        "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlelocation": "left", "legend.frameon": False,
+        "legend.labelcolor": INK,
+    })
+
+
+def _compact(x: float) -> str:
+    if x >= 10000:
+        return f"{x / 1000:.0f}k"
+    if x >= 1000:
+        return f"{x / 1000:.1f}k"
+    return f"{x:.0f}" if x >= 10 else (f"{x:.1f}" if x >= 1 else f"{x:.2f}")
+
+
+def _variant_legend(fig, variants, y=0.965, ncol=4, fontsize=9):
+    handles = [Patch(facecolor=COLORS[v], label=fd.LABELS[v]) for v in variants]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol, fontsize=fontsize, handlelength=1, columnspacing=1.6)
+
+
+def _grouped(ax, data: dict, *, ylabel: str, log=True, label_size=7):
+    """data: workload -> variant -> value. One cluster per workload, one bar per variant in fixed order."""
+    workloads = list(data)
+    width = 0.8 / len(fd.ORDER)
+    for i, v in enumerate(fd.ORDER):
+        xs, ys = [], []
+        for j, w in enumerate(workloads):
+            if v in data[w]:
+                xs.append(j + (i - (len(fd.ORDER) - 1) / 2) * width)
+                ys.append(data[w][v])
+        bars = ax.bar(xs, ys, width * 0.88, color=COLORS[v])
+        ax.bar_label(bars, labels=[_compact(y) for y in ys], fontsize=label_size, padding=2, color=INK)
+    ax.set_xticks(range(len(workloads)), workloads)
+    if log:
+        ax.set_yscale("log")
+        top = max(y for d in data.values() for y in d.values())
+        ax.set_ylim(top=top * 2.2)
+    ax.set_ylabel(ylabel)
+    ax.grid(axis="x", visible=False)
+
+
+def _footer(fig, text):
+    fig.text(0.015, 0.012, text, fontsize=7.5, color=INK2, ha="left", va="bottom")
+
+
+def _save(fig, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=DPI, facecolor=CARD)
+    plt.close(fig)
+    return path
+
+
+def draw_headline(ax, data, label_size=7):
+    _grouped(ax, data, ylabel="requests per second (log scale)", label_size=label_size)
+
+
+def fig_headline(rows, foot, out):
+    data = fd.per_workload(rows, "rps", profile="cpu1", concurrency=10)
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    draw_headline(ax, data)
+    fig.text(0.02, 0.945, "Throughput per workload, 1 CPU, 10 connections", fontsize=13, fontweight="bold", va="center")
+    _variant_legend(fig, [v for v in fd.ORDER if any(v in d for d in data.values())], y=0.90)
+    fig.subplots_adjust(top=0.80, bottom=0.12, left=0.1, right=0.98)
+    _footer(fig, f"Higher is better. Log scale, so each gridline is 10x. {foot}.")
+    _save(fig, out)
+    return fd.alt_headline(data)
+
+
+def fig_latency(rows, foot, out):
+    p50 = fd.per_workload(rows, "p50_ms", profile="cpu1", concurrency=10)
+    p99 = fd.per_workload(rows, "p99_ms", profile="cpu1", concurrency=10)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8), sharey=True)
+    _grouped(axes[0], p50, ylabel="latency, ms (log scale)")
+    axes[0].set_title("Median (p50)")
+    _grouped(axes[1], p99, ylabel="")
+    axes[1].set_title("99th percentile (p99)")
+    _variant_legend(fig, fd.ORDER, y=0.99)
+    fig.subplots_adjust(top=0.82, bottom=0.12, left=0.08, right=0.98, wspace=0.08)
+    _footer(fig, f"Lower is better. 1 CPU, 10 connections, log scale. {foot}.")
+    _save(fig, out)
+    return fd.alt_latency(p50, p99)
+
+
+def fig_scaling(rows, foot, out, profile="cpu1"):
+    workloads = list(fd.per_workload(rows, "rps", profile=profile, concurrency=10)) or ["home"]
+    n = len(workloads)
+    cols = 2 if n > 1 else 1
+    nrows = (n + cols - 1) // cols
+    fig, axes = plt.subplots(nrows, cols, figsize=(9, 3.6 * nrows + 0.6), squeeze=False)
+    alts = []
+    for ax, w in zip(axes.flat, workloads):
+        series = fd.scaling_series(rows, w, profile=profile)
+        concs = sorted({c for pts in series.values() for c, _ in pts})
+        for v, pts in series.items():
+            ax.plot([concs.index(c) for c, _ in pts], [y for _, y in pts], color=COLORS[v], lw=2, marker="o", ms=8,
+                    mec=CARD, mew=2)
+        ax.set_xticks(range(len(concs)), [str(c) for c in concs])
+        ax.set_yscale("log")
+        ax.set_title(w)
+        ax.grid(axis="x", visible=False)
+        ax.set_xlabel("concurrent connections")
+        ax.set_ylabel("requests per second (log scale)")
+        alts.append(fd.alt_scaling(series, w))
+    for ax in list(axes.flat)[n:]:
+        ax.set_visible(False)
+    _variant_legend(fig, fd.ORDER, y=0.995)
+    fig.tight_layout(rect=(0, 0.03, 1, 0.94))
+    _footer(fig, f"1 CPU. Higher is better, log scale. {foot}.")
+    _save(fig, out)
+    return " ".join(alts)
+
+
+def fig_free(rows, foot, out):
+    rps = fd.per_workload(rows, "rps", profile="free", concurrency=10)
+    p99 = fd.per_workload(rows, "p99_ms", profile="free", concurrency=10)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8))
+    _grouped(axes[0], rps, ylabel="requests per second (log scale)")
+    axes[0].set_title("Throughput")
+    _grouped(axes[1], p99, ylabel="p99 latency, ms (log scale)")
+    axes[1].set_title("99th percentile latency")
+    _variant_legend(fig, fd.ORDER, y=0.99)
+    fig.subplots_adjust(top=0.82, bottom=0.12, left=0.08, right=0.98, wspace=0.22)
+    _footer(fig, f"Free-tier profile: 0.1 CPU, 512 MB, 10 connections. Log scale. {foot}.")
+    _save(fig, out)
+    return fd.alt_free(rps, p99)
+
+
+def fig_memory(mem, foot, out):
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    variants = [v for v in fd.ORDER if v in mem]
+    alphas = {"idle": 0.4, "mean": 0.75, "peak": 1.0}
+    width = 0.8 / 3
+    for j, v in enumerate(variants):
+        for k, key in enumerate(("idle", "mean", "peak")):
+            x = j + (k - 1) * width
+            bar = ax.bar(x, mem[v][key], width * 0.88, color=COLORS[v], alpha=alphas[key])
+            ax.bar_label(bar, labels=[f"{mem[v][key]:.0f}"], fontsize=8, padding=2, color=INK)
+    ax.set_xticks(range(len(variants)), [fd.LABELS[v] for v in variants], fontsize=8.5)
+    ax.set_ylabel("anonymous memory, MiB")
+    fig.text(0.02, 0.945, "Memory: idle and under load, 1 CPU", fontsize=13, fontweight="bold", va="center")
+    ax.grid(axis="x", visible=False)
+    ax.legend(handles=[Patch(facecolor=INK2, alpha=alphas[k], label=l) for k, l in
+                       (("idle", "idle after start"), ("mean", "mean under load"), ("peak", "peak under load"))],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=9)
+    fig.subplots_adjust(top=0.82, bottom=0.14, left=0.1, right=0.98)
+    _footer(fig, f"Lower is better. cgroup anon memory; under load is the highest of the workloads at 10 connections. {foot}.")
+    _save(fig, out)
+    return fd.alt_memory(mem)
+
+
+def fig_costs(costs, out):
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.8))
+    variants = [v for v in fd.ORDER if v in costs]
+    panels = (("image_mb", "Image size (MB)", "{:.0f}"), ("build_s", "Clean build (s)", "{:.0f}"),
+              ("cold_cpu1_s", "Cold start to first page (s), 1 CPU", "{:.2f}"))
+    for ax, (key, title, f) in zip(axes, panels):
+        vs = [v for v in variants if key in costs[v]]
+        bars = ax.barh(range(len(vs)), [costs[v][key] for v in vs], color=[COLORS[v] for v in vs], height=0.62)
+        ax.bar_label(bars, labels=[f.format(costs[v][key]) for v in vs], fontsize=8.5, padding=3, color=INK)
+        ax.set_yticks(range(len(vs)), [fd.LABELS[v] for v in vs] if ax is axes[0] else [""] * len(vs), fontsize=8.5)
+        ax.invert_yaxis()
+        ax.set_title(title, fontsize=10.5)
+        ax.grid(axis="y", visible=False)
+        ax.margins(x=0.18)
+    fig.subplots_adjust(left=0.17, right=0.985, top=0.88, bottom=0.14, wspace=0.12)
+    _footer(fig, "Lower is better. Medians of 3. The tuned image builds on the deployed one, so its build time includes it.")
+    _save(fig, out)
+    return fd.alt_costs(costs)
+
+
+def fig_cover(rows, out, title="Laravel for Rust, first look", subtitle="the same app, measured against PHP"):
+    data = fd.per_workload(rows, "rps", profile="cpu1", concurrency=10)
+    with plt.rc_context({"figure.facecolor": CARD}):
+        fig = plt.figure(figsize=(16, 9), dpi=100)
+        fig.text(0.05, 0.9, title, fontsize=46, fontweight="bold", color=INK, va="center")
+        fig.text(0.05, 0.815, subtitle, fontsize=26, color=INK2, va="center")
+        ax = fig.add_axes((0.08, 0.1, 0.89, 0.55))
+        draw_headline(ax, data, label_size=12)
+        ax.tick_params(labelsize=13)
+        ax.yaxis.label.set_size(12)
+        _variant_legend(fig, [v for v in fd.ORDER if any(v in d for d in data.values())], y=0.73, fontsize=13)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out, dpi=100, facecolor=CARD, pil_kwargs={"quality": 92})
+        plt.close(fig)
+    return (f"Title card reading \"{title}\", subtitle \"{subtitle}\", above the headline chart. "
+            + fd.alt_headline(data))
+
+
+def _read_json(path: Path):
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def raw_dir(results: Path, dataset: str) -> Path:
+    return results / "quick" / "raw" if dataset == "quick" else results / "raw"
+
+
+def build_figures(dataset: str, *, results: Path, out: Path) -> list[Path]:
+    results, out = Path(results), Path(out)
+    records = load_records(raw_dir(results, dataset))
+    if not records:
+        raise SystemExit(f"no raw records in {raw_dir(results, dataset)}")
+    rows = summarize_records(records)
+    foot = fd.provenance(records)
+    written, alts = [], {}
+
+    def add(name, path, alt):
+        written.append(path)
+        alts[name] = alt
+
+    with _style():
+        add("headline", out / "headline.png", fig_headline(rows, foot, out / "headline.png"))
+        add("latency", out / "latency.png", fig_latency(rows, foot, out / "latency.png"))
+        add("scaling", out / "scaling.png", fig_scaling(rows, foot, out / "scaling.png"))
+        if fd.per_workload(rows, "rps", profile="free", concurrency=10):
+            add("free", out / "free.png", fig_free(rows, foot, out / "free.png"))
+        images, build, cold = (_read_json(results / "static" / f"{n}.json") for n in ("images", "build", "coldstart"))
+        if cold:
+            mem = fd.memory_rows(rows, fd.idle_anon_mib(cold), profile="cpu1", concurrency=10)
+            if mem:
+                add("memory", out / "memory.png", fig_memory(mem, foot, out / "memory.png"))
+        tables = []
+        if images and build and cold:
+            costs = fd.costs_table(images, build, cold)
+            add("costs", out / "costs.png", fig_costs(costs, out / "costs.png"))
+            tables += ["## Image size, clean build and local cold start", "", fd.images_table(costs)]
+        render = fd.render_tables(_read_json(results / "render" / "cold.json"), _read_json(results / "render" / "warm.json"))
+        if render:
+            tables += ["## Render free tier: cold start and warm latency", "", render]
+        add("cover", out / "cover.jpg", fig_cover(rows, out / "cover.jpg"))
+    if tables:
+        (out / "tables.md").write_text("\n".join(tables))
+        written.append(out / "tables.md")
+    alt = [f"# Alt text ({dataset} dataset, {foot})", ""]
+    for name, text in alts.items():
+        alt += [f"## {name}", "", text, ""]
+    (out / "ALT.md").write_text("\n".join(alt))
+    written.append(out / "ALT.md")
+    return written

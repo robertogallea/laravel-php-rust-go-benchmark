@@ -74,6 +74,11 @@ def build_parser() -> argparse.ArgumentParser:
     sm.add_argument("--raw", type=Path, default=RAW_DIR)
     sm.add_argument("--out", type=Path, default=ROOT / "results")
 
+    fg = sub.add_parser("figures", help="raw records + static/render results -> every figure, the cover, ALT.md and tables.md")
+    fg.add_argument("--dataset", choices=["quick", "full"], required=True)
+    fg.add_argument("--results", type=Path, default=ROOT / "results", help="results directory (raw/ or quick/raw/, static/, render/)")
+    fg.add_argument("--out", type=Path, default=None, help="default: figures/<dataset>")
+
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
     c.add_argument("--profile", default="cpu1", choices=list(PROFILES))
@@ -268,6 +273,12 @@ def main(argv=None) -> int:
         (args.out / "load-summary.csv").write_text(to_csv(rows))
         (args.out / "load-tables.md").write_text(render_markdown(rows))
         print(f"{len(rows)} cells -> {args.out}")
+    elif args.command == "figures":
+        from .figures import build_figures
+
+        out = args.out or FIGURES_DIR / args.dataset
+        for path in build_figures(args.dataset, results=args.results, out=out):
+            print("wrote", path)
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records

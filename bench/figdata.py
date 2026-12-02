@@ -142,7 +142,7 @@ def render_tables(cold: dict | None, warm: dict | None) -> str:
 def provenance(records: list[dict]) -> str:
     runs = max(r["meta"]["run"] for r in records)
     window = max(r["meta"]["measured_s"] for r in records)
-    return f"median of {runs} runs, {window} s measured window"
+    return f"median of {runs} run{'s' if runs != 1 else ''}, {window} s measured window"
 
 
 def alt_headline(data: dict, metric="req/s") -> str:
@@ -157,3 +157,32 @@ def alt_scaling(series: dict, workload: str) -> str:
     parts = [f"{LABELS[v]} " + ", ".join(f"{fmt_rate(y)} at {x}" for x, y in pts) for v, pts in series.items()]
     return (f"Line chart on a log scale of {workload} throughput in req/s against concurrency (connections), one CPU. "
             + "; ".join(parts) + ".")
+
+
+def alt_latency(p50: dict, p99: dict) -> str:
+    def part(d):
+        return "; ".join(f"{w}: " + ", ".join(f"{LABELS[v]} {fmt_ms(x)} ms" for v, x in vals.items()) for w, vals in d.items())
+    return ("Two bar panels on a log scale of latency in milliseconds per workload at one CPU and 10 connections. "
+            f"Median (p50): {part(p50)}. 99th percentile (p99): {part(p99)}.")
+
+
+def alt_free(rps: dict, p99: dict) -> str:
+    def part(d, f, unit):
+        return "; ".join(f"{w}: " + ", ".join(f"{LABELS[v]} {f(x)}{unit}" for v, x in vals.items()) for w, vals in d.items())
+    return ("Two bar panels on a log scale for the free-tier profile (0.1 CPU, 512 MB) at 10 connections. "
+            f"Throughput: {part(rps, fmt_rate, ' req/s')}. 99th percentile latency: {part(p99, fmt_ms, ' ms')}.")
+
+
+def alt_memory(mem: dict) -> str:
+    parts = [f"{LABELS[v]} idle {m['idle']:.0f} MiB, mean under load {m['mean']:.0f} MiB, peak {m['peak']:.0f} MiB" for v, m in mem.items()]
+    return ("Grouped bar chart of anonymous memory in MiB per variant at one CPU: idle after start, then mean and peak under "
+            "10-connection load (the highest of the workloads). " + "; ".join(parts) + ".")
+
+
+def alt_costs(costs: dict) -> str:
+    def part(key, f):
+        return ", ".join(f"{LABELS[v]} {f(c[key])}" for v, c in costs.items() if key in c)
+    return ("Three horizontal bar panels per variant. Image size: " + part("image_mb", lambda x: f"{x:.1f} MB")
+            + ". Clean build time: " + part("build_s", lambda x: f"{x:.0f} s")
+            + " (the tuned image includes the deployed build it sits on). Local cold start to the first page at one CPU: "
+            + part("cold_cpu1_s", lambda x: f"{x:.2f} s") + ".")
