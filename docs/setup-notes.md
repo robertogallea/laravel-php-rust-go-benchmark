@@ -1,0 +1,35 @@
+# Setup notes
+
+## Pinned revisions
+
+| Source | Ref | Commit |
+|---|---|---|
+| PHP showcase (Laravel 13, PHP 8.4 FPM + nginx) | `main` | `ba601b0af96c7372cce924b74d457bf2f547dcee` |
+| Rust showcase (`laravel-rust` 0.1.4, PR #32, unmerged) | `deps/laravel-rust-0.1.4` | `7f59eb9701d9197dd9d5339162edf2a4efb43506` |
+
+Both are exported with `git archive`; the showcase repos are untouched. The PHP image needs the BuildKit secret `composer_auth`; it is passed from the PHP repo's own `auth.json` by path and never copied here.
+
+## Birthplace dataset
+
+Both Dockerfiles import the same four release assets of `robertogallea/laravel-codicefiscale-showcase` (tag `anpr-sources`), so the data source is identical. Checked on 2026-12-02 after the builds (sha256, first 16 hex): `ANPR_archivio_comuni.csv` 2a83f63414e43eae, `ISTAT_comuni_soppressi.json` 78c4b00fd7bd2324, `tabella_2_statiesteri.xlsx` 9a1843f89ad6a0f6, `ISTAT_storico_paesi_esteri.json` 9f6076b40e2146cb.
+
+Resulting datasets: 19,894 municipalities and 285 foreign countries in both (PHP: `places.sqlite`; Rust: `places.json`).
+
+What differs, by design of the two apps: PHP imports into a SQLite file read per request; Rust loads the dataset into memory. The mirror is mutable (a weekly workflow refreshes it), so the hashes above identify the data of this run.
+
+## `/people` rows
+
+Both apps seed the same three people (Mario Rossi, Giulia Bianchi, Luca Verdi, the same birth dates and places), keyed on the generated code: PHP at image build (`ProductionDemoSeeder`), Rust at every container start (`people` seeder). Both render `RSSMRA85D12F205O`, `BNCGLI90P63F839R` and `VRDLCU78T01L219R` on `/people`.
+
+## Request shapes
+
+- `/`: plain GET in both.
+- decode: `GET /?mode=decode&cf=<code>` in both, rendered server side.
+- `/people`: plain GET in both.
+- calculate: no plain GET exists. Rust takes `POST /calculate` (form fields `first_name`, `last_name`, `birth_date`, `gender`, `birth_place_code`, CSRF token); PHP runs it as a Livewire component call. Ticket 03 decides its request shape.
+
+## Harness deviations from the showcases' own images
+
+- Every request sends `Host: localhost`. The Rust app's TrustHosts answers 400 to any other Host than its `APP_URL` host (outside local/testing); `/up` is exempt.
+- The PHP image runs as `www-data` but its start script creates directories under `/tmp/nginx`, which the build leaves root-owned, so a container started with plain `docker run` stops. The harness mounts a tmpfs owned by uid 82 at `/tmp/nginx`.
+- Variant environments: `php-fpm-deployed` mirrors the PHP `render.yaml` (`SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`); `rust` mirrors the Rust `render.yaml`. `APP_KEY` is a throwaway constant.
