@@ -110,7 +110,7 @@ def http_get_status(url: str) -> int:
         return getattr(e, "code", 0)
 
 
-def _first_200(get, url: str, clock, start: float, timeout_s: float) -> float:
+def _first_200(get, url: str, clock, start: float, timeout_s: float, pause=lambda s: None) -> float:
     while True:
         status = get(url)
         elapsed = clock() - start
@@ -118,6 +118,7 @@ def _first_200(get, url: str, clock, start: float, timeout_s: float) -> float:
             return elapsed
         if elapsed > timeout_s:
             raise TimeoutError(f"{url} did not return 200 within {timeout_s}s (last status {status})")
+        pause(0.02)
 
 
 def measure_cold_start(variant: str, profile: str, h, lock, *, get=http_get_status, clock=None,
@@ -140,8 +141,8 @@ def measure_cold_start(variant: str, profile: str, h, lock, *, get=http_get_stat
         started = h.runner(_docker_run_argv(variant, profile, lock, h.host_port, h.name_prefix, h.cpuset))
         if started.returncode:
             raise RuntimeError(f"docker run failed: {started.stderr}")
-        up = _first_200(get, base + v.health_path, clock, start, timeout_s)
-        home = _first_200(get, base + "/", clock, start, timeout_s)
+        up = _first_200(get, base + v.health_path, clock, start, timeout_s, h.sleep)
+        home = _first_200(get, base + "/", clock, start, timeout_s, h.sleep)
         h.sleep(settle_s)
         stats = h.runner(["docker", "stats", "--no-stream", "--format", "{{.MemUsage}}", name])
         stat = h.runner(["docker", "exec", name, "cat", "/sys/fs/cgroup/memory.stat"])
