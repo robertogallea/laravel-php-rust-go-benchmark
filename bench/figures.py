@@ -256,7 +256,7 @@ def build_figures(dataset: str, *, results: Path, out: Path) -> list[Path]:
             tables += ["## Image size, clean build and local cold start", "", fd.images_table(costs)]
         render = fd.render_tables(_read_json(results / "render" / "cold.json"), _read_json(results / "render" / "warm.json"))
         if render:
-            tables += ["## Render free tier: cold start and warm latency", "", render]
+            tables += ["## Render free tier: cold start and warm latency", "", fd.RENDER_CAPTION, "", render]
         add("cover", out / "cover.jpg", fig_cover(rows, out / "cover.jpg"))
     if tables:
         (out / "tables.md").write_text("\n".join(tables))

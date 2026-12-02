@@ -58,7 +58,8 @@ def test_build_figures_writes_every_figure_the_cover_alt_text_and_tables(tmp_pat
     for name in ("headline", "latency", "scaling", "free", "memory", "costs", "cover"):
         assert f"## {name}" in alt
     assert "req/s" in alt
-    assert "Render" in (out / "tables.md").read_text()
+    tables = (out / "tables.md").read_text()
+    assert "Render" in tables and "pulled from GHCR" in tables
 
 
 def test_missing_free_profile_and_render_skip_those_figures(tmp_path):

@@ -186,3 +186,8 @@ def alt_costs(costs: dict) -> str:
             + ". Clean build time: " + part("build_s", lambda x: f"{x:.0f} s")
             + " (the tuned image includes the deployed build it sits on). Local cold start to the first page at one CPU: "
             + part("cold_cpu1_s", lambda x: f"{x:.2f} s") + ".")
+
+
+RENDER_CAPTION = ("Cold start is mostly platform time: instance scheduling, image pull and boot. "
+                  "Render builds the PHP service from a Dockerfile, and the Rust service is pulled from GHCR. "
+                  "Latencies are curl timings from one probe location over the internet (one new connection per request).")
