@@ -1,0 +1,83 @@
+aria-label="RSSMRA85D12F205O">
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                data-segment="surname"
+                tabindex="0"
+                aria-describedby="tip-surname"
+            >
+                RSS
+                <span
+                    id="tip-surname"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Surname code — the first three consonants of the surname.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200"
+                data-segment="name"
+                tabindex="0"
+                aria-describedby="tip-name"
+            >
+                MRA
+                <span
+                    id="tip-name"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Name code — three letters taken from the first name.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200"
+                data-segment="date_gender"
+                tabindex="0"
+                aria-describedby="tip-date_gender"
+            >
+                85D12
+                <span
+                    id="tip-date_gender"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Birth year, month, and day — the day is offset by 40 for a female birth date.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
+                data-segment="birthplace"
+                tabindex="0"
+                aria-describedby="tip-birthplace"
+            >
+                F205
+                <span
+                    id="tip-birthplace"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Birthplace code — the cadastral code of the comune or country of birth.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200"
+                data-segment="checksum"
+                tabindex="0"
+                aria-describedby="tip-checksum"
+            >
+                O
+                <span
+                    id="tip-checksum"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Check character — computed from the other 15, used to detect typos.</span>
+            </span>
+        
+    </div>
+
+    <button
+        type="button"
+        class="rounded-md border border-filigrana px-3 py-1 text-sm text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+        x-data="{ copied: false }"
+        @click="navigator.clipboard.writeText('RSSMRA85D12F205O'); copied = true; setTimeout(() => copied = false, 1500)"
+    >
+        <span x-show="!copied">Copy</span>
+        <span x-show="copied" x-cloak>Copied!</span>
+    </button>

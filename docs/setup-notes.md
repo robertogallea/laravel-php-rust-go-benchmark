@@ -26,7 +26,7 @@ Both apps seed the same three people (Mario Rossi, Giulia Bianchi, Luca Verdi, t
 - `/`: plain GET in both.
 - decode: `GET /?mode=decode&cf=<code>` in both, rendered server side.
 - `/people`: plain GET in both.
-- calculate: no plain GET exists. Rust takes `POST /calculate` (form fields `first_name`, `last_name`, `birth_date`, `gender`, `birth_place_code`, CSRF token); PHP runs it as a Livewire component call. Ticket 03 decides its request shape.
+- calculate: no plain GET exists. Rust takes `POST /calculate` (form fields, CSRF token, `HX-Request: true`); PHP runs it as a Livewire call (`POST /livewire/update`, JSON with the component snapshot). The harness prepares one fixed request per container and oha replays it. See `docs/parity.md`.
 
 ## Harness deviations from the showcases' own images
 

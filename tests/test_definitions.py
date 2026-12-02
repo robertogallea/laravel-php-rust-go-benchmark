@@ -51,9 +51,12 @@ def test_workload_names():
 
 
 def test_a_workload_without_a_request_for_a_variant_says_so():
-    calc = get_workload("calculate")
+    from bench.workloads import Workload
+
     with pytest.raises(NotImplementedError, match="calculate"):
-        calc.path_for("rust")
+        get_workload("calculate").path_for("rust")  # no plain GET: it is prepared per container
+    with pytest.raises(NotImplementedError, match="nothing"):
+        Workload("nothing").path_for("rust")
 
 
 def test_matrix_is_the_full_cross_product_of_its_axes():

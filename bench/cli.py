@@ -33,7 +33,16 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--warmup", type=int, default=PROTOCOL.warmup_s, help="seconds")
     r.add_argument("--duration", type=int, default=PROTOCOL.measured_s, help="measured seconds")
     r.add_argument("--port", type=int, default=18000, help="host port for the container")
+    r.add_argument("--prefix", default="bench", help="container name prefix")
     r.add_argument("--out", type=Path, default=RAW_DIR)
+
+    q = sub.add_parser("parity", help="check that the variants compute and show the same things on every workload")
+    q.add_argument("--variants", nargs="+", choices=list(VARIANTS))
+    q.add_argument("--profile", default="cpu1", choices=list(PROFILES))
+    q.add_argument("--port", type=int, default=18000, help="host port for the container")
+    q.add_argument("--prefix", default="bench", help="container name prefix")
+    q.add_argument("--replays", type=int, default=50, help="times the calculate request is replayed")
+    q.add_argument("--out", type=Path, default=ROOT / "results" / "parity.json")
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -67,6 +76,24 @@ def collect_versions(runner) -> dict:
         res = runner([tool, "--version"])
         out[tool] = res.stdout.strip() if not res.returncode else "unknown"
     return out
+
+
+def parity_command(args, harness: Harness, lock: Lock) -> int:
+    """Start each variant in turn, observe it, write the report; 1 when any value differs."""
+    from .parity import collect, find_mismatches, render_table, write_report
+    from .runner import running
+
+    observations = {}
+    for name in args.variants or list(VARIANTS):
+        with running(name, args.profile, harness, lock) as base:
+            observations[name] = collect(name, harness.client_factory(base), replay_times=harness.replay_times)
+    mismatches = find_mismatches(observations)
+    write_report(observations, mismatches, args.out, lock.commits)
+    print(render_table(observations))
+    for m in mismatches:
+        print("MISMATCH", m)
+    print("parity:", "FAILED" if mismatches else "ok", "->", args.out)
+    return 1 if mismatches else 0
 
 
 def _lock() -> Lock:
@@ -105,11 +132,14 @@ def main(argv=None) -> int:
 
         lock = _lock()
         plan = plan_run(args)
-        harness = Harness(host_port=args.port, provenance={"versions": collect_versions(subprocess_runner)})
+        harness = Harness(host_port=args.port, name_prefix=args.prefix, provenance={"versions": collect_versions(subprocess_runner)})
         for cell in plan.cells:
             for run in range(1, plan.protocol.runs + 1):
                 path = run_cell(cell, run, plan.protocol, harness, lock, out_dir=args.out)
                 print("saved", path)
+    elif args.command == "parity":
+        return parity_command(args, Harness(host_port=args.port, name_prefix=args.prefix, replay_times=args.replays),
+                              _lock())
     elif args.command == "chart":
         from .chart import render_latency_chart
         from .records import load_records
