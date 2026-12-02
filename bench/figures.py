@@ -1,6 +1,7 @@
 """Every figure for the post, the cover and the alt texts, regenerated from raw records by `bench figures`."""
 
 import json
+import math
 from pathlib import Path
 
 import matplotlib
@@ -65,7 +66,8 @@ def _grouped(ax, data: dict, *, ylabel: str, log=True, label_size=7):
     if log:
         ax.set_yscale("log")
         top = max(y for d in data.values() for y in d.values())
-        ax.set_ylim(top=top * 2.2)
+        low = min(y for d in data.values() for y in d.values())
+        ax.set_ylim(bottom=10 ** math.floor(math.log10(low)), top=top * 2.2)
     ax.set_ylabel(ylabel)
     ax.grid(axis="x", visible=False)
 
