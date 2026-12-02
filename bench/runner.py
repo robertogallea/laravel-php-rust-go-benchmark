@@ -52,6 +52,7 @@ class Harness:
     prepare_request: Callable = None  # (workload, variant, client) -> Request
     replay_check: Callable = None  # (client, request, times) -> times, raises when a replay fails
     replay_times: int = 50
+    cpuset: str | None = None  # --cpuset-cpus for the container, e.g. "6,8"; None leaves scheduling to the kernel
 
     def __post_init__(self):
         from .http import Client
@@ -87,9 +88,12 @@ def container_name(variant: str, prefix: str = "bench") -> str:
     return f"{prefix}-{variant}"
 
 
-def _docker_run_argv(variant: str, profile: str, lock: Lock, host_port: int, prefix: str = "bench") -> list[str]:
+def _docker_run_argv(variant: str, profile: str, lock: Lock, host_port: int, prefix: str = "bench",
+                     cpuset: str | None = None) -> list[str]:
     v = get_variant(variant)
     argv = ["docker", "run", "-d", "--name", container_name(variant, prefix), *PROFILES[profile].docker_args()]
+    if cpuset:
+        argv.append(f"--cpuset-cpus={cpuset}")
     argv += ["-p", f"{host_port}:{v.port}", *v.docker_args]
     for k, val in {**v.env, **v.profile_env.get(profile, {})}.items():
         argv += ["-e", f"{k}={val}"]
@@ -124,7 +128,7 @@ def running(variant_name: str, profile: str, h: Harness, lock: Lock, *, health_t
     base = f"http://127.0.0.1:{h.host_port}"
     name = container_name(variant_name, h.name_prefix)
     h.runner(["docker", "rm", "-f", name])  # a leftover from an interrupted run
-    started = h.runner(_docker_run_argv(variant_name, profile, lock, h.host_port, h.name_prefix))
+    started = h.runner(_docker_run_argv(variant_name, profile, lock, h.host_port, h.name_prefix, h.cpuset))
     if started.returncode:
         raise RuntimeError(f"docker run failed: {started.stderr}")
     try:
@@ -160,7 +164,8 @@ def run_cell(cell: Cell, run: int, protocol: Protocol, h: Harness, lock: Lock, *
         res = h.runner(_oha_argv(h, url, protocol.measured_s, cell.concurrency, json_out=True, request=request))
         if res.returncode:
             raise RuntimeError(f"oha run failed: {res.stderr}")
-        provenance = {"sources": lock.sources_meta(), "image": lock.image_tag(cell.variant), **h.provenance}
+        provenance = {"sources": lock.sources_meta(), "image": lock.image_tag(cell.variant), "cpuset": h.cpuset,
+                      **h.provenance}
         record = build_record(cell, run, json.loads(res.stdout), provenance,
                               measured_s=protocol.measured_s, warmup_s=protocol.warmup_s)
         return write_record(out_dir, record)

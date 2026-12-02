@@ -201,3 +201,24 @@ def test_per_profile_env_sizes_octane_workers(tmp_path):
         docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
         assert f"OCTANE_WORKERS={workers}" in docker_run
 
+
+
+def test_a_cpuset_pins_the_container_and_is_absent_by_default(tmp_path):
+    runner = FakeRunner()
+    h = harness(runner)
+    h.cpuset = "6,8"
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
+    assert "--cpuset-cpus=6,8" in docker_run and "--cpus=1" in docker_run
+
+    runner = FakeRunner()
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    assert not any(a.startswith("--cpuset-cpus") for a in next(c for c in runner.calls if c[:2] == ["docker", "run"]))
+
+
+def test_run_takes_a_cpuset_option():
+    from bench.cli import build_parser
+
+    args = build_parser().parse_args(["run", "--cpuset", "6,8"])
+    assert args.cpuset == "6,8"
+    assert build_parser().parse_args(["run"]).cpuset is None
