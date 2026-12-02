@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "variant": "rust",
+  "workload": "home",
+  "profile": "cpu1",
+  "concurrency": 1,
+  "run": 2,
+  "warmup_s": 10,
+  "measured_s": 15,
+  "timestamp": "2026-12-02T11:46:45.887136+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   }
+  },
+  "image": "bench/rust:7f59eb9",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    2.88,
+    4.19,
+    4.8
+   ],
+   "containers": [
+    "bench-rust bench/rust:7f59eb9",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "quick",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 15.001861445,
+   "slowest": 0.004062523,
+   "fastest": 0.000216631,
+   "average": 0.00025914226641797657,
+   "requestsPerSec": 3841.9232314140336,
+   "totalData": 1382836555,
+   "sizePerRequest": 23993,
+   "sizePerSec": 92177664.75645517
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 3841.9232314140336,
+   "latency_ms": {
+    "min": 0.217,
+    "mean": 0.259,
+    "p50": 0.251,
+    "p95": 0.3,
+    "p99": 0.439,
+    "max": 4.063
+   }
+  },
+  "responseTimeHistogram": {
+   "0.000216631": 1,
+   "0.0006012202": 57511,
+   "0.0009858094": 107,
+   "0.0013703986000000003": 3,
+   "0.0017549878000000002": 1,
+   "0.002139577": 0,
+   "0.0025241662000000005": 1,
+   "0.0029087554000000004": 1,
+   "0.0032933446000000003": 1,
+   "0.0036779338000000003": 5,
+   "0.004062523": 4
+  },
+  "latencyPercentiles": {
+   "p10": 0.000238744,
+   "p25": 0.000244259,
+   "p50": 0.000250945,
+   "p75": 0.000259523,
+   "p90": 0.000274663,
+   "p95": 0.000300012,
+   "p99": 0.000439274,
+   "p99.9": 0.000707961,
+   "p99.99": 0.003406293
+  },
+  "firstByteHistogram": {
+   "0.000216562": 1,
+   "0.0006011435": 57512,
+   "0.000985725": 106,
+   "0.0013703065000000001": 3,
+   "0.001754888": 1,
+   "0.0021394695": 0,
+   "0.0025240510000000002": 1,
+   "0.0029086325": 1,
+   "0.003293214": 1,
+   "0.0036777955": 5,
+   "0.004062377": 4
+  },
+  "firstBytePercentiles": {
+   "p10": 0.000238628,
+   "p25": 0.000244139,
+   "p50": 0.000250825,
+   "p75": 0.000259387,
+   "p90": 0.000274517,
+   "p95": 0.000299856,
+   "p99": 0.000438521,
+   "p99.9": 0.000707609,
+   "p99.99": 0.003406123
+  },
+  "rps": {
+   "mean": 3841.1325810364333,
+   "stddev": 315.27981753181234,
+   "max": 4327.498221951647,
+   "min": 1636.6200277691385,
+   "percentiles": {
+    "p10": 3479.7118471086274,
+    "p25": 3792.580006845531,
+    "p50": 3913.547920190116,
+    "p75": 4012.99689303724,
+    "p90": 4093.1171880940797,
+    "p95": 4146.28833369981,
+    "p99": 4222.2461706236,
+    "p99.9": 4291.61744930762,
+    "p99.99": 4327.498221951647
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 0.000139292,
+    "fastest": 0.000139292,
+    "slowest": 0.000139292
+   },
+   "DNSLookup": {
+    "average": 1.7924e-05,
+    "fastest": 1.7924e-05,
+    "slowest": 1.7924e-05
+   },
+   "firstByte": {
+    "average": 0.0002590128195714439,
+    "fastest": 0.000216562,
+    "slowest": 0.004062377
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 57635
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 1
+  }
+ },
+ "memory": {
+  "samples": 17,
+  "anon_peak_bytes": 17326080,
+  "anon_mean_bytes": 17326080,
+  "usage_peak_bytes": 20914176,
+  "usage_mean_bytes": 19707542.588235293,
+  "cpu_seconds": 13.122488,
+  "throttled_periods": 0
+ },
+ "idle": {
+  "current": 18382848,
+  "anon": 16986112,
+  "inactive_file": 20480,
+  "cpu_usec": 125377,
+  "nr_throttled": 0
+ }
+}

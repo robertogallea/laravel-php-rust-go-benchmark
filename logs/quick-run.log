@@ -1,0 +1,224 @@
+12:45:34 [1/32] rust home cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__cpu1__c50__run3.json
+12:48:01 [2/32] php-fpm-deployed home cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__cpu1__c50__run3.json
+12:50:28 [3/32] php-fpm-tuned home cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__cpu1__c50__run3.json
+12:52:55 [4/32] php-octane-frankenphp home cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__cpu1__c50__run3.json
+12:55:23 [5/32] rust decode cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__cpu1__c50__run3.json
+12:57:49 [6/32] php-fpm-deployed decode cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__cpu1__c50__run3.json
+13:00:16 [7/32] php-fpm-tuned decode cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__cpu1__c50__run3.json
+13:02:43 [8/32] php-octane-frankenphp decode cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__cpu1__c50__run3.json
+13:05:11 [9/32] rust people cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__cpu1__c50__run3.json
+13:07:38 [10/32] php-fpm-deployed people cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__cpu1__c50__run3.json
+13:10:05 [11/32] php-fpm-tuned people cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__cpu1__c50__run3.json
+13:12:32 [12/32] php-octane-frankenphp people cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__cpu1__c50__run3.json
+13:15:00 [13/32] rust calculate cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__cpu1__c50__run3.json
+13:17:27 [14/32] php-fpm-deployed calculate cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__cpu1__c50__run3.json
+13:19:56 [15/32] php-fpm-tuned calculate cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__cpu1__c50__run3.json
+13:22:24 [16/32] php-octane-frankenphp calculate cpu1 c[1, 10, 50]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c1__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c50__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c1__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c50__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c1__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c10__run3.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__cpu1__c50__run3.json
+13:24:53 [17/32] rust home free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__home__free__c10__run3.json
+13:25:50 [18/32] php-fpm-deployed home free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__home__free__c10__run3.json
+13:26:50 [19/32] php-fpm-tuned home free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__home__free__c10__run3.json
+13:27:51 [20/32] php-octane-frankenphp home free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__home__free__c10__run3.json
+13:29:03 [21/32] rust decode free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__decode__free__c10__run3.json
+13:30:01 [22/32] php-fpm-deployed decode free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__decode__free__c10__run3.json
+13:31:01 [23/32] php-fpm-tuned decode free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__decode__free__c10__run3.json
+13:32:01 [24/32] php-octane-frankenphp decode free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__decode__free__c10__run3.json
+13:33:13 [25/32] rust people free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__people__free__c10__run3.json
+13:34:11 [26/32] php-fpm-deployed people free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__people__free__c10__run3.json
+13:35:11 [27/32] php-fpm-tuned people free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__people__free__c10__run3.json
+13:36:11 [28/32] php-octane-frankenphp people free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__people__free__c10__run3.json
+13:37:23 [29/32] rust calculate free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/rust__calculate__free__c10__run3.json
+13:38:21 [30/32] php-fpm-deployed calculate free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-deployed__calculate__free__c10__run3.json
+13:39:31 [31/32] php-fpm-tuned calculate free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-fpm-tuned__calculate__free__c10__run3.json
+13:40:41 [32/32] php-octane-frankenphp calculate free c[10]
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__free__c10__run1.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__free__c10__run2.json
+saved /home/roberto/code/laravel-php-vs-rust-benchmark/results/quick/raw/php-octane-frankenphp__calculate__free__c10__run3.json
