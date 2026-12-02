@@ -17,7 +17,7 @@ PERSON = {
     "gender": "M",
     "birth_place_code": "F205",
 }
-DECODE_CODE = "RSSMRA85D12F205Z"
+DECODE_CODE = "RSSMRA85D12F205O"
 
 
 @dataclass(frozen=True)

@@ -21,6 +21,7 @@ class Variant:
     health_path: str = "/up"
     build_secrets: dict = field(default_factory=dict)  # secret id -> key into sources.SECRET_PATHS
     env: dict = field(default_factory=dict)
+    docker_args: tuple = ()  # extra `docker run` words the image needs outside the app
 
 
 VARIANTS = {
@@ -43,6 +44,9 @@ VARIANTS = {
         source="php-showcase",
         port=10000,
         build_secrets={"composer_auth": "php-showcase"},
+        # The image's start script makes dirs under /tmp/nginx, which the build left root-owned,
+        # while the image runs as www-data (uid 82): a tmpfs owned by www-data lets it start.
+        docker_args=("--tmpfs", "/tmp/nginx:uid=82,gid=82,mode=755"),
         env={
             "APP_ENV": "production",
             "APP_DEBUG": "false",

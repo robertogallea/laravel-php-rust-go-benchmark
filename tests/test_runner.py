@@ -77,6 +77,9 @@ def test_run_cell_starts_a_limited_container_warms_up_measures_and_saves(tmp_pat
     assert measured[measured.index("-z") + 1] == "2s"
     assert measured[measured.index("-c") + 1] == "10"
     assert measured[-1] == "http://127.0.0.1:18000/"
+    # The Rust app answers 400 to any Host but its APP_URL host (TrustHosts), so every request says localhost.
+    assert measured[measured.index("-H") + 1] == "Host: localhost"
+    assert warmup[warmup.index("-H") + 1] == "Host: localhost"
 
     assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
     rec = load_records(tmp_path)[0]
@@ -92,6 +95,8 @@ def test_free_profile_adds_the_memory_limit(tmp_path):
     docker_run = next(c for c in runner.calls if c[:2] == ["docker", "run"])
     assert "--cpus=0.1" in docker_run and "--memory=512m" in docker_run
     assert "SESSION_DRIVER=database" in docker_run
+    # the image's nginx temp dir is root-owned while the image runs as www-data
+    assert "/tmp/nginx:uid=82,gid=82,mode=755" in docker_run
 
 
 def test_run_cell_waits_for_the_health_path_before_load(tmp_path):
@@ -114,3 +119,9 @@ def test_a_container_that_never_becomes_healthy_is_an_error_and_is_removed(tmp_p
         run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner, statuses=(503,)), LOCK,
                  out_dir=tmp_path, health_timeout_s=3)
     assert runner.calls[-1][:3] == ["docker", "rm", "-f"]
+
+
+def test_rust_container_needs_no_extra_mounts(tmp_path):
+    runner = FakeRunner()
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, harness(runner), LOCK, out_dir=tmp_path)
+    assert "--tmpfs" not in next(c for c in runner.calls if c[:2] == ["docker", "run"])

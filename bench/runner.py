@@ -12,6 +12,10 @@ from .variants import get_variant
 from .workloads import get_workload
 
 
+# TrustHosts in the Rust app answers 400 to any Host but its APP_URL's, so every request names localhost.
+HOST_HEADER = "Host: localhost"
+
+
 @dataclass
 class Result:
     returncode: int
@@ -65,14 +69,14 @@ def container_name(variant: str) -> str:
 def _docker_run_argv(cell: Cell, lock: Lock, host_port: int) -> list[str]:
     v = get_variant(cell.variant)
     argv = ["docker", "run", "-d", "--name", container_name(cell.variant), *PROFILES[cell.profile].docker_args()]
-    argv += ["-p", f"{host_port}:{v.port}"]
+    argv += ["-p", f"{host_port}:{v.port}", *v.docker_args]
     for k, val in v.env.items():
         argv += ["-e", f"{k}={val}"]
     return argv + [lock.image_tag(cell.variant)]
 
 
 def _oha_argv(h: Harness, url: str, seconds: int, concurrency: int, *, json_out: bool) -> list[str]:
-    argv = [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui"]
+    argv = [h.oha, "-z", f"{seconds}s", "-c", str(concurrency), "--no-tui", "-H", HOST_HEADER]
     argv += ["--output-format", "json"] if json_out else ["--output-format", "quiet"]
     return argv + [url]
 

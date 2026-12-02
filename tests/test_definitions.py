@@ -65,3 +65,7 @@ def test_matrix_is_the_full_cross_product_of_its_axes():
 def test_matrix_defaults_cover_everything_defined():
     cells = list(matrix())
     assert len(cells) == len(VARIANTS) * len(ready_workloads()) * len(PROFILES) * 3
+
+
+def test_decode_input_is_marios_known_code():
+    assert "cf=RSSMRA85D12F205O" in get_workload("decode").path_for("rust")
