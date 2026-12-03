@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="qsAC3lb7gN4Yilds4krRbYrqa1nLofCjvq0dWVsH">
+
+    <title>Codice Fiscale Studio · Go · People directory</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/alpine.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-sfondo font-sans text-inchiostro dark:bg-bosco-night dark:text-avorio" hx-headers='{"X-CSRF-TOKEN": "qsAC3lb7gN4Yilds4krRbYrqa1nLofCjvq0dWVsH"}'>
+    <header class="border-b border-filigrana dark:border-filigrana-night">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+            <a
+                href="/"
+                class="flex items-center gap-3 text-lg font-semibold text-inchiostro dark:text-avorio"
+                aria-label="Back to the card"
+            >
+                
+<svg class="h-7 w-10 shrink-0" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="39" height="27" rx="4" class="fill-pergamena stroke-bosco dark:fill-pergamena-panel dark:stroke-salvia-bright" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="39" height="7.5" rx="4" class="fill-bosco dark:fill-salvia-bright" />
+    <rect x="4" y="13.5" width="20" height="2.4" rx="1.2" class="fill-salvia dark:fill-avorio" />
+    <rect x="4" y="18.5" width="14" height="2.4" rx="1.2" class="fill-filigrana dark:fill-filigrana-night" />
+</svg>
+                Codice Fiscale Studio · Go
+            </a>
+
+            <div class="flex items-center gap-4 text-sm">
+                <a
+                    href="https://laravel-codicefiscale-showcase.onrender.com/people"
+                    class="font-mono text-xs uppercase tracking-[0.15em] text-salvia hover:text-bosco dark:text-salvia-bright dark:hover:text-avorio"
+                    rel="noopener"
+                    data-twin
+                >PHP showcase &nearr;</a>
+
+                <nav class="flex items-center gap-2" aria-label="Language">
+                    
+                        
+                            <a href="/locale/en" aria-current="true" class="font-semibold">EN</a>
+                        
+                        <span class="text-filigrana dark:text-filigrana-night">/</span>
+                    
+                        
+                            <a href="/locale/it" class="text-salvia dark:text-salvia-bright">IT</a>
+                        
+                        
+                    
+                </nav>
+
+                <div class="relative" x-data="themeMenu()" @click.outside="open = false" @keydown.escape="open = false">
+                    <button
+                        type="button"
+                        class="rounded-md border border-filigrana px-2 py-1 text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+                        aria-haspopup="menu"
+                        :aria-expanded="open"
+                        @click="open = !open"
+                    >Theme</button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        role="menu"
+                        class="absolute right-0 z-10 mt-2 w-36 rounded-md border border-filigrana bg-pergamena py-1 shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+                    >
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'light' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'light'"
+                                @click="choose('light')"
+                            >Light</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'dark' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'dark'"
+                                @click="choose('dark')"
+                            >Dark</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'system' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'system'"
+                                @click="choose('system')"
+                            >System</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+        
+<div>
+    <div class="flex items-baseline gap-2 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">
+        <span>Quadro PD</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>9 of 9</span>
+    </div>
+
+    <div class="mt-4">
+        <h1 class="text-3xl font-semibold sm:text-4xl">People directory</h1>
+        <p class="mt-2 max-w-2xl font-serif text-inchiostro/80 dark:text-avorio/80">A real model, Person, storing each row&#039;s codice_fiscale in a CodiceFiscaleColumn. The seeded rows are a deliberate mix: most were produced with the fake_codice_fiscale helper for bulk random data, and a few were built by generating a code directly from a specific Person value object, so re-parsing those rows&#039; own codice_fiscale reproduces the exact data they were generated from.</p>
+
+        
+<div class="mt-6 max-w-3xl">
+    <a href="/people/create" class="inline-block rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-bosco/90 dark:bg-salvia-bright dark:text-bosco-night">New person</a>
+
+    
+        <table class="mt-6 w-full text-left text-sm">
+            <thead>
+                <tr class="border-b border-filigrana font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:border-filigrana-night dark:text-salvia-bright">
+                    <th class="py-2 pr-4 font-normal">Name</th>
+                    <th class="py-2 font-normal">Codice fiscale</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-filigrana dark:divide-filigrana-night">
+                
+                    <tr>
+                        <td class="py-2 pr-4"><a href="/people/2" class="hover:text-bosco dark:hover:text-salvia-bright">Giulia Bianchi</a></td>
+                        <td class="py-2 font-mono">BNCGLI90P63F839R</td>
+                    </tr>
+                
+                    <tr>
+                        <td class="py-2 pr-4"><a href="/people/1" class="hover:text-bosco dark:hover:text-salvia-bright">Mario Rossi</a></td>
+                        <td class="py-2 font-mono">RSSMRA85D12F205O</td>
+                    </tr>
+                
+                    <tr>
+                        <td class="py-2 pr-4"><a href="/people/3" class="hover:text-bosco dark:hover:text-salvia-bright">Luca Verdi</a></td>
+                        <td class="py-2 font-mono">VRDLCU78T01L219R</td>
+                    </tr>
+                
+            </tbody>
+        </table>
+
+        
+    
+</div>
+
+    </div>
+
+    <nav aria-label="Feature navigation" class="mt-16 flex items-stretch justify-between gap-4 border-t border-filigrana pt-6 dark:border-filigrana-night">
+        <a href="/explore/validation-rule" class="group flex-1">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">&larr; Previous</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">The plain validation rule</span>
+        </a>
+
+        <a
+            href="/" data-rail="back"
+            class="hidden flex-none items-center px-4 font-mono text-xs uppercase tracking-[0.2em] text-salvia hover:text-bosco sm:flex dark:text-salvia-bright dark:hover:text-avorio"
+        >Back to the card</a>
+
+        <a href="/" class="group flex-1 text-right">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">Next &rarr;</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Calculate</span>
+        </a>
+    </nav>
+</div>
+
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-10">
+        
+            <p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of 3 Dec 2026</p>
+        
+    </footer>
+</body>
+</html>
