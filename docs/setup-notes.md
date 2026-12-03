@@ -9,13 +9,21 @@
 
 Both are exported with `git archive`; the showcase repos are untouched. The PHP image needs the BuildKit secret `composer_auth`; it is passed from the PHP repo's own `auth.json` by path and never copied here.
 
+## Where the showcase clones live
+
+`bench lock` and `bench prepare` read the showcase repos from `$BENCH_SHOWCASES_DIR`, or from the directory next to this repo when it is unset (`bench/sources.py`, `showcases_root`).
+The clones are named after their GitHub repos and sit side by side in that directory: `laravel-codicefiscale-showcase` (PHP, ref `main`, also holds `auth.json`) and `laravel-codicefiscale-rs-showcase` (Rust, ref `deps/laravel-rust-0.1.4`).
+The recorded runs used a directory holding exactly these two clones, with both pinned commits present in them.
+A source added later (Go) declares its own directory name and ref in `bench/sources.py`.
+Check `echo $BENCH_SHOWCASES_DIR` before `bench lock`: with it unset and no clones next to this repo, `git rev-parse` fails with a path error.
+
 ## Birthplace dataset
 
 Both Dockerfiles import the same four release assets of `robertogallea/laravel-codicefiscale-showcase` (tag `anpr-sources`), so the data source is identical. Checked on 2026-12-02 after the builds (sha256, first 16 hex): `ANPR_archivio_comuni.csv` 2a83f63414e43eae, `ISTAT_comuni_soppressi.json` 78c4b00fd7bd2324, `tabella_2_statiesteri.xlsx` 9a1843f89ad6a0f6, `ISTAT_storico_paesi_esteri.json` 9f6076b40e2146cb.
 
 Resulting datasets: 19,894 municipalities and 285 foreign countries in both (PHP: `places.sqlite`; Rust: `places.json`).
 
-What differs, by design of the two apps: PHP imports into a SQLite file read per request; Rust loads the dataset into memory. The mirror is mutable (a weekly workflow refreshes it), so the hashes above identify the data of this run.
+What differs, by design of the PHP and Rust apps: PHP imports into a SQLite file read per request; Rust loads the dataset into memory. The mirror is mutable (a weekly workflow refreshes it), so the hashes above identify the data of this run.
 
 ## `/people` rows
 

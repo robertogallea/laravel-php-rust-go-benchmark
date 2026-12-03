@@ -1,7 +1,7 @@
 [project]
 name = "bench"
 version = "0.1.0"
-description = "Laravel PHP vs Laravel for Rust benchmark harness"
+description = "Benchmark harness for the same Laravel app on PHP, Laravel for Rust and Laravel Go"
 requires-python = ">=3.12"
 dependencies = ["matplotlib>=3.8"]
 

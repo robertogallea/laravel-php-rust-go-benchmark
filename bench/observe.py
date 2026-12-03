@@ -1,6 +1,6 @@
 """Reads comparable values out of each app's responses.
 
-The two apps render different markup (hand-written Blade with htmx on one side, Flux components and
+The apps render different markup (hand-written Blade with htmx on one side, Flux components and
 Livewire on the other), so parity compares what a visitor can read, not the HTML.
 """
 
@@ -9,7 +9,7 @@ import re
 from html.parser import HTMLParser
 
 DECODED_LABELS = ("Gender", "Birth date", "Birth place", "Omocodia variant")
-# The copy button next to a generated code carries it in both apps. The placeholder example does not match.
+# The copy button next to a generated code carries it in every app. The placeholder example does not match.
 _COPY_CODE = re.compile(r"writeText\('([A-Z0-9]{16})'\)")
 _CODE = re.compile(r"^[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]$")
 
