@@ -3,6 +3,7 @@
 These are the numbers the post uses.
 They come from the full protocol: 30 s warm-up, 60 s measured window, a fresh container for every run, 3 runs of every cell.
 The matrix is 4 variants x 4 workloads x 2 CPU profiles x 3 concurrencies x 3 runs, which is 288 runs and 96 cells.
+The Go variant and the Rust anchor re-run are in `docs/load-results-go.md`.
 The quick-protocol numbers it replaces are in `docs/load-results-quick.md`; the two sets of records live apart (`results/raw/` and `results/quick/raw/`).
 
 ## Protocol
