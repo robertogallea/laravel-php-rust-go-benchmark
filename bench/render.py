@@ -1,4 +1,4 @@
-"""Light probes of the two live Render services: cold start after spin-down and sequential warm latency.
+"""Light probes of the live Render services: cold start after spin-down and sequential warm latency.
 
 Each probe is one curl process, so every request opens a fresh connection. The time fields are curl's own and
 cumulative from the start of the request: dns <= connect <= tls <= ttfb <= total.
@@ -115,7 +115,7 @@ def warm_run(targets: dict, probe_fn, n: int) -> list[dict]:
     """`n` rounds; each round sends every (service, workload) target once, in the order given.
 
     `targets` maps (service, workload) -> (url, Request or None). Order is workload-major with the services
-    next to each other, so the two services see the same network conditions at the same moment.
+    next to each other, so the services see the same network conditions at the same moment.
     """
     out = []
     for i in range(1, n + 1):
@@ -134,9 +134,20 @@ def summarize_warm(rows: list[dict]) -> dict:
                   for wl, ss in wls.items()} for svc, wls in groups.items()}
 
 
-SERVICES = {"rust": "https://laravel-codicefiscale-rs-showcase.onrender.com",
-            "php": "https://laravel-codicefiscale-showcase.onrender.com"}
-VARIANT_OF = {"rust": "rust", "php": "php-fpm-deployed"}  # local variant whose request shape the live app shares
+@dataclass(frozen=True)
+class RenderService:
+    url: str
+    label: str
+    variant: str  # local variant whose request shape the live app shares
+
+
+# The live services probed on Render. Adding one is adding an entry here.
+RENDER_SERVICES = {
+    "rust": RenderService("https://laravel-codicefiscale-rs-showcase.onrender.com", "Rust", "rust"),
+    "php": RenderService("https://laravel-codicefiscale-showcase.onrender.com", "PHP", "php-fpm-deployed"),
+}
+SERVICES = {name: s.url for name, s in RENDER_SERVICES.items()}
+VARIANT_OF = {name: s.variant for name, s in RENDER_SERVICES.items()}
 WORKLOAD_ORDER = ("home", "calculate", "decode", "people")
 
 

@@ -1,4 +1,4 @@
-from bench.figdata import (ORDER, LABELS, per_workload, scaling_series, memory_rows, images_table, costs_table,
+from bench.figdata import (variant_order, label, per_workload, scaling_series, memory_rows, images_table, costs_table,
                            render_tables, provenance, alt_headline, alt_scaling, fmt_rate, fmt_ms)
 
 
@@ -13,15 +13,25 @@ ROWS = [row("php-fpm-tuned", rps=500), row("rust", rps=4000), row("php-fpm-deplo
 
 
 def test_variants_have_a_fixed_order_and_human_labels():
-    assert ORDER == ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp"]
-    assert LABELS["php-fpm-deployed"] == "PHP-FPM (as deployed)"
-    assert LABELS["php-octane-frankenphp"] == "Octane (FrankenPHP)"
+    assert variant_order() == ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp"]
+    assert label("php-fpm-deployed") == "PHP-FPM (as deployed)"
+    assert label("php-octane-frankenphp") == "Octane (FrankenPHP)"
+
+
+def test_a_new_variant_definition_joins_the_order_and_the_tables(monkeypatch):
+    from bench.variants import VARIANTS, Variant
+
+    monkeypatch.setitem(VARIANTS, "go", Variant(name="go", source="go-showcase", port=10000, label="Go"))
+    assert variant_order()[-1] == "go" and label("go") == "Go"
+    data = per_workload([row("go", rps=3000), row("rust", rps=4000)], "rps", profile="cpu1", concurrency=10)
+    assert list(data["home"]) == ["rust", "go"]
+    assert "Go" in alt_headline(data)
 
 
 def test_per_workload_picks_one_cell_and_keeps_variant_order():
     data = per_workload(ROWS, "rps", profile="cpu1", concurrency=10)
     assert list(data) == ["home", "calculate"]
-    assert list(data["home"]) == ORDER
+    assert list(data["home"]) == variant_order()
     assert data["home"]["rust"] == 4000
     assert data["calculate"] == {"rust": 2000}
 

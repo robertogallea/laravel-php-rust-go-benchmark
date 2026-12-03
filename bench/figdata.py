@@ -5,12 +5,22 @@ Rendering lives in figures.py; everything here is pure so it can be tested witho
 
 import statistics
 
+from .render import RENDER_SERVICES
+from .variants import VARIANTS
+
 MIB = 1024 * 1024
-ORDER = ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp"]
-LABELS = {"rust": "Rust", "php-fpm-deployed": "PHP-FPM (as deployed)", "php-fpm-tuned": "PHP-FPM (tuned)",
-          "php-octane-frankenphp": "Octane (FrankenPHP)"}
 WORKLOAD_ORDER = ["home", "calculate", "decode", "people"]
-SERVICE_LABELS = {"rust": "Rust", "php": "PHP"}
+SERVICE_LABELS = {name: s.label for name, s in RENDER_SERVICES.items()}
+
+
+def variant_order() -> list[str]:
+    """Variants in figure order: the order they are declared in variants.VARIANTS."""
+    return list(VARIANTS)
+
+
+def label(variant: str) -> str:
+    v = VARIANTS[variant]
+    return v.label or v.name
 
 
 def _wl_key(w):
@@ -33,7 +43,7 @@ def per_workload(rows, metric, *, profile, concurrency) -> dict:
     for r in rows:
         if r["profile"] == profile and r["concurrency"] == concurrency:
             out.setdefault(r["workload"], {})[r["variant"]] = r[metric]
-    return {w: {v: out[w][v] for v in ORDER if v in out[w]} for w in sorted(out, key=_wl_key)}
+    return {w: {v: out[w][v] for v in variant_order() if v in out[w]} for w in sorted(out, key=_wl_key)}
 
 
 def scaling_series(rows, workload, *, profile, metric="rps") -> dict:
@@ -42,13 +52,13 @@ def scaling_series(rows, workload, *, profile, metric="rps") -> dict:
     for r in rows:
         if r["workload"] == workload and r["profile"] == profile:
             out.setdefault(r["variant"], []).append((r["concurrency"], r[metric]))
-    return {v: sorted(out[v]) for v in ORDER if v in out}
+    return {v: sorted(out[v]) for v in variant_order() if v in out}
 
 
 def memory_rows(rows, idle: dict, *, profile, concurrency) -> dict:
     """variant -> idle, mean and peak anonymous MiB; under-load figures are the worst workload of the cell."""
     out = {}
-    for v in ORDER:
+    for v in variant_order():
         cells = [r for r in rows if r["variant"] == v and r["profile"] == profile and r["concurrency"] == concurrency]
         if not cells or v not in idle:
             continue
@@ -74,16 +84,17 @@ def _median_by(runs, key, *, where=lambda r: True) -> dict:
 
 
 def costs_table(images: dict, build: dict, cold: dict) -> dict:
-    """variant -> image_mb, gzip_mb, build_s, cold_cpu1_s, cold_free_s. The tuned image is built on the deployed one,
-    so its build time is the overlay plus the deployed build."""
+    """variant -> image_mb, gzip_mb, build_s, cold_cpu1_s, cold_free_s. A variant built on another's image (an overlay)
+    adds the base build time to its own."""
     build_s = _median_by(build["runs"], "seconds")
-    if "php-fpm-tuned" in build_s and "php-fpm-deployed" in build_s:
-        build_s["php-fpm-tuned"] += build_s["php-fpm-deployed"]
+    for v in VARIANTS.values():
+        if v.base_variant and v.name in build_s and v.base_variant in build_s:
+            build_s[v.name] += build_s[v.base_variant]
     cpu1 = _median_by(cold["runs"], "home_s", where=lambda r: r["profile"] == "cpu1")
     free = _median_by(cold["runs"], "home_s", where=lambda r: r["profile"] == "free")
     imgs = {i["variant"]: i for i in images["images"]}
     out = {}
-    for v in ORDER:
+    for v in variant_order():
         entry = {}
         if v in imgs:
             entry["image_mb"] = round(imgs[v]["size_bytes"] / 1e6, 1)
@@ -108,7 +119,7 @@ def images_table(costs: dict) -> str:
     for v, c in costs.items():
         mb = lambda k: f"{c[k]:.1f} MB" if k in c else "n/a"
         sec = lambda k: f"{c[k]:.2f} s" if k in c else "n/a"
-        rows.append(f"| {LABELS[v]} | {mb('image_mb')} | {mb('gzip_mb')} | {_fmt_duration(c.get('build_s'))} "
+        rows.append(f"| {label(v)} | {mb('image_mb')} | {mb('gzip_mb')} | {_fmt_duration(c.get('build_s'))} "
                     f"| {sec('cold_cpu1_s')} | {sec('cold_free_s')} |")
     return "\n".join(rows) + "\n"
 
@@ -148,40 +159,40 @@ def provenance(records: list[dict]) -> str:
 def alt_headline(data: dict, metric="req/s") -> str:
     parts = []
     for w, vals in data.items():
-        parts.append(f"{w}: " + ", ".join(f"{LABELS[v]} {fmt_rate(x)} req/s" for v, x in vals.items()))
+        parts.append(f"{w}: " + ", ".join(f"{label(v)} {fmt_rate(x)} req/s" for v, x in vals.items()))
     return (f"Grouped bar chart on a log scale of throughput in {metric} per workload at one CPU and 10 connections. "
             + "; ".join(parts) + ".")
 
 
 def alt_scaling(series: dict, workload: str) -> str:
-    parts = [f"{LABELS[v]} " + ", ".join(f"{fmt_rate(y)} at {x}" for x, y in pts) for v, pts in series.items()]
+    parts = [f"{label(v)} " + ", ".join(f"{fmt_rate(y)} at {x}" for x, y in pts) for v, pts in series.items()]
     return (f"Line chart on a log scale of {workload} throughput in req/s against concurrency (connections), one CPU. "
             + "; ".join(parts) + ".")
 
 
 def alt_latency(p50: dict, p99: dict) -> str:
     def part(d):
-        return "; ".join(f"{w}: " + ", ".join(f"{LABELS[v]} {fmt_ms(x)} ms" for v, x in vals.items()) for w, vals in d.items())
+        return "; ".join(f"{w}: " + ", ".join(f"{label(v)} {fmt_ms(x)} ms" for v, x in vals.items()) for w, vals in d.items())
     return ("Two bar panels on a log scale of latency in milliseconds per workload at one CPU and 10 connections. "
             f"Median (p50): {part(p50)}. 99th percentile (p99): {part(p99)}.")
 
 
 def alt_free(rps: dict, p99: dict) -> str:
     def part(d, f, unit):
-        return "; ".join(f"{w}: " + ", ".join(f"{LABELS[v]} {f(x)}{unit}" for v, x in vals.items()) for w, vals in d.items())
+        return "; ".join(f"{w}: " + ", ".join(f"{label(v)} {f(x)}{unit}" for v, x in vals.items()) for w, vals in d.items())
     return ("Two bar panels on a log scale for the free-tier profile (0.1 CPU, 512 MB) at 10 connections. "
             f"Throughput: {part(rps, fmt_rate, ' req/s')}. 99th percentile latency: {part(p99, fmt_ms, ' ms')}.")
 
 
 def alt_memory(mem: dict) -> str:
-    parts = [f"{LABELS[v]} idle {m['idle']:.0f} MiB, mean under load {m['mean']:.0f} MiB, peak {m['peak']:.0f} MiB" for v, m in mem.items()]
+    parts = [f"{label(v)} idle {m['idle']:.0f} MiB, mean under load {m['mean']:.0f} MiB, peak {m['peak']:.0f} MiB" for v, m in mem.items()]
     return ("Grouped bar chart of anonymous memory in MiB per variant at one CPU: idle after start, then mean and peak under "
             "10-connection load (the highest of the workloads). " + "; ".join(parts) + ".")
 
 
 def alt_costs(costs: dict) -> str:
     def part(key, f):
-        return ", ".join(f"{LABELS[v]} {f(c[key])}" for v, c in costs.items() if key in c)
+        return ", ".join(f"{label(v)} {f(c[key])}" for v, c in costs.items() if key in c)
     return ("Three horizontal bar panels per variant. Image size: " + part("image_mb", lambda x: f"{x:.1f} MB")
             + ". Clean build time: " + part("build_s", lambda x: f"{x:.0f} s")
             + " (the tuned image includes the deployed build it sits on). Local cold start to the first page at one CPU: "

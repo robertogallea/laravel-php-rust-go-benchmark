@@ -15,9 +15,17 @@ from . import figdata as fd  # noqa: E402
 from .records import load_records  # noqa: E402
 from .summary import summarize_records  # noqa: E402
 
-# Variant colours: categorical slots 2, 1, 3, 7 of the dataviz reference palette in its dark steps, checked with
-# validate_palette.js against the card surface (adjacent pairs: CVD dE >= 15, normal vision dE >= 19, contrast >= 3:1).
-COLORS = {"rust": "#e76624", "php-fpm-deployed": "#338ced", "php-fpm-tuned": "#00a888", "php-octane-frankenphp": "#9887ef"}
+# Variant colours: categorical slots 2, 1, 3, 7 and 5 of the dataviz reference palette in its dark steps, checked with
+# validate_palette.js against the card surface. The fixed order keeps every adjacent pair clear (CVD dE >= 15, normal
+# vision dE >= 19, contrast >= 3:1; octane next to go: CVD 15.5, normal 20.1). Go takes slot 5 (magenta), the one hue
+# that stays apart from violet; two non-adjacent pairs are close, so the legend and the value labels carry identity
+# there: go vs rust (normal vision dE 14.4) and go vs the tuned FPM (deutan dE 0.4).
+# `go` is reserved for the Laravel Go variant; a variant takes its colour from this table by name.
+COLORS = {"rust": "#e76624", "php-fpm-deployed": "#338ced", "php-fpm-tuned": "#00a888", "php-octane-frankenphp": "#9887ef",
+          "go": "#e24d8b"}
+FALLBACK_COLOR = "#8a8f98"
+COVER_TITLE = "Laravel for Rust, first look"
+COVER_SUBTITLE = "the same app, measured against PHP"
 # A mid-dark neutral card, opaque, so the text and marks keep their contrast on both the light and the dark site theme.
 CARD = "#262a31"
 INK = "#efefef"
@@ -45,22 +53,27 @@ def _compact(x: float) -> str:
     return f"{x:.0f}" if x >= 10 else (f"{x:.1f}" if x >= 1 else f"{x:.2f}")
 
 
-def _variant_legend(fig, variants, y=0.965, ncol=4, fontsize=9):
-    handles = [Patch(facecolor=COLORS[v], label=fd.LABELS[v]) for v in variants]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol, fontsize=fontsize, handlelength=1, columnspacing=1.6)
+def color(variant: str) -> str:
+    return COLORS.get(variant, FALLBACK_COLOR)
+
+
+def _variant_legend(fig, variants, y=0.965, ncol=None, fontsize=9):
+    handles = [Patch(facecolor=color(v), label=fd.label(v)) for v in variants]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol or len(handles), fontsize=fontsize,
+               handlelength=1, columnspacing=1.2 if len(handles) > 4 else 1.6)
 
 
 def _grouped(ax, data: dict, *, ylabel: str, log=True, label_size=7):
     """data: workload -> variant -> value. One cluster per workload, one bar per variant in fixed order."""
     workloads = list(data)
-    width = 0.8 / len(fd.ORDER)
-    for i, v in enumerate(fd.ORDER):
+    width = 0.8 / len(fd.variant_order())
+    for i, v in enumerate(fd.variant_order()):
         xs, ys = [], []
         for j, w in enumerate(workloads):
             if v in data[w]:
-                xs.append(j + (i - (len(fd.ORDER) - 1) / 2) * width)
+                xs.append(j + (i - (len(fd.variant_order()) - 1) / 2) * width)
                 ys.append(data[w][v])
-        bars = ax.bar(xs, ys, width * 0.88, color=COLORS[v])
+        bars = ax.bar(xs, ys, width * 0.88, color=color(v))
         ax.bar_label(bars, labels=[_compact(y) for y in ys], fontsize=label_size, padding=2, color=INK)
     ax.set_xticks(range(len(workloads)), workloads)
     if log:
@@ -92,7 +105,7 @@ def fig_headline(rows, foot, out):
     fig, ax = plt.subplots(figsize=(8, 4.8))
     draw_headline(ax, data)
     fig.text(0.02, 0.945, "Throughput per workload, 1 CPU, 10 connections", fontsize=13, fontweight="bold", va="center")
-    _variant_legend(fig, [v for v in fd.ORDER if any(v in d for d in data.values())], y=0.90)
+    _variant_legend(fig, [v for v in fd.variant_order() if any(v in d for d in data.values())], y=0.90)
     fig.subplots_adjust(top=0.80, bottom=0.12, left=0.1, right=0.98)
     _footer(fig, f"Higher is better. Log scale, so each gridline is 10x. {foot}.")
     _save(fig, out)
@@ -107,7 +120,7 @@ def fig_latency(rows, foot, out):
     axes[0].set_title("Median (p50)")
     _grouped(axes[1], p99, ylabel="")
     axes[1].set_title("99th percentile (p99)")
-    _variant_legend(fig, fd.ORDER, y=0.99)
+    _variant_legend(fig, fd.variant_order(), y=0.99)
     fig.subplots_adjust(top=0.82, bottom=0.12, left=0.08, right=0.98, wspace=0.08)
     _footer(fig, f"Lower is better. 1 CPU, 10 connections, log scale. {foot}.")
     _save(fig, out)
@@ -125,7 +138,7 @@ def fig_scaling(rows, foot, out, profile="cpu1"):
         series = fd.scaling_series(rows, w, profile=profile)
         concs = sorted({c for pts in series.values() for c, _ in pts})
         for v, pts in series.items():
-            ax.plot([concs.index(c) for c, _ in pts], [y for _, y in pts], color=COLORS[v], lw=2, marker="o", ms=8,
+            ax.plot([concs.index(c) for c, _ in pts], [y for _, y in pts], color=color(v), lw=2, marker="o", ms=8,
                     mec=CARD, mew=2)
         ax.set_xticks(range(len(concs)), [str(c) for c in concs])
         ax.set_yscale("log")
@@ -136,7 +149,7 @@ def fig_scaling(rows, foot, out, profile="cpu1"):
         alts.append(fd.alt_scaling(series, w))
     for ax in list(axes.flat)[n:]:
         ax.set_visible(False)
-    _variant_legend(fig, fd.ORDER, y=0.995)
+    _variant_legend(fig, fd.variant_order(), y=0.995)
     fig.tight_layout(rect=(0, 0.03, 1, 0.94))
     _footer(fig, f"1 CPU. Higher is better, log scale. {foot}.")
     _save(fig, out)
@@ -151,7 +164,7 @@ def fig_free(rows, foot, out):
     axes[0].set_title("Throughput")
     _grouped(axes[1], p99, ylabel="p99 latency, ms (log scale)")
     axes[1].set_title("99th percentile latency")
-    _variant_legend(fig, fd.ORDER, y=0.99)
+    _variant_legend(fig, fd.variant_order(), y=0.99)
     fig.subplots_adjust(top=0.82, bottom=0.12, left=0.08, right=0.98, wspace=0.22)
     _footer(fig, f"Free-tier profile: 0.1 CPU, 512 MB, 10 connections. Log scale. {foot}.")
     _save(fig, out)
@@ -160,15 +173,15 @@ def fig_free(rows, foot, out):
 
 def fig_memory(mem, foot, out):
     fig, ax = plt.subplots(figsize=(8, 4.8))
-    variants = [v for v in fd.ORDER if v in mem]
+    variants = [v for v in fd.variant_order() if v in mem]
     alphas = {"idle": 0.4, "mean": 0.75, "peak": 1.0}
     width = 0.8 / 3
     for j, v in enumerate(variants):
         for k, key in enumerate(("idle", "mean", "peak")):
             x = j + (k - 1) * width
-            bar = ax.bar(x, mem[v][key], width * 0.88, color=COLORS[v], alpha=alphas[key])
+            bar = ax.bar(x, mem[v][key], width * 0.88, color=color(v), alpha=alphas[key])
             ax.bar_label(bar, labels=[f"{mem[v][key]:.0f}"], fontsize=8, padding=2, color=INK)
-    ax.set_xticks(range(len(variants)), [fd.LABELS[v] for v in variants], fontsize=8.5)
+    ax.set_xticks(range(len(variants)), [fd.label(v) for v in variants], fontsize=8.5)
     ax.set_ylabel("anonymous memory, MiB")
     fig.text(0.02, 0.945, "Memory: idle and under load, 1 CPU", fontsize=13, fontweight="bold", va="center")
     ax.grid(axis="x", visible=False)
@@ -183,14 +196,14 @@ def fig_memory(mem, foot, out):
 
 def fig_costs(costs, out):
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.8))
-    variants = [v for v in fd.ORDER if v in costs]
+    variants = [v for v in fd.variant_order() if v in costs]
     panels = (("image_mb", "Image size (MB)", "{:.0f}"), ("build_s", "Clean build (s)", "{:.0f}"),
               ("cold_cpu1_s", "Cold start to first page (s), 1 CPU", "{:.2f}"))
     for ax, (key, title, f) in zip(axes, panels):
         vs = [v for v in variants if key in costs[v]]
-        bars = ax.barh(range(len(vs)), [costs[v][key] for v in vs], color=[COLORS[v] for v in vs], height=0.62)
+        bars = ax.barh(range(len(vs)), [costs[v][key] for v in vs], color=[color(v) for v in vs], height=0.62)
         ax.bar_label(bars, labels=[f.format(costs[v][key]) for v in vs], fontsize=8.5, padding=3, color=INK)
-        ax.set_yticks(range(len(vs)), [fd.LABELS[v] for v in vs] if ax is axes[0] else [""] * len(vs), fontsize=8.5)
+        ax.set_yticks(range(len(vs)), [fd.label(v) for v in vs] if ax is axes[0] else [""] * len(vs), fontsize=8.5)
         ax.invert_yaxis()
         ax.set_title(title, fontsize=10.5)
         ax.grid(axis="y", visible=False)
@@ -201,7 +214,7 @@ def fig_costs(costs, out):
     return fd.alt_costs(costs)
 
 
-def fig_cover(rows, out, title="Laravel for Rust, first look", subtitle="the same app, measured against PHP"):
+def fig_cover(rows, out, title=COVER_TITLE, subtitle=COVER_SUBTITLE):
     data = fd.per_workload(rows, "rps", profile="cpu1", concurrency=10)
     with plt.rc_context({"figure.facecolor": CARD}):
         fig = plt.figure(figsize=(16, 9), dpi=100)
@@ -211,7 +224,7 @@ def fig_cover(rows, out, title="Laravel for Rust, first look", subtitle="the sam
         draw_headline(ax, data, label_size=12)
         ax.tick_params(labelsize=13)
         ax.yaxis.label.set_size(12)
-        _variant_legend(fig, [v for v in fd.ORDER if any(v in d for d in data.values())], y=0.73, fontsize=13)
+        _variant_legend(fig, [v for v in fd.variant_order() if any(v in d for d in data.values())], y=0.73, fontsize=13)
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=100, facecolor=CARD, pil_kwargs={"quality": 92})
         plt.close(fig)

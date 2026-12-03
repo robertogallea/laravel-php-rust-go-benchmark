@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from PIL import Image
 
 from bench.cli import main
-from bench.figdata import ORDER
+from bench.figdata import variant_order
 from bench.figures import build_figures
 from bench.protocol import Cell
 from bench.records import build_record, write_record
@@ -18,7 +18,7 @@ def oha(rps, p50):
 
 def make_results(root, dataset, with_free=True, with_render=False):
     raw = root / ("quick/raw" if dataset == "quick" else "raw")
-    for i, v in enumerate(ORDER):
+    for i, v in enumerate(variant_order()):
         for w in ("home", "calculate"):
             cells = [("cpu1", c) for c in (1, 10, 50)] + ([("free", 10)] if with_free else [])
             for profile, c in cells:
@@ -31,11 +31,11 @@ def make_results(root, dataset, with_free=True, with_render=False):
     static = root / "static"
     static.mkdir(parents=True)
     (static / "images.json").write_text(json.dumps({"images": [
-        {"variant": v, "size_bytes": 1e8 + i * 3e7, "compressed_bytes": 4e7 + i * 1e7, "added_bytes": None} for i, v in enumerate(ORDER)]}))
-    (static / "build.json").write_text(json.dumps({"runs": [{"variant": v, "seconds": 30 + 20 * i} for i, v in enumerate(ORDER)]}))
+        {"variant": v, "size_bytes": 1e8 + i * 3e7, "compressed_bytes": 4e7 + i * 1e7, "added_bytes": None} for i, v in enumerate(variant_order())]}))
+    (static / "build.json").write_text(json.dumps({"runs": [{"variant": v, "seconds": 30 + 20 * i} for i, v in enumerate(variant_order())]}))
     (static / "coldstart.json").write_text(json.dumps({"runs": [
         {"variant": v, "profile": p, "up_s": 0.3, "home_s": 0.4 * (3 if p == "free" else 1), "anon_bytes": 20e6 + i * 1e7}
-        for i, v in enumerate(ORDER) for p in ("cpu1", "free") for _ in range(3)]}))
+        for i, v in enumerate(variant_order()) for p in ("cpu1", "free") for _ in range(3)]}))
     if with_render:
         render = root / "render"
         render.mkdir()
@@ -74,3 +74,34 @@ def test_figures_command_takes_a_dataset(tmp_path):
     out = tmp_path / "o"
     assert main(["figures", "--dataset", "quick", "--results", str(tmp_path / "results"), "--out", str(out)]) == 0
     assert (out / "cover.jpg").exists()
+
+
+def test_five_variants_fit_the_legend_and_the_figures(tmp_path, monkeypatch):
+    import matplotlib.pyplot as plt
+
+    from bench import figures
+    from bench.variants import VARIANTS, Variant
+
+    monkeypatch.setitem(VARIANTS, "go", Variant(name="go", source="go-showcase", port=10000, label="Go (Laravel Go)"))
+    names = variant_order()
+    assert len(names) == 5 and len(set(figures.color(v) for v in names)) == 5
+    with figures._style():
+        for width, fontsize in ((12, 9), (16, 13)):
+            fig = plt.figure(figsize=(width, 6), dpi=100)
+            figures._variant_legend(fig, names, fontsize=fontsize)
+            fig.canvas.draw()
+            box = fig.legends[0].get_window_extent(fig.canvas.get_renderer())
+            assert box.x0 >= 0 and box.x1 <= fig.bbox.x1, (width, box)
+            plt.close(fig)
+    make_results(tmp_path / "results", "quick")
+    assert any(p.name == "cover.jpg" for p in figures.build_figures("quick", results=tmp_path / "results", out=tmp_path / "o"))
+
+
+def test_the_cover_title_is_a_parameter(tmp_path):
+    from bench import figures
+
+    make_results(tmp_path / "results", "quick")
+    rows = figures.summarize_records(figures.load_records(tmp_path / "results" / "quick" / "raw"))
+    alt = figures.fig_cover(rows, tmp_path / "c.jpg", title="Title X", subtitle="Sub Y")
+    assert "Title X" in alt and "Sub Y" in alt
+    assert figures.COVER_TITLE == "Laravel for Rust, first look"
