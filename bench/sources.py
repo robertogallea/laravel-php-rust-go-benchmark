@@ -39,6 +39,8 @@ SOURCES = {
     # laravel-rust 0.1.4, PR #32, not yet merged.
     "rust-showcase": Source("rust-showcase", SHOWCASES / "laravel-codicefiscale-rs-showcase", "deps/laravel-rust-0.1.4",
                             app_build_marker=r"Compiling codice-fiscale-studio v"),
+    # laravel-go (go.laravel.com) 0.1.1. The branch becomes `main` once ticket 04 of the Go showcase merges.
+    "go-showcase": Source("go-showcase", SHOWCASES / "laravel-codicefiscale-go-showcase", "ticket/03-calculate-decode"),
 }
 
 # Build secrets, by source: the path of a file that stays where it is.

@@ -90,3 +90,18 @@ def test_octane_production_env_and_per_profile_worker_sizing():
     assert v.env["SESSION_DRIVER"] == "file" and v.env["CACHE_STORE"] == "file"
     assert v.profile_env["free"]["OCTANE_WORKERS"] == "1"
     assert v.profile_env["cpu1"]["OCTANE_WORKERS"] == "1"
+
+
+def test_the_matrix_has_five_variants_and_go_comes_last():
+    assert list(VARIANTS)[-1] == "go"
+    assert len(VARIANTS) == 5
+    go = get_variant("go")
+    assert go.label == "Go" and go.source == "go-showcase" and go.port == 10000
+    assert go.env["APP_ENV"] == "production" and go.env["PORT"] == "10000" and go.env["SERVER_HOST"] == "0.0.0.0"
+    assert go.env["APP_KEY"].startswith("base64:")
+
+
+def test_go_calculate_is_prepared_like_rust():
+    from bench.workloads import CALCULATE_PREPARE, prepare_rust_calculate
+
+    assert CALCULATE_PREPARE["go-showcase"] is prepare_rust_calculate
