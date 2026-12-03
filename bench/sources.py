@@ -39,8 +39,8 @@ SOURCES = {
     # laravel-rust 0.1.4, PR #32, not yet merged.
     "rust-showcase": Source("rust-showcase", SHOWCASES / "laravel-codicefiscale-rs-showcase", "deps/laravel-rust-0.1.4",
                             app_build_marker=r"Compiling codice-fiscale-studio v"),
-    # laravel-go (go.laravel.com) 0.1.1. The branch becomes `main` once ticket 04 of the Go showcase merges.
-    "go-showcase": Source("go-showcase", SHOWCASES / "laravel-codicefiscale-go-showcase", "ticket/03-calculate-decode",
+    # laravel-go (go.laravel.com) 0.1.1, merged to the showcase's `main` (PRs 1 and 2).
+    "go-showcase": Source("go-showcase", SHOWCASES / "laravel-codicefiscale-go-showcase", "main",
                             # `go build` prints nothing, so the marker is the step's own header: the dependency
                             # part is `go mod download` and the CSS tool, the app part the (silent) `go build`.
                             app_build_marker=r"RUN CGO_ENABLED=0 go build"),

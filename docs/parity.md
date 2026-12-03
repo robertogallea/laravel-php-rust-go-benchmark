@@ -6,7 +6,7 @@ It works on any set of variants (`bench parity --variants rust php-fpm-deployed 
 
 ## Result
 
-Every app returns the same values on all four workloads, including the Go app (checked on 2026-12-03 against the provisional Go lock, commit `abd8cde`, 50 calculate replays per variant).
+Every app returns the same values on all four workloads, including the Go app (checked on 2026-12-03 against the final Go lock, commit `e046754`, 50 calculate replays per variant).
 Calculating Mario Rossi, born 1985-04-12 in Milano (F205), gives `RSSMRA85D12F205O` in all.
 Decoding `RSSMRA85D12F205O` gives Male, 1985-04-12, MILANO, and no omocodia variant, in all.
 `/people` lists the same three rows in the same order: Giulia Bianchi `BNCGLI90P63F839R`, Mario Rossi `RSSMRA85D12F205O`, Luca Verdi `VRDLCU78T01L219R`.
