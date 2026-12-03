@@ -8,10 +8,10 @@ _CACHED = re.compile(r"^#(\d+) CACHED$")
 _LINE = re.compile(r"^#(\d+) ([\d.]+) (.*)$")
 
 
-def parse_build_log(log: str, app_crate: str | None = None) -> dict:
-    """Step durations from `docker build --progress=plain`. With `app_crate`, the step that compiles it is
-    split at the first `Compiling <app_crate>` line: before it, downloads and dependency compile; after it,
-    the app crate and link."""
+def parse_build_log(log: str, app_marker: str | None = None) -> dict:
+    """Step durations from `docker build --progress=plain`. With `app_marker` (a regex, see Source.app_build_marker),
+    the step whose output first matches it is split there: before it, downloads and dependency build; after it,
+    the app build and link."""
     names, seconds, cached, compiling = {}, {}, set(), {}
     order = []
     for line in log.splitlines():
@@ -23,14 +23,14 @@ def parse_build_log(log: str, app_crate: str | None = None) -> dict:
             if m[1] not in names:  # BuildKit repeats a step's header when other output interleaves
                 order.append(m[1])
             names[m[1]] = m[2]
-        elif (m := _LINE.match(line)) and app_crate and re.search(rf"Compiling {re.escape(app_crate)} v", m[3]):
+        elif (m := _LINE.match(line)) and app_marker and re.search(app_marker, m[3]):
             compiling.setdefault(m[1], float(m[2]))
     steps = [{"name": names[i], "seconds": seconds.get(i), "cached": i in cached} for i in order]
     split = None
     for step_id, offset in compiling.items():
         total = seconds[step_id]
         split = {"before_app_crate_s": offset, "app_crate_s": round(total - offset, 3), "step_s": total}
-    return {"steps": steps, "rust_split": split}
+    return {"steps": steps, "split": split}
 
 
 _UNITS = {"B": 1, "kB": 1000, "KB": 1000, "MB": 1000 ** 2, "GB": 1000 ** 3,
@@ -59,7 +59,7 @@ def summarize(values: list[float]) -> dict:
     return {"median": statistics.median(values), "raw": list(values), "min": min(values), "max": max(values)}
 
 
-def time_build(variant: str, lock, runner, *, clock, rep: int, app_crate: str | None = None) -> dict:
+def time_build(variant: str, lock, runner, *, clock, rep: int, app_marker: str | None = None) -> dict:
     """One build with every cache ignored, tagged `bench-timing/<variant>:<rep>` so the benchmarked images are
     untouched, and that tag removed afterwards. Wall-clock seconds around `docker build`."""
     from .runner import build_argv
@@ -71,7 +71,7 @@ def time_build(variant: str, lock, runner, *, clock, rep: int, app_crate: str | 
         seconds = clock() - start
         if res.returncode:
             raise RuntimeError(f"docker build failed: {res.stderr[-2000:]}")
-        parsed = parse_build_log(res.stderr, app_crate)
+        parsed = parse_build_log(res.stderr, app_marker)
         return {"seconds": seconds, **parsed}
     finally:
         runner(["docker", "rmi", "-f", tag])

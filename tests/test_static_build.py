@@ -37,12 +37,12 @@ def test_build_log_gives_each_step_its_duration_and_cached_steps_none():
 
 
 def test_cargo_step_is_split_at_the_app_crate_compile_line():
-    split = parse_build_log(LOG, app_crate="codice-fiscale-studio")["rust_split"]
+    split = parse_build_log(LOG, app_marker=r"Compiling codice-fiscale-studio v")["split"]
     assert split == {"before_app_crate_s": 190.0, "app_crate_s": 46.0, "step_s": 236.0}
 
 
 def test_no_split_without_an_app_crate_line():
-    assert parse_build_log(LOG, app_crate="nope")["rust_split"] is None
+    assert parse_build_log(LOG, app_marker=r"Compiling nope v")["split"] is None
 
 
 def test_clean_build_argv_ignores_the_cache_never_pulls_and_can_use_a_throwaway_tag():
@@ -58,3 +58,12 @@ def test_clean_build_argv_ignores_the_cache_never_pulls_and_can_use_a_throwaway_
 def test_a_step_header_that_buildkit_prints_again_is_listed_once():
     log = "#3 [a 1/2] RUN x\n#4 [a 2/2] RUN y\n#3 [a 1/2] RUN x\n#3 DONE 1.0s\n#4 DONE 2.0s\n"
     assert [s["name"] for s in parse_build_log(log)["steps"]] == ["[a 1/2] RUN x", "[a 2/2] RUN y"]
+
+
+def test_each_source_declares_where_its_app_build_starts():
+    import re
+
+    from bench.sources import SOURCES
+
+    assert re.search(SOURCES["rust-showcase"].app_build_marker, "#12 190.0 Compiling codice-fiscale-studio v0.1.0 (/app)")
+    assert SOURCES["php-showcase"].app_build_marker is None
