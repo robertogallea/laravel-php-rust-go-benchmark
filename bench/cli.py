@@ -77,6 +77,13 @@ def build_parser() -> argparse.ArgumentParser:
     sm.add_argument("--out", type=Path, default=ROOT / "results")
     sm.add_argument("--prefix", default="load-", help="output file name prefix (load-summary.csv ...)")
 
+    an = sub.add_parser("anchor", help="compare a re-run of one variant with the original records, cell by cell")
+    an.add_argument("--old", type=Path, default=RAW_DIR, help="the original records")
+    an.add_argument("--new", type=Path, required=True, help="the re-run records")
+    an.add_argument("--variant", default="rust", choices=list(VARIANTS))
+    an.add_argument("--md", type=Path, default=ROOT / "docs" / "anchor.md")
+    an.add_argument("--json", type=Path, default=ROOT / "results" / "anchor.json")
+
     rd = sub.add_parser("render", help="light probes of the live Render services: cold start, sequential warm latency")
     rd.add_argument("what", choices=["check", "cold", "warm", "report"])
     rd.add_argument("--idle-min", type=float, default=17, help="cold: minutes without our traffic before each probe")
@@ -367,6 +374,19 @@ def main(argv=None) -> int:
         (args.out / f"{args.prefix}summary.csv").write_text(to_csv(rows))
         (args.out / f"{args.prefix}tables.md").write_text(render_markdown(rows))
         print(f"{len(rows)} cells -> {args.out}")
+    elif args.command == "anchor":
+        import json
+
+        from .anchor import anchor_report, render_anchor_markdown
+        from .records import load_records
+
+        report = anchor_report(load_records(args.old), load_records(args.new), args.variant)
+        for path in (args.md, args.json):
+            path.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(report, indent=1) + "\n")
+        args.md.write_text(render_anchor_markdown(report))
+        print(f"anchor {report['verdict']}: {report['failed']} of {len(report['cells'])} cells fail")
+        return 1 if report["verdict"] == "FAIL" else 0
     elif args.command == "figures":
         from .figures import build_figures
 
