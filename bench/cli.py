@@ -94,7 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
     rd.add_argument("--dir", type=Path, default=RENDER_DIR, help="where the JSON records live")
 
     fg = sub.add_parser("figures", help="raw records + static/render results -> every figure, the cover, ALT.md and tables.md")
-    fg.add_argument("--dataset", choices=["quick", "full"], required=True)
+    fg.add_argument("--dataset", choices=["quick", "full", "full-five"], required=True)
     fg.add_argument("--results", type=Path, default=ROOT / "results", help="results directory (raw/ or quick/raw/, static/, render/)")
     fg.add_argument("--out", type=Path, default=None, help="default: figures/<dataset>")
 

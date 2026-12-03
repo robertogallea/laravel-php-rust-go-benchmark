@@ -200,5 +200,5 @@ def alt_costs(costs: dict) -> str:
 
 
 RENDER_CAPTION = ("Cold start is mostly platform time: instance scheduling, image pull and boot. "
-                  "Render builds the PHP service from a Dockerfile, and the Rust service is pulled from GHCR. "
+                  "Render builds the PHP service from a Dockerfile, and the Rust and Go services are pulled from GHCR. "
                   "Latencies are curl timings from one probe location over the internet (one new connection per request).")
