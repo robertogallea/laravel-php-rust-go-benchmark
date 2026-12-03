@@ -60,7 +60,7 @@ bench verify --container NAME            # opcache, JIT and caches inside a runn
 bench run --quick --cpuset 6,8 --oha-cpuset 0,1,3 --profiles cpu1   # quick protocol -> results/quick/raw/
 bench run --cpuset 6,8 --oha-cpuset 0,1,3                           # full protocol -> results/raw/ (resumable)
 bench summarize             # raw records -> medians, spread and flags (CSV, JSON, markdown tables)
-bench static images|coldstart|build|report   # non-load metrics -> results/static/
+bench static images|coldstart|build|report   # non-load metrics -> results/static-five/
 bench render check|cold|warm|report          # light probes of the live Render services -> results/render/
 bench figures --dataset full   # raw JSON -> figures/full/
 ```
@@ -73,7 +73,7 @@ Adjust the CPU numbers to your machine; the three sets must not overlap.
 
 - `results/raw/`: full-protocol records, one JSON per run (oha output plus variant, workload, profile, concurrency, run, commits, tool versions, timestamp, machine conditions).
 - `results/quick/raw/`: quick-protocol records, same shape.
-- `results/static/`: image sizes, cold start, idle memory and clean build times; `docs/non-load-metrics.md` has the method and results.
+- `results/static-five/` (current) and `results/static/` (first measurement): image sizes, cold start, idle memory and clean build times; `docs/non-load-metrics.md` has the method and results.
 - `results/render/`: the live Render probes; `docs/render-check.md` has the method and results.
 - `results/sweeps/`: FPM worker sweeps from `scripts/fpm-sweep.sh`.
 - `results/machine.json`, `results/parity.json`: machine specs and parity results.
@@ -94,7 +94,7 @@ Containers ran on CPUs 6 and 8, oha on CPUs 0, 1 and 3.
 - The Rust showcase runs `laravel-rust` 0.1.4 from an unmerged pull request of the showcase repo (`deps/laravel-rust-0.1.4`).
 - Calculate replays one fixed request per container, prepared once from the live page, so its session and CSRF token are reused.
 - The birthplace dataset comes from a mutable release mirror; `docs/setup-notes.md` records the hashes of this run.
-- Non-load metrics in `docs/non-load-metrics.md` were measured on PHP 8.4.24 images; the load runs use 8.4.28.
+- Non-load metrics in `docs/non-load-metrics.md` were measured on 2026-12-03 on the same locked images as the load runs (PHP 8.4.28).
 - The Render probes ran from Italy against free-tier services and say nothing about the local numbers.
 - `APP_KEY` in the containers is a fixed throwaway value (`base64:` followed by zeros) used only for local runs.
 

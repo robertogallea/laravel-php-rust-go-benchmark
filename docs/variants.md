@@ -2,7 +2,7 @@
 
 All PHP variants build from the same pinned PHP showcase commit (`ba601b0`). The FPM variants run on `php:8.4.28-fpm-alpine` (PHP 8.4.28 NTS, nginx 1.30) and Octane on FrankenPHP 1.14.0 (PHP 8.4.28 ZTS). The application files, vendor packages and database are identical.
 
-The showcase's Dockerfile says `FROM php:8.4-fpm-alpine`, a moving tag; the copy on this machine was PHP 8.4.24 when tickets 04 and 07 were measured, while Octane's base was 8.4.28 and the live site reports 8.4.28. `bench build` now passes `--build-context php:8.4-fpm-alpine=docker-image://php:8.4.28-fpm-alpine`, which replaces that base image without editing the showcase. Both FPM images were rebuilt on 2026-12-02 and report PHP 8.4.28 (`docker run --rm --entrypoint php IMAGE -v`). The non-load metrics in `docs/non-load-metrics.md` were measured on the 8.4.24 images; sizes and start times are unlikely to move with a patch release.
+The showcase's Dockerfile says `FROM php:8.4-fpm-alpine`, a moving tag; the copy on this machine was PHP 8.4.24 when tickets 04 and 07 were measured, while Octane's base was 8.4.28 and the live site reports 8.4.28. `bench build` now passes `--build-context php:8.4-fpm-alpine=docker-image://php:8.4.28-fpm-alpine`, which replaces that base image without editing the showcase. Both FPM images were rebuilt on 2026-12-02 and report PHP 8.4.28 (`docker run --rm --entrypoint php IMAGE -v`). The non-load metrics in `docs/non-load-metrics.md` were measured again on 2026-12-03 on the 8.4.28 images; the first measurement on the 8.4.24 images is kept there as a record.
 
 ## php-fpm-deployed
 
