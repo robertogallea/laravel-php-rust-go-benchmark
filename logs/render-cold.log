@@ -4,4 +4,4 @@
 2026-12-02T11:49:20Z php round 2 idle 1033.0 cold True up_ttfb 21.43654
 2026-12-02T12:06:32Z rust round 3 idle 1042.6 cold True up_ttfb 12.178996
 2026-12-02T12:06:45Z php round 3 idle 1032.5 cold True up_ttfb 11.52823
-wrote /home/roberto/code/bench-wt-08-render/results/render/cold.json
+wrote results/render/cold.json

@@ -92,4 +92,4 @@
 #28 writing image sha256:2546d356e55984410175a40b1f1f1abcf0da4797bc3200fad05bc1707574f95c 0.0s done
 #28 naming to docker.io/bench/go:a46a903 0.0s done
 #28 DONE 0.1s
-+ docker build -t bench/go:a46a903 /home/roberto/code/laravel-php-vs-rust-benchmark/build/go-showcase
++ docker build -t bench/go:a46a903 build/go-showcase
