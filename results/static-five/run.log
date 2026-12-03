@@ -3,22 +3,22 @@ wrote results/static-five/coldstart.json
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/home/roberto/code/bench-wt-07/bench/cli.py", line 408, in <module>
+  File "bench/cli.py", line 408, in <module>
     sys.exit(main())
              ^^^^^^
-  File "/home/roberto/code/bench-wt-07/bench/cli.py", line 362, in main
+  File "bench/cli.py", line 362, in main
     return static_command(args, _lock())
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/roberto/code/bench-wt-07/bench/cli.py", line 218, in static_command
+  File "bench/cli.py", line 218, in static_command
     runs = static.collect_runs(variants, [None], args.runs, measure, conditions=now)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/roberto/code/bench-wt-07/bench/static.py", line 175, in collect_runs
+  File "bench/static.py", line 175, in collect_runs
     **measure(variant, profile, rep), "conditions": conditions()})
       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/roberto/code/bench-wt-07/bench/cli.py", line 212, in measure
+  File "bench/cli.py", line 212, in measure
     r = static.time_build(v, lock, subprocess_runner, clock=time.monotonic, rep=rep,
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/roberto/code/bench-wt-07/bench/static.py", line 82, in time_build
+  File "bench/static.py", line 82, in time_build
     raise RuntimeError(f"docker build failed: {res.stderr[-2000:]}")
-RuntimeError: docker build failed: ERROR: failed to build: unable to prepare context: path "/home/roberto/code/bench-wt-07/build/rust-showcase" not found
+RuntimeError: docker build failed: ERROR: failed to build: unable to prepare context: path "build/rust-showcase" not found
 

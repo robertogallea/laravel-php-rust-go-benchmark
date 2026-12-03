@@ -3,10 +3,10 @@
 | Variant | Stored size | Compressed (docker save, gzip) | Clean build | Cold start, 1 CPU | Cold start, 0.1 CPU |
 |---|---|---|---|---|---|
 | Rust | 130.2 MB | 46.1 MB | 3 min 2 s | 0.29 s | 1.66 s |
+| Go | 116.9 MB | 42.7 MB | 1 min 38 s | 0.31 s | 2.76 s |
 | PHP-FPM (as deployed) | 170.7 MB | 56.3 MB | 1 min 14 s | 0.46 s | 3.77 s |
 | PHP-FPM (tuned) | 177.7 MB | 57.6 MB | 1 min 17 s | 0.67 s | 6.08 s |
 | Octane (FrankenPHP) | 255.5 MB | 84.1 MB | 38.3 s | 1.51 s | 17.99 s |
-| Go | 116.9 MB | 42.7 MB | 1 min 38 s | 0.31 s | 2.76 s |
 
 ## Render free tier: cold start and warm latency
 

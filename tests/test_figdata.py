@@ -13,7 +13,7 @@ ROWS = [row("php-fpm-tuned", rps=500), row("rust", rps=4000), row("php-fpm-deplo
 
 
 def test_variants_have_a_fixed_order_and_human_labels():
-    assert variant_order() == ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp", "go"]
+    assert variant_order() == ["rust", "go", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp"]
     assert label("go") == "Go"
     assert label("php-fpm-deployed") == "PHP-FPM (as deployed)"
     assert label("php-octane-frankenphp") == "Octane (FrankenPHP)"
@@ -23,10 +23,19 @@ def test_a_new_variant_definition_joins_the_order_and_the_tables(monkeypatch):
     from bench.variants import VARIANTS, Variant
 
     monkeypatch.setitem(VARIANTS, "go", Variant(name="go", source="go-showcase", port=10000, label="Go"))
-    assert variant_order()[-1] == "go" and label("go") == "Go"
+    assert label("go") == "Go"
     data = per_workload([row("go", rps=3000), row("rust", rps=4000)], "rps", profile="cpu1", concurrency=10)
     assert list(data["home"]) == ["rust", "go"]
     assert "Go" in alt_headline(data)
+
+
+def test_figure_order_puts_the_compiled_ports_together_without_touching_the_run_plan(monkeypatch):
+    from bench.variants import VARIANTS, Variant
+
+    run_plan = list(VARIANTS)
+    assert run_plan == ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp", "go"]
+    monkeypatch.setitem(VARIANTS, "zig", Variant(name="zig", source="go-showcase", port=10000, label="Zig"))
+    assert variant_order() == ["rust", "go", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp", "zig"]
 
 
 def test_per_workload_picks_one_cell_and_keeps_variant_order():
