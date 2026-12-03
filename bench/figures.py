@@ -15,16 +15,21 @@ from . import figdata as fd  # noqa: E402
 from .records import load_records  # noqa: E402
 from .summary import summarize_records  # noqa: E402
 
-# Variant colours: categorical slots 2, 1, 3, 7 and 5 of the dataviz reference palette in its dark steps, checked with
-# validate_palette.js against the card surface. The fixed order keeps every adjacent pair clear (CVD dE >= 15, normal
-# vision dE >= 19, contrast >= 3:1; octane next to go: CVD 15.5, normal 20.1). Go takes slot 5 (magenta), the one hue
-# that stays apart from violet; two non-adjacent pairs are close, so the legend and the value labels carry identity
-# there: go vs rust (normal vision dE 14.4) and go vs the tuned FPM (deutan dE 0.4).
+# Variant colours: dataviz reference palette, dark steps, validated with validate_palette.js against the card surface.
+# Rust, the two FPM images and Octane keep the slots they had in the published figures (orange, blue, aqua, violet).
+# Go takes the magenta hue (slot 5) re-stepped darker and more violet, #bb42a4 (OKLCH L 0.58, hue 336), because the
+# palette's own magenta step #e24d8b fails once five colours are on screen: only dE 0.4 from the tuned FPM under
+# deuteranopia and 14.4 from Rust in normal vision (floor 15). No documented step of any other hue works either
+# (yellow, green and red all sit within CVD dE 3.5 of Rust or 11 of the tuned FPM). #bb42a4 measured against the four
+# others: worst CVD dE 9.9 (tuned FPM; target 8), worst normal-vision dE 17.4 (Octane; floor 15), contrast 3.0:1 or
+# better on the card; adjacent pairs in the legend order pass. The one pair that still fails the all-pairs check is
+# FPM deployed vs Octane (CVD 1.4, normal 10.9), unchanged from the published figures and not adjacent in any chart, so
+# the legend and the value labels carry identity there.
 # `go` is reserved for the Laravel Go variant; a variant takes its colour from this table by name.
 COLORS = {"rust": "#e76624", "php-fpm-deployed": "#338ced", "php-fpm-tuned": "#00a888", "php-octane-frankenphp": "#9887ef",
-          "go": "#e24d8b"}
+          "go": "#bb42a4"}
 FALLBACK_COLOR = "#8a8f98"
-COVER_TITLE = "Laravel for Rust, first look"
+COVER_TITLE = "Laravel for Rust and Go, first look"
 COVER_SUBTITLE = "the same app, measured against PHP"
 # A mid-dark neutral card, opaque, so the text and marks keep their contrast on both the light and the dark site theme.
 CARD = "#262a31"
@@ -63,6 +68,11 @@ def _variant_legend(fig, variants, y=0.965, ncol=None, fontsize=9):
                handlelength=1, columnspacing=1.2 if len(handles) > 4 else 1.6)
 
 
+def _log_floor(values) -> float:
+    """Lower limit of a log axis: the decade below half the smallest value, so the smallest bar is never a sliver."""
+    return 10 ** math.floor(math.log10(min(values) / 2))
+
+
 def _grouped(ax, data: dict, *, ylabel: str, log=True, label_size=7):
     """data: workload -> variant -> value. One cluster per workload, one bar per variant in fixed order."""
     workloads = list(data)
@@ -80,7 +90,7 @@ def _grouped(ax, data: dict, *, ylabel: str, log=True, label_size=7):
         ax.set_yscale("log")
         top = max(y for d in data.values() for y in d.values())
         low = min(y for d in data.values() for y in d.values())
-        ax.set_ylim(bottom=10 ** math.floor(math.log10(low)), top=top * 2.2)
+        ax.set_ylim(bottom=_log_floor([low]), top=top * 2.2)
     ax.set_ylabel(ylabel)
     ax.grid(axis="x", visible=False)
 
@@ -115,10 +125,11 @@ def fig_headline(rows, foot, out):
 def fig_latency(rows, foot, out):
     p50 = fd.per_workload(rows, "p50_ms", profile="cpu1", concurrency=10)
     p99 = fd.per_workload(rows, "p99_ms", profile="cpu1", concurrency=10)
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8), sharey=True)
-    _grouped(axes[0], p50, ylabel="latency, ms (log scale)")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), sharey=True)
+    _grouped(axes[0], p50, ylabel="latency, ms (log scale)", label_size=6.5)
     axes[0].set_title("Median (p50)")
-    _grouped(axes[1], p99, ylabel="")
+    _grouped(axes[1], p99, ylabel="", label_size=6.5)
+    axes[1].set_ylim(bottom=_log_floor([y for d in (p50, p99) for vals in d.values() for y in vals.values()]))
     axes[1].set_title("99th percentile (p99)")
     _variant_legend(fig, fd.variant_order(), y=0.99)
     fig.subplots_adjust(top=0.82, bottom=0.12, left=0.08, right=0.98, wspace=0.08)
@@ -159,10 +170,10 @@ def fig_scaling(rows, foot, out, profile="cpu1"):
 def fig_free(rows, foot, out):
     rps = fd.per_workload(rows, "rps", profile="free", concurrency=10)
     p99 = fd.per_workload(rows, "p99_ms", profile="free", concurrency=10)
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8))
-    _grouped(axes[0], rps, ylabel="requests per second (log scale)")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
+    _grouped(axes[0], rps, ylabel="requests per second (log scale)", label_size=6.5)
     axes[0].set_title("Throughput")
-    _grouped(axes[1], p99, ylabel="p99 latency, ms (log scale)")
+    _grouped(axes[1], p99, ylabel="p99 latency, ms (log scale)", label_size=6.5)
     axes[1].set_title("99th percentile latency")
     _variant_legend(fig, fd.variant_order(), y=0.99)
     fig.subplots_adjust(top=0.82, bottom=0.12, left=0.08, right=0.98, wspace=0.22)
@@ -236,15 +247,29 @@ def _read_json(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def raw_dir(results: Path, dataset: str) -> Path:
-    return results / "quick" / "raw" if dataset == "quick" else results / "raw"
+# Where each dataset's records and static results live under the results directory. A dataset is a list of
+# (raw directory, variants taken from it or None for all of them); the parts are concatenated, nothing is copied.
+# full-five: the original 288-run records for everything except go (the Rust anchor re-run in full-go passed, so the
+# original Rust numbers stay), default go from full-go, the statics of the five-variant session and the three-service Render probe.
+DATASETS = {
+    "quick": {"raw": [("quick/raw", None)], "static": "static", "render": "render"},
+    "full": {"raw": [("raw", None)], "static": "static", "render": "render"},
+    "full-five": {"raw": [("raw", None), ("full-go/raw", {"go"})], "static": "static-five", "render": "render-go"},
+}
+
+
+def load_dataset_records(results: Path, dataset: str) -> list[dict]:
+    out = []
+    for sub, variants in DATASETS[dataset]["raw"]:
+        out += [r for r in load_records(Path(results) / sub) if variants is None or r["meta"]["variant"] in variants]
+    return out
 
 
 def build_figures(dataset: str, *, results: Path, out: Path) -> list[Path]:
     results, out = Path(results), Path(out)
-    records = load_records(raw_dir(results, dataset))
+    records = load_dataset_records(results, dataset)
     if not records:
-        raise SystemExit(f"no raw records in {raw_dir(results, dataset)}")
+        raise SystemExit(f"no raw records for dataset {dataset} in {results}")
     rows = summarize_records(records)
     foot = fd.provenance(records)
     written, alts = [], {}
@@ -259,7 +284,7 @@ def build_figures(dataset: str, *, results: Path, out: Path) -> list[Path]:
         add("scaling", out / "scaling.png", fig_scaling(rows, foot, out / "scaling.png"))
         if fd.per_workload(rows, "rps", profile="free", concurrency=10):
             add("free", out / "free.png", fig_free(rows, foot, out / "free.png"))
-        images, build, cold = (_read_json(results / "static" / f"{n}.json") for n in ("images", "build", "coldstart"))
+        images, build, cold = (_read_json(results / DATASETS[dataset]["static"] / f"{n}.json") for n in ("images", "build", "coldstart"))
         if cold:
             mem = fd.memory_rows(rows, fd.idle_anon_mib(cold), profile="cpu1", concurrency=10)
             if mem:
@@ -269,7 +294,7 @@ def build_figures(dataset: str, *, results: Path, out: Path) -> list[Path]:
             costs = fd.costs_table(images, build, cold)
             add("costs", out / "costs.png", fig_costs(costs, out / "costs.png"))
             tables += ["## Image size, clean build and local cold start", "", fd.images_table(costs)]
-        render = fd.render_tables(_read_json(results / "render" / "cold.json"), _read_json(results / "render" / "warm.json"))
+        render = fd.render_tables(_read_json(results / DATASETS[dataset]["render"] / "cold.json"), _read_json(results / DATASETS[dataset]["render"] / "warm.json"))
         if render:
             tables += ["## Render free tier: cold start and warm latency", "", fd.RENDER_CAPTION, "", render]
         add("cover", out / "cover.jpg", fig_cover(rows, out / "cover.jpg"))

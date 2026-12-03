@@ -104,4 +104,75 @@ def test_the_cover_title_is_a_parameter(tmp_path):
     rows = figures.summarize_records(figures.load_records(tmp_path / "results" / "quick" / "raw"))
     alt = figures.fig_cover(rows, tmp_path / "c.jpg", title="Title X", subtitle="Sub Y")
     assert "Title X" in alt and "Sub Y" in alt
-    assert figures.COVER_TITLE == "Laravel for Rust, first look"
+    assert figures.COVER_TITLE == "Laravel for Rust and Go, first look"
+    assert figures.COVER_SUBTITLE == "the same app, measured against PHP"
+
+
+def make_full_five(root):
+    """The post's layout: the original records and static/ without go, go (plus a rust anchor re-run) in full-go, statics in static-five."""
+    make_results(root, "full")
+    raw, go_raw = root / "raw", root / "full-go" / "raw"
+    go_raw.mkdir(parents=True)
+    for path in raw.glob("go__*.json"):
+        path.rename(go_raw / path.name)
+    for path in list(raw.glob("rust__*.json")):
+        rec = json.loads(path.read_text())
+        rec["oha"]["summary"]["requestsPerSec"] = 999999
+        (go_raw / path.name).write_text(json.dumps(rec))
+    (root / "static").rename(root / "static-five")
+
+
+def test_full_five_takes_go_from_full_go_and_everything_else_from_the_original_records(tmp_path):
+    from bench import figures
+
+    root = tmp_path / "results"
+    make_full_five(root)
+    records = figures.load_dataset_records(root, "full-five")
+    by_variant = {}
+    for r in records:
+        by_variant.setdefault(r["meta"]["variant"], []).append(r)
+    assert set(by_variant) == set(variant_order())
+    assert all(r["oha"]["summary"]["requestsPerSec"] < 99999 for r in by_variant["rust"])  # the anchor re-run stays out
+    assert len(by_variant["go"]) == len(list((root / "full-go" / "raw").glob("go__*.json")))
+    assert len(records) == len(list((root / "raw").glob("*.json"))) + len(by_variant["go"])
+
+
+def test_full_five_figures_use_static_five_and_include_go(tmp_path):
+    root = tmp_path / "results"
+    make_full_five(root)
+    out = tmp_path / "o"
+    names = {p.name for p in build_figures("full-five", results=root, out=out)}
+    assert {"headline.png", "memory.png", "costs.png", "cover.jpg", "ALT.md", "tables.md"} <= names
+    assert "Go" in (out / "ALT.md").read_text() and "999,999" not in (out / "ALT.md").read_text()
+
+
+def test_figures_command_accepts_full_five(tmp_path):
+    root = tmp_path / "results"
+    make_full_five(root)
+    assert main(["figures", "--dataset", "full-five", "--results", str(root), "--out", str(tmp_path / "o")]) == 0
+
+
+def test_log_floor_leaves_room_below_the_smallest_bar():
+    from bench.figures import _log_floor
+
+    assert _log_floor([1.08, 3.0]) == 0.1  # a 1.08 ms bar would be a sliver on a floor of 1
+    assert _log_floor([75, 4500]) == 10
+    assert _log_floor([3.2, 336]) == 1
+
+
+def test_full_five_tables_use_the_three_service_render_probe(tmp_path):
+    root = tmp_path / "results"
+    make_full_five(root)
+    render = root / "render-go"
+    render.mkdir()
+    (render / "cold.json").write_text(json.dumps({"records": [
+        {"service": s, "cold": True, "up": {"ttfb_s": 30.0, "total_s": 30.1}, "home": {"ttfb_s": 1, "total_s": 1.2}} for s in ("rust", "php", "go")]}))
+    (render / "warm.json").write_text(json.dumps({"summary": {s: {"home": {"total_s": {"n": 30, "median": 0.2, "p90": 0.3, "max": 0.4}}} for s in ("rust", "php", "go")}}))
+    old = root / "render"
+    old.mkdir()
+    (old / "cold.json").write_text(json.dumps({"records": [
+        {"service": "rust", "cold": True, "up": {"ttfb_s": 99.0, "total_s": 99.1}, "home": {"ttfb_s": 1, "total_s": 1.2}}]}))
+    out = tmp_path / "o"
+    build_figures("full-five", results=root, out=out)
+    tables = (out / "tables.md").read_text()
+    assert "| Go |" in tables and "99.0 s" not in tables and "Rust and Go services are pulled from GHCR" in tables

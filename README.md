@@ -63,6 +63,7 @@ bench summarize             # raw records -> medians, spread and flags (CSV, JSO
 bench static images|coldstart|build|report   # non-load metrics -> results/static-five/
 bench render check|cold|warm|report          # light probes of the live Render services -> results/render/
 bench figures --dataset full   # raw JSON -> figures/full/
+bench figures --dataset full-five   # original PHP/Rust records + Go from results/full-go, statics from results/static-five -> figures/full-five/
 ```
 
 Adjust the CPU numbers to your machine; the three sets must not overlap.
