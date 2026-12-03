@@ -13,9 +13,14 @@ WORKLOAD_ORDER = ["home", "calculate", "decode", "people"]
 SERVICE_LABELS = {name: s.label for name, s in RENDER_SERVICES.items()}
 
 
+# Presentation order only: the two compiled ports sit next to each other. The run plan keeps the order of
+# variants.VARIANTS, so recorded experiments are not reordered. A variant not listed here follows, in VARIANTS order.
+PRESENTATION_ORDER = ["rust", "go", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp"]
+
+
 def variant_order() -> list[str]:
-    """Variants in figure order: the order they are declared in variants.VARIANTS."""
-    return list(VARIANTS)
+    """Variants in figure and table order."""
+    return [v for v in PRESENTATION_ORDER if v in VARIANTS] + [v for v in VARIANTS if v not in PRESENTATION_ORDER]
 
 
 def label(variant: str) -> str:

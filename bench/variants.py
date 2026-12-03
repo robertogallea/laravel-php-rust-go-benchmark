@@ -2,7 +2,7 @@
 
 Each variant says which source it builds from (see sources.py), how to build
 it, which environment it runs with and where it listens. Adding a variant is
-adding an entry here: the figures take their order (the order of VARIANTS) and
+adding an entry here: the figures take their order (figdata.PRESENTATION_ORDER; the run plan keeps the order of VARIANTS) and
 labels from it.
 """
 

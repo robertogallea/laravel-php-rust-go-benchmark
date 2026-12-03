@@ -22,7 +22,10 @@ from .summary import summarize_records  # noqa: E402
 # deuteranopia and 14.4 from Rust in normal vision (floor 15). No documented step of any other hue works either
 # (yellow, green and red all sit within CVD dE 3.5 of Rust or 11 of the tuned FPM). #bb42a4 measured against the four
 # others: worst CVD dE 9.9 (tuned FPM; target 8), worst normal-vision dE 17.4 (Octane; floor 15), contrast 3.0:1 or
-# better on the card; adjacent pairs in the legend order pass. The one pair that still fails the all-pairs check is
+# better on the card; adjacent pairs in the legend order pass. Figure order is Rust, Go, FPM deployed, FPM tuned,
+# Octane (figdata.PRESENTATION_ORDER); adjacent pairs measured with the validator on the card #262a31: Rust-Go CVD 21.6 /
+# normal 21.9, Go-FPM deployed CVD 11.7 / normal 24.3, FPM deployed-tuned 18.3 / 19.4, FPM tuned-Octane 15.1 / 23.7, so
+# no colour needed re-stepping for the reorder. The one pair that still fails the all-pairs check is
 # FPM deployed vs Octane (CVD 1.4, normal 10.9), unchanged from the published figures and not adjacent in any chart, so
 # the legend and the value labels carry identity there.
 # `go` is reserved for the Laravel Go variant; a variant takes its colour from this table by name.
