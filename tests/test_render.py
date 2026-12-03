@@ -195,9 +195,9 @@ def test_targets_reuse_the_local_workloads_and_prepare_calculate_from_the_live_p
     from bench.workloads import WORKLOADS
     from test_calculate import PHP_HOME, RUST_HOME, FakeClient
 
-    homes = {"rust": RUST_HOME, "php": PHP_HOME}
+    homes = {"rust": RUST_HOME, "php": PHP_HOME, "go": RUST_HOME}
     targets = warm_targets(lambda service: FakeClient(homes[service]))
-    assert list(targets) == [(s, w) for w in ("home", "calculate", "decode", "people") for s in ("rust", "php")]
+    assert list(targets) == [(s, w) for w in ("home", "calculate", "decode", "people") for s in ("rust", "php", "go")]
     url, req = targets[("rust", "calculate")]
     assert (url, req.method, req.path) == (SERVICES["rust"] + "/calculate", "POST", "/calculate")
     url, req = targets[("php", "calculate")]
@@ -231,6 +231,14 @@ def test_report_renders_cold_and_warm_tables_from_the_stored_json(tmp_path):
 def test_services_come_from_one_table_naming_url_label_and_local_variant():
     from bench.render import RENDER_SERVICES, SERVICES, VARIANT_OF
 
-    assert list(SERVICES) == list(RENDER_SERVICES) == ["rust", "php"]
+    assert list(SERVICES) == list(RENDER_SERVICES) == ["rust", "php", "go"]
     assert all(v.url == SERVICES[k] and v.variant == VARIANT_OF[k] for k, v in RENDER_SERVICES.items())
     assert RENDER_SERVICES["php"].label == "PHP" and RENDER_SERVICES["php"].variant == "php-fpm-deployed"
+
+
+def test_go_service_is_the_go_showcase_on_render_mapped_to_the_go_variant():
+    from bench.render import RENDER_SERVICES, VARIANT_OF
+
+    go = RENDER_SERVICES["go"]
+    assert (go.url, go.label, go.variant) == ("https://laravel-codicefiscale-go-showcase.onrender.com", "Go", "go")
+    assert VARIANT_OF["go"] == "go"
