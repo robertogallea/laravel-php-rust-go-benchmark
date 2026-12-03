@@ -56,3 +56,26 @@ def test_render_commands_default_to_the_agreed_probe_settings():
     assert (args.what, args.idle_min, args.target, args.dir.name) == ("cold", 17, 3, "render")
     args = build_parser().parse_args(["render", "warm"])
     assert (args.n, args.out) == (30, None)
+
+
+def test_anchor_writes_markdown_and_json_and_exits_nonzero_on_fail(tmp_path):
+    import json
+
+    from bench.cli import main
+    from bench.protocol import Cell
+    from bench.records import build_record, write_record
+
+    def put(directory, rps):
+        oha = {"summary": {"requestsPerSec": rps, "sizePerRequest": 9}, "latencyPercentiles": {"p50": 0.1, "p95": 0.2, "p99": 0.3},
+               "statusCodeDistribution": {"200": 3}, "errorDistribution": {}}
+        mem = {"anon_mean_bytes": 1, "anon_peak_bytes": 2, "usage_mean_bytes": 3, "usage_peak_bytes": 4}
+        for run in (1, 2, 3):
+            write_record(directory, build_record(Cell("rust", "home", "cpu1", 10), run, oha, {}, measured_s=60, warmup_s=30, memory=mem))
+
+    old, new, out = tmp_path / "old", tmp_path / "new", tmp_path / "out"
+    put(old, 100.0)
+    put(new, 120.0)
+    args = ["anchor", "--old", str(old), "--new", str(new), "--md", str(out / "anchor.md"), "--json", str(out / "anchor.json")]
+    assert main(args) == 1
+    assert json.loads((out / "anchor.json").read_text())["verdict"] == "FAIL"
+    assert "Verdict: FAIL" in (out / "anchor.md").read_text()

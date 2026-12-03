@@ -1,0 +1,178 @@
+{
+ "meta": {
+  "variant": "go",
+  "workload": "calculate",
+  "profile": "cpu1",
+  "concurrency": 1,
+  "run": 1,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-03T10:46:21.817662+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   },
+   "go-showcase": {
+    "commit": "a46a903a2b6f8d1fef50bb1659804cd3bbc87c56",
+    "ref": "main"
+   }
+  },
+  "image": "bench/go:a46a903",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    4.07,
+    3.74,
+    4.08
+   ],
+   "containers": [
+    "bench-go bench/go:a46a903",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.001512509,
+   "slowest": 0.018037755,
+   "fastest": 0.000291932,
+   "average": 0.00045843287969428404,
+   "requestsPerSec": 2174.1451930971357,
+   "totalData": 1410175310,
+   "sizePerRequest": 10810,
+   "sizePerSec": 23502329.37525498
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 2174.1451930971357,
+   "latency_ms": {
+    "min": 0.292,
+    "mean": 0.458,
+    "p50": 0.351,
+    "p95": 0.762,
+    "p99": 1.614,
+    "max": 18.038
+   }
+  },
+  "responseTimeHistogram": {
+   "0.000291932": 1,
+   "0.0020665143": 129684,
+   "0.0038410965999999993": 175,
+   "0.005615678899999999": 19,
+   "0.007390261199999999": 33,
+   "0.009164843499999999": 85,
+   "0.010939425799999998": 163,
+   "0.012714008099999998": 173,
+   "0.014488590399999998": 86,
+   "0.0162631727": 22,
+   "0.018037755": 10
+  },
+  "latencyPercentiles": {
+   "p10": 0.000328315,
+   "p25": 0.000336425,
+   "p50": 0.000350545,
+   "p75": 0.00038461,
+   "p90": 0.000526227,
+   "p95": 0.000762171,
+   "p99": 0.001614119,
+   "p99.9": 0.012480884,
+   "p99.99": 0.016013809
+  },
+  "firstByteHistogram": {
+   "0.000278003": 1,
+   "0.0020505137": 129694,
+   "0.0038230243999999997": 178,
+   "0.005595535099999999": 19,
+   "0.0073680457999999996": 33,
+   "0.0091405565": 82,
+   "0.0109130672": 161,
+   "0.0126855779": 167,
+   "0.0144580886": 85,
+   "0.0162305993": 21,
+   "0.01800311": 10
+  },
+  "firstBytePercentiles": {
+   "p10": 0.000317335,
+   "p25": 0.000325122,
+   "p50": 0.000340005,
+   "p75": 0.000373406,
+   "p90": 0.000514676,
+   "p95": 0.000750825,
+   "p99": 0.001597935,
+   "p99.9": 0.012429645,
+   "p99.99": 0.016008597
+  },
+  "rps": {
+   "mean": 2218.4752446162493,
+   "stddev": 709.7601210409716,
+   "max": 3211.6441369635077,
+   "min": 55.434686381319125,
+   "percentiles": {
+    "p10": 1305.09854146602,
+    "p25": 2246.5234793869818,
+    "p50": 2432.9077535652395,
+    "p75": 2549.290532444871,
+    "p90": 2765.3834826409743,
+    "p95": 2842.615737100229,
+    "p99": 2969.7971628517234,
+    "p99.9": 3125.0830100211965,
+    "p99.99": 3211.6441369635077
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 0.000118504,
+    "fastest": 0.000118504,
+    "slowest": 0.000118504
+   },
+   "DNSLookup": {
+    "average": 1.6691e-05,
+    "fastest": 1.6691e-05,
+    "slowest": 1.6691e-05
+   },
+   "firstByte": {
+    "average": 0.000446509571110987,
+    "fastest": 0.000278003,
+    "slowest": 0.01800311
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 130451
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 1
+  }
+ },
+ "memory": {
+  "samples": 61,
+  "anon_peak_bytes": 21069824,
+  "anon_mean_bytes": 19384823.606557377,
+  "usage_peak_bytes": 50806784,
+  "usage_mean_bytes": 48414451.40983607,
+  "cpu_seconds": 59.867009,
+  "throttled_periods": 590
+ },
+ "idle": {
+  "current": 60301312,
+  "anon": 28696576,
+  "inactive_file": 2539520,
+  "cpu_usec": 288252,
+  "nr_throttled": 0
+ }
+}

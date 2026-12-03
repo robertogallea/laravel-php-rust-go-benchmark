@@ -1,0 +1,273 @@
+{
+ "variant": "rust",
+ "tolerance_pct": 10,
+ "flagged_tolerance_pct": 20,
+ "cells": [
+  {
+   "workload": "calculate",
+   "profile": "cpu1",
+   "concurrency": 1,
+   "old_rps": 2858.9545930251975,
+   "new_rps": 2753.6599355810963,
+   "deviation_pct": -3.682977606604232,
+   "old_flagged": true,
+   "threshold_pct": 20,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "calculate",
+   "profile": "cpu1",
+   "concurrency": 10,
+   "old_rps": 3280.623113090385,
+   "new_rps": 3123.0919707911253,
+   "deviation_pct": -4.801866501234985,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "calculate",
+   "profile": "cpu1",
+   "concurrency": 50,
+   "old_rps": 3297.56158341062,
+   "new_rps": 3145.2901594593527,
+   "deviation_pct": -4.617697656271679,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "calculate",
+   "profile": "free",
+   "concurrency": 1,
+   "old_rps": 232.1617016255608,
+   "new_rps": 225.99433038983577,
+   "deviation_pct": -2.656498118570822,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "calculate",
+   "profile": "free",
+   "concurrency": 10,
+   "old_rps": 242.57784562006375,
+   "new_rps": 236.83209804722708,
+   "deviation_pct": -2.3686200848843897,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "calculate",
+   "profile": "free",
+   "concurrency": 50,
+   "old_rps": 246.35636698325206,
+   "new_rps": 240.52173445730654,
+   "deviation_pct": -2.3683709081252102,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "decode",
+   "profile": "cpu1",
+   "concurrency": 1,
+   "old_rps": 3314.130083216808,
+   "new_rps": 3231.649269410383,
+   "deviation_pct": -2.4887621105797475,
+   "old_flagged": true,
+   "threshold_pct": 20,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "decode",
+   "profile": "cpu1",
+   "concurrency": 10,
+   "old_rps": 3848.3408881344694,
+   "new_rps": 3715.5675251623343,
+   "deviation_pct": -3.4501455778388346,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "decode",
+   "profile": "cpu1",
+   "concurrency": 50,
+   "old_rps": 3783.4174880034357,
+   "new_rps": 3681.5752421273723,
+   "deviation_pct": -2.6918056545170472,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "decode",
+   "profile": "free",
+   "concurrency": 1,
+   "old_rps": 271.8266601292709,
+   "new_rps": 269.8079198446556,
+   "deviation_pct": -0.7426572079630744,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "decode",
+   "profile": "free",
+   "concurrency": 10,
+   "old_rps": 288.92533926036907,
+   "new_rps": 285.4561002284182,
+   "deviation_pct": -1.2007389316672208,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "decode",
+   "profile": "free",
+   "concurrency": 50,
+   "old_rps": 282.2330710583007,
+   "new_rps": 282.13792753438656,
+   "deviation_pct": -0.03371097637756714,
+   "old_flagged": true,
+   "threshold_pct": 20,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "home",
+   "profile": "cpu1",
+   "concurrency": 1,
+   "old_rps": 3830.64292483878,
+   "new_rps": 3873.5383427394704,
+   "deviation_pct": 1.1197968263381233,
+   "old_flagged": true,
+   "threshold_pct": 20,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "home",
+   "profile": "cpu1",
+   "concurrency": 10,
+   "old_rps": 4530.625111938338,
+   "new_rps": 4541.208285205803,
+   "deviation_pct": 0.2335918997044825,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "home",
+   "profile": "cpu1",
+   "concurrency": 50,
+   "old_rps": 4506.669645209785,
+   "new_rps": 4499.379903060666,
+   "deviation_pct": -0.16175452657967185,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "home",
+   "profile": "free",
+   "concurrency": 1,
+   "old_rps": 314.08984753251775,
+   "new_rps": 316.1587546831752,
+   "deviation_pct": 0.6586991483203638,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "home",
+   "profile": "free",
+   "concurrency": 10,
+   "old_rps": 336.2703732769895,
+   "new_rps": 346.63224532885533,
+   "deviation_pct": 3.08141093456682,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "home",
+   "profile": "free",
+   "concurrency": 50,
+   "old_rps": 342.2727695977089,
+   "new_rps": 342.9867212748023,
+   "deviation_pct": 0.20859143364882635,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "people",
+   "profile": "cpu1",
+   "concurrency": 1,
+   "old_rps": 3427.2480046020373,
+   "new_rps": 3496.7317702544483,
+   "deviation_pct": 2.027392402274642,
+   "old_flagged": true,
+   "threshold_pct": 20,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "people",
+   "profile": "cpu1",
+   "concurrency": 10,
+   "old_rps": 4234.478573009911,
+   "new_rps": 4101.885068578223,
+   "deviation_pct": -3.1312829229276176,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "people",
+   "profile": "cpu1",
+   "concurrency": 50,
+   "old_rps": 4050.683582734315,
+   "new_rps": 3955.337251254335,
+   "deviation_pct": -2.353833113166022,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "people",
+   "profile": "free",
+   "concurrency": 1,
+   "old_rps": 247.2746248362021,
+   "new_rps": 253.9109790226499,
+   "deviation_pct": 2.6837991123609326,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "people",
+   "profile": "free",
+   "concurrency": 10,
+   "old_rps": 255.8752539741036,
+   "new_rps": 269.59054526187793,
+   "deviation_pct": 5.360147601128486,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  },
+  {
+   "workload": "people",
+   "profile": "free",
+   "concurrency": 50,
+   "old_rps": 239.27467567768284,
+   "new_rps": 248.9328470622825,
+   "deviation_pct": 4.036436934767716,
+   "old_flagged": false,
+   "threshold_pct": 10,
+   "verdict": "PASS"
+  }
+ ],
+ "failed": 0,
+ "verdict": "PASS"
+}

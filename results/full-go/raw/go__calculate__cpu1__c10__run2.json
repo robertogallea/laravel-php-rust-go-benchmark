@@ -1,0 +1,178 @@
+{
+ "meta": {
+  "variant": "go",
+  "workload": "calculate",
+  "profile": "cpu1",
+  "concurrency": 10,
+  "run": 2,
+  "warmup_s": 30,
+  "measured_s": 60,
+  "timestamp": "2026-12-03T12:03:07.717571+00:00",
+  "sources": {
+   "php-showcase": {
+    "commit": "ba601b0af96c7372cce924b74d457bf2f547dcee",
+    "ref": "main"
+   },
+   "rust-showcase": {
+    "commit": "7f59eb9701d9197dd9d5339162edf2a4efb43506",
+    "ref": "deps/laravel-rust-0.1.4"
+   },
+   "go-showcase": {
+    "commit": "a46a903a2b6f8d1fef50bb1659804cd3bbc87c56",
+    "ref": "main"
+   }
+  },
+  "image": "bench/go:a46a903",
+  "cpuset": "6,8",
+  "oha_cpuset": "0,1,3",
+  "conditions": {
+   "nproc": 22,
+   "loadavg": [
+    2.81,
+    1.78,
+    1.68
+   ],
+   "containers": [
+    "bench-go bench/go:a46a903",
+    "nexus-compose-mcpo-1 nexus-mcpo",
+    "nexus-compose-neo4j-1 neo4j:5-community",
+    "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+    "nexus-compose-postgres-1 postgres:16-alpine"
+   ]
+  },
+  "protocol": "full",
+  "versions": {
+   "oha": "oha 1.17.0",
+   "docker": "Docker version 29.10.1, build c48360f"
+  }
+ },
+ "oha": {
+  "summary": {
+   "successRate": 1.0,
+   "total": 60.001442529,
+   "slowest": 0.090102384,
+   "fastest": 0.000319769,
+   "average": 0.0042501613996822835,
+   "requestsPerSec": 2350.3101601572494,
+   "totalData": 1524339720,
+   "sizePerRequest": 10810,
+   "sizePerSec": 25405051.2079481
+  },
+  "metrics": {
+   "success_rate": 1.0,
+   "requests_per_sec": 2350.3101601572494,
+   "latency_ms": {
+    "min": 0.32,
+    "mean": 4.25,
+    "p50": 1.432,
+    "p95": 12.973,
+    "p99": 57.259,
+    "max": 90.102
+   }
+  },
+  "responseTimeHistogram": {
+   "0.000319769": 1,
+   "0.009298030499999999": 132006,
+   "0.018276292": 2804,
+   "0.027254553499999997": 203,
+   "0.036232814999999995": 15,
+   "0.045211076499999996": 238,
+   "0.05418933799999999": 3275,
+   "0.06316759949999999": 2012,
+   "0.07214586099999999": 406,
+   "0.08112412249999999": 47,
+   "0.090102384": 5
+  },
+  "latencyPercentiles": {
+   "p10": 0.000606121,
+   "p25": 0.000898365,
+   "p50": 0.001432423,
+   "p75": 0.002494247,
+   "p90": 0.005180687,
+   "p95": 0.012973249,
+   "p99": 0.057258694,
+   "p99.9": 0.06848383,
+   "p99.99": 0.07601677
+  },
+  "firstByteHistogram": {
+   "0.00030713": 1,
+   "0.0092856803": 132131,
+   "0.0182642306": 2755,
+   "0.027242780900000003": 196,
+   "0.036221331200000005": 15,
+   "0.045199881500000004": 237,
+   "0.05417843180000001": 3256,
+   "0.06315698210000001": 1979,
+   "0.07213553240000001": 395,
+   "0.0811140827": 42,
+   "0.090092633": 5
+  },
+  "firstBytePercentiles": {
+   "p10": 0.000596727,
+   "p25": 0.000888579,
+   "p50": 0.001419723,
+   "p75": 0.00247297,
+   "p90": 0.005080646,
+   "p95": 0.012693758,
+   "p99": 0.057105848,
+   "p99.9": 0.068037929,
+   "p99.99": 0.07528286
+  },
+  "rps": {
+   "mean": 3747.0628804909943,
+   "stddev": 1730.395722256719,
+   "max": 9818.288034108573,
+   "min": 18.28915222829712,
+   "percentiles": {
+    "p10": 21.34895553117148,
+    "p25": 3367.0576466795237,
+    "p50": 4505.955070220566,
+    "p75": 4892.86112194732,
+    "p90": 5082.438744700774,
+    "p95": 5188.225177690405,
+    "p99": 5768.404334381226,
+    "p99.9": 7945.222458274918,
+    "p99.99": 9818.288034108573
+   }
+  },
+  "details": {
+   "DNSDialup": {
+    "average": 6.28188e-05,
+    "fastest": 4.1303e-05,
+    "slowest": 0.000133018
+   },
+   "DNSLookup": {
+    "average": 1.2949200000000001e-05,
+    "fastest": 7.938e-06,
+    "slowest": 2.5386e-05
+   },
+   "firstByte": {
+    "average": 0.004202470344765022,
+    "fastest": 0.00030713,
+    "slowest": 0.090092633
+   }
+  },
+  "statusCodeDistribution": {
+   "200": 141012
+  },
+  "errorDistribution": {
+   "aborted due to deadline": 10
+  }
+ },
+ "memory": {
+  "samples": 62,
+  "anon_peak_bytes": 29282304,
+  "anon_mean_bytes": 26603321.80645161,
+  "usage_peak_bytes": 31678464,
+  "usage_mean_bytes": 29029276.903225806,
+  "cpu_seconds": 59.970185,
+  "throttled_periods": 601
+ },
+ "idle": {
+  "current": 21417984,
+  "anon": 18116608,
+  "inactive_file": 20480,
+  "cpu_usec": 229933,
+  "nr_throttled": 0
+ }
+}
