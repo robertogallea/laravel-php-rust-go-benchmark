@@ -1,6 +1,6 @@
 # laravel-php-rust-go-benchmark
 
-The benchmark behind the post "Laravel for Rust and Go, first look: the same app, measured against PHP" on robertogallea.com. The post is not live yet, so this README does not link it.
+The benchmark behind the post "Laravel for Rust and Go, first look: the same app, measured against PHP" on robertogallea.com. The post is at [robertogallea.com/posts/development/laravel-for-rust-and-go-first-look](https://robertogallea.com/posts/development/laravel-for-rust-and-go-first-look).
 
 It measures one app built once per stack, three stacks in all, and compares five variants of it.
 
