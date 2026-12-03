@@ -1,13 +1,14 @@
 """The variants under test, declared as data.
 
 Each variant says which source it builds from (see sources.py), how to build
-it, which environment it runs with and where it listens. Later variants
-(tuned FPM, Octane) are new entries here.
+it, which environment it runs with and where it listens. Adding a variant is
+adding an entry here: the figures take their order (the order of VARIANTS) and
+labels from it.
 """
 
 from dataclasses import dataclass, field
 
-# A fixed throwaway key: the benchmark never touches real data. Both apps take
+# A fixed throwaway key: the benchmark never touches real data. Every app takes
 # the `base64:` form.
 BENCH_APP_KEY = "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 
@@ -27,6 +28,7 @@ class Variant:
     profile_env: dict = field(default_factory=dict)  # CPU profile -> extra env (e.g. worker counts)
     base_variant: str | None = None  # built on top of this variant's image (an overlay, see overlays/)
     overlay: str | None = None  # directory under overlays/ holding the Dockerfile
+    label: str | None = None  # name in figures and tables; defaults to the variant name
 
 
 _PHP_DEPLOYED_ENV = {
@@ -46,6 +48,7 @@ _PHP_DEPLOYED_ENV = {
 VARIANTS = {
     "rust": Variant(
         name="rust",
+        label="Rust",
         source="rust-showcase",
         port=10000,
         env={
@@ -60,6 +63,7 @@ VARIANTS = {
     # Mirrors render.yaml of the PHP showcase.
     "php-fpm-deployed": Variant(
         name="php-fpm-deployed",
+        label="PHP-FPM (as deployed)",
         source="php-showcase",
         port=10000,
         build_secrets={"composer_auth": "php-showcase"},
@@ -75,6 +79,7 @@ VARIANTS = {
     # and docs/variants.md for every setting.
     "php-fpm-tuned": Variant(
         name="php-fpm-tuned",
+        label="PHP-FPM (tuned)",
         source="php-showcase",
         port=10000,
         base_variant="php-fpm-deployed",
@@ -89,6 +94,7 @@ VARIANTS = {
     # Laravel Octane on FrankenPHP: same PHP 8.4 and revision, Octane added by overlays/php-octane.
     "php-octane-frankenphp": Variant(
         name="php-octane-frankenphp",
+        label="Octane (FrankenPHP)",
         source="php-showcase",
         port=10000,
         build_secrets={"composer_auth": "php-showcase"},

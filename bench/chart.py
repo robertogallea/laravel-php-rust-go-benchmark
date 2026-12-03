@@ -10,7 +10,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 from .results import median_stats, parse_oha  # noqa: E402
 
 # One colour per variant, kept stable across every figure.
-COLORS = {"rust": "#c2410c", "php-fpm-deployed": "#2563eb", "php-fpm-tuned": "#0891b2", "php-octane": "#7c3aed"}
+# Legacy latency chart (`bench chart`): the figures use the palette in figures.py.
+COLORS = {"rust": "#c2410c", "php-fpm-deployed": "#2563eb", "php-fpm-tuned": "#0891b2", "php-octane-frankenphp": "#7c3aed",
+          "go": "#be185d"}
 
 
 def cell_medians(records: list[dict], *, workload: str, profile: str, concurrency: int) -> dict:

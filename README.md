@@ -1,8 +1,8 @@
-# laravel-php-vs-rust-benchmark
+# laravel-php-rust-go-benchmark
 
 The benchmark behind the post [Laravel for Rust, first look: the same app, measured against PHP](https://robertogallea.com/posts/development/laravel-for-rust-first-look). The post is not live yet, so the link will not resolve until it is published.
 
-It measures one app built twice: the Laravel PHP showcase of [`laravel-codicefiscale`](https://github.com/robertogallea/laravel-codicefiscale-showcase) and its twin on [Laravel for Rust](https://github.com/laravel/rust-framework) (`laravel-rust` 0.1.4), [`laravel-codicefiscale-rs-showcase`](https://github.com/robertogallea/laravel-codicefiscale-rs-showcase).
+It measures one app built once per stack: the Laravel PHP showcase of [`laravel-codicefiscale`](https://github.com/robertogallea/laravel-codicefiscale-showcase) and its twin on [Laravel for Rust](https://github.com/laravel/rust-framework) (`laravel-rust` 0.1.4), [`laravel-codicefiscale-rs-showcase`](https://github.com/robertogallea/laravel-codicefiscale-rs-showcase). A Laravel Go showcase joins as a further variant, which is a new entry in `bench/variants.py` and `bench/sources.py`.
 Each variant is built into a container from a pinned commit of the showcase repos and measured with [oha](https://github.com/hatoo/oha).
 The harness is Python and never modifies the showcase repos.
 
@@ -38,7 +38,7 @@ The quick protocol records in `results/quick/raw/` and `docs/load-results-quick.
 - Linux with Docker and BuildKit.
 - [oha](https://github.com/hatoo/oha) 1.17.0 on `PATH`.
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/).
-- The two showcase repos cloned next to this one (or point `BENCH_SHOWCASES_DIR` at the directory that holds them): `laravel-codicefiscale-showcase` and `laravel-codicefiscale-rs-showcase`.
+- The showcase repos cloned next to this one (or point `BENCH_SHOWCASES_DIR` at the directory that holds them): `laravel-codicefiscale-showcase` and `laravel-codicefiscale-rs-showcase`.
 - The PHP image needs a Flux Pro licence. The PHP showcase depends on `livewire/flux-pro`, served from the private registry `composer.fluxui.dev`. `bench build` passes the showcase's own `auth.json` (composer `http-basic` credentials for that registry) to the build as the BuildKit secret `composer_auth`, read from its original path and never copied into this repo or the image layers.
 
 Without a Flux Pro licence the three PHP variants cannot be built and the Rust variant can still be built and run, so a reader can reproduce the Rust numbers and check the PHP numbers against the raw records in this repo, and cannot rebuild the PHP images.

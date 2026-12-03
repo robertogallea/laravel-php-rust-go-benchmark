@@ -16,7 +16,6 @@ RAW_DIR = ROOT / "results" / "raw"
 FIGURES_DIR = ROOT / "figures"
 STATIC_DIR = ROOT / "results" / "static"
 RENDER_DIR = ROOT / "results" / "render"
-RUST_APP_CRATE = "codice-fiscale-studio"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -204,8 +203,8 @@ def static_command(args, lock: Lock) -> int:
     else:
         def measure(v, _profile, rep):
             r = static.time_build(v, lock, subprocess_runner, clock=time.monotonic, rep=rep,
-                                  app_crate=RUST_APP_CRATE if get_variant(v).source == "rust-showcase" else None)
-            split = r.pop("rust_split")
+                                  app_marker=SOURCES[get_variant(v).source].app_build_marker)
+            split = r.pop("split")
             return {**r, "before_app_crate_s": split and split["before_app_crate_s"],
                     "app_crate_s": split and split["app_crate_s"]}
 

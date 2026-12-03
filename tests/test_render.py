@@ -226,3 +226,11 @@ def test_report_renders_cold_and_warm_tables_from_the_stored_json(tmp_path):
     assert "| rust | 1 | cold | 1020 | 5.000 | 5.100 |" in text
     assert "| php | 1 | warm | 1020 | 0.300 | 0.310 |" in text
     assert "| php | home | 1 | 0.500 | 0.500 | 0.500 | 10 |" in text
+
+
+def test_services_come_from_one_table_naming_url_label_and_local_variant():
+    from bench.render import RENDER_SERVICES, SERVICES, VARIANT_OF
+
+    assert list(SERVICES) == list(RENDER_SERVICES) == ["rust", "php"]
+    assert all(v.url == SERVICES[k] and v.variant == VARIANT_OF[k] for k, v in RENDER_SERVICES.items())
+    assert RENDER_SERVICES["php"].label == "PHP" and RENDER_SERVICES["php"].variant == "php-fpm-deployed"

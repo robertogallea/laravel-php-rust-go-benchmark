@@ -6,7 +6,7 @@ It works on any set of variants (`bench parity --variants rust php-fpm-deployed 
 
 ## Result
 
-Both apps return the same values on all four workloads.
+Every app returns the same values on all four workloads.
 Calculating Mario Rossi, born 1985-04-12 in Milano (F205), gives `RSSMRA85D12F205O` in both.
 Decoding `RSSMRA85D12F205O` gives Male, 1985-04-12, MILANO, and no omocodia variant, in both.
 `/people` lists the same three rows in the same order: Giulia Bianchi `BNCGLI90P63F839R`, Mario Rossi `RSSMRA85D12F205O`, Luca Verdi `VRDLCU78T01L219R`.
@@ -14,7 +14,7 @@ The birthplace dataset is the same release assets in both (19,894 municipalities
 
 ## What each workload sends
 
-`/`, decode and `/people` are the same plain GET in both apps.
+`/`, decode and `/people` are the same plain GET in every app.
 Calculate has no GET in either app, so the harness prepares one fixed request per container and oha replays it.
 In the Rust app calculate is a form POST to `/calculate` with a session cookie, a CSRF token and the htmx header, which is what the page's own form sends.
 In the PHP app calculate is a Livewire call: a JSON POST to `/livewire/update` with the session cookie, the CSRF token, the component snapshot taken from `/` and a `generate` call with the five field values.
@@ -50,7 +50,7 @@ Compressed with gzip the PHP page is 7.1 KB and the Rust page 4.0 KB, so on a re
 
 ## Differences that stay
 
-The two apps render different markup for the same content, so parity compares the values a visitor reads.
+The apps render different markup for the same content, so parity compares the values a visitor reads.
 Calculate returns a fragment on Rust and a JSON envelope on PHP.
 PHP reads the birthplace dataset from SQLite on each request and Rust holds it in memory.
 Those are properties of the stacks and belong to what the benchmark measures.

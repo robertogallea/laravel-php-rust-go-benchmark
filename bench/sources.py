@@ -1,4 +1,4 @@
-"""Pinned source revisions of the two showcase apps.
+"""Pinned source revisions of the showcase apps (PHP, Rust and, later, Go).
 
 The showcase repos are read-only inputs: sources are exported with
 `git archive` at a commit recorded in sources.lock.json, into build/, and
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def showcases_root(environ=os.environ) -> Path:
-    """Directory holding the two showcase clones: $BENCH_SHOWCASES_DIR, else the directory next to this repo."""
+    """Directory holding the showcase clones: $BENCH_SHOWCASES_DIR, else the directory next to this repo."""
     return Path(environ["BENCH_SHOWCASES_DIR"]) if environ.get("BENCH_SHOWCASES_DIR") else ROOT.parent
 
 
@@ -29,12 +29,16 @@ class Source:
     name: str
     repo: Path
     ref: str  # moving ref; the lock file pins it to a commit
+    # Regex for the first build-log line of the app's own build, after its dependencies: the build time is split
+    # there. None when the source has no such split.
+    app_build_marker: str | None = None
 
 
 SOURCES = {
     "php-showcase": Source("php-showcase", SHOWCASES / "laravel-codicefiscale-showcase", "main"),
     # laravel-rust 0.1.4, PR #32, not yet merged.
-    "rust-showcase": Source("rust-showcase", SHOWCASES / "laravel-codicefiscale-rs-showcase", "deps/laravel-rust-0.1.4"),
+    "rust-showcase": Source("rust-showcase", SHOWCASES / "laravel-codicefiscale-rs-showcase", "deps/laravel-rust-0.1.4",
+                            app_build_marker=r"Compiling codice-fiscale-studio v"),
 }
 
 # Build secrets, by source: the path of a file that stays where it is.

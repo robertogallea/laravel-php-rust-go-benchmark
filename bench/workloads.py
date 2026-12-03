@@ -1,7 +1,7 @@
 """Workloads, defined once with fixed inputs, shared by the parity check and load runs.
 
 A workload maps each variant to the request it sends. `/`, decode and `/people` are the same plain
-GET in both apps. Calculate has no GET: the Rust app takes a form POST (`/calculate`, CSRF, htmx) and the PHP
+GET in every app. Calculate has no GET: the Rust app takes a form POST (`/calculate`, CSRF, htmx) and the PHP
 app a Livewire component call (`/livewire/update`). Each is prepared once per container (fetch a session
 cookie, a CSRF token and, for Livewire, the component snapshot from `/`) into one fixed request that oha
 replays. The preparation is chosen by the variant's source, so every PHP variant shares it.
