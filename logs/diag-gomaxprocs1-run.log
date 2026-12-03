@@ -1,0 +1,82 @@
+15:59:00 0 of 24 runs already recorded, 24 to go
+15:59:00 [1/24] go-gomaxprocs1 calculate cpu1 c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__calculate__cpu1__c10__run1.json
+16:00:31 [2/24] go-gomaxprocs1 decode cpu1 c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__decode__cpu1__c10__run1.json
+16:02:03 [3/24] go-gomaxprocs1 home cpu1 c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__home__cpu1__c10__run1.json
+16:03:34 [4/24] go-gomaxprocs1 people cpu1 c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__people__cpu1__c10__run1.json
+16:05:06 [5/24] go-gomaxprocs1 calculate free c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__calculate__free__c10__run1.json
+16:06:39 [6/24] go-gomaxprocs1 decode free c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__decode__free__c10__run1.json
+16:08:11 [7/24] go-gomaxprocs1 home free c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__home__free__c10__run1.json
+16:09:44 [8/24] go-gomaxprocs1 people free c10 run1
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__people__free__c10__run1.json
+16:11:17 [9/24] go-gomaxprocs1 calculate cpu1 c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__calculate__cpu1__c10__run2.json
+16:12:48 [10/24] go-gomaxprocs1 decode cpu1 c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__decode__cpu1__c10__run2.json
+16:14:20 [11/24] go-gomaxprocs1 home cpu1 c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__home__cpu1__c10__run2.json
+16:15:51 [12/24] go-gomaxprocs1 people cpu1 c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__people__cpu1__c10__run2.json
+16:17:23 [13/24] go-gomaxprocs1 calculate free c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__calculate__free__c10__run2.json
+16:18:56 [14/24] go-gomaxprocs1 decode free c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__decode__free__c10__run2.json
+16:20:28 [15/24] go-gomaxprocs1 home free c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__home__free__c10__run2.json
+16:22:01 [16/24] go-gomaxprocs1 people free c10 run2
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__people__free__c10__run2.json
+16:23:33 [17/24] go-gomaxprocs1 calculate cpu1 c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__calculate__cpu1__c10__run3.json
+16:25:05 [18/24] go-gomaxprocs1 decode cpu1 c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__decode__cpu1__c10__run3.json
+16:26:36 [19/24] go-gomaxprocs1 home cpu1 c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__home__cpu1__c10__run3.json
+16:28:08 [20/24] go-gomaxprocs1 people cpu1 c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__people__cpu1__c10__run3.json
+16:29:39 [21/24] go-gomaxprocs1 calculate free c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__calculate__free__c10__run3.json
+16:31:13 [22/24] go-gomaxprocs1 decode free c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__decode__free__c10__run3.json
+16:32:45 [23/24] go-gomaxprocs1 home free c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__home__free__c10__run3.json
+16:34:18 [24/24] go-gomaxprocs1 people free c10 run3
+saved results/diag-gomaxprocs1/raw/go-gomaxprocs1__people__free__c10__run3.json
+16:35:50 0 of 16 runs already recorded, 16 to go
+16:35:50 [1/16] go calculate cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/go__calculate__cpu1__c10__run1.json
+16:37:22 [2/16] rust calculate cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/rust__calculate__cpu1__c10__run1.json
+16:38:54 [3/16] go decode cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/go__decode__cpu1__c10__run1.json
+16:40:25 [4/16] rust decode cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/rust__decode__cpu1__c10__run1.json
+16:41:57 [5/16] go home cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/go__home__cpu1__c10__run1.json
+16:43:28 [6/16] rust home cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/rust__home__cpu1__c10__run1.json
+16:45:00 [7/16] go people cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/go__people__cpu1__c10__run1.json
+16:46:31 [8/16] rust people cpu1 c10 run1
+saved results/diag-gomaxprocs1/counters/rust__people__cpu1__c10__run1.json
+16:48:03 [9/16] go calculate free c10 run1
+saved results/diag-gomaxprocs1/counters/go__calculate__free__c10__run1.json
+16:49:36 [10/16] rust calculate free c10 run1
+saved results/diag-gomaxprocs1/counters/rust__calculate__free__c10__run1.json
+16:51:09 [11/16] go decode free c10 run1
+saved results/diag-gomaxprocs1/counters/go__decode__free__c10__run1.json
+16:52:42 [12/16] rust decode free c10 run1
+saved results/diag-gomaxprocs1/counters/rust__decode__free__c10__run1.json
+16:54:15 [13/16] go home free c10 run1
+saved results/diag-gomaxprocs1/counters/go__home__free__c10__run1.json
+16:55:47 [14/16] rust home free c10 run1
+saved results/diag-gomaxprocs1/counters/rust__home__free__c10__run1.json
+16:57:20 [15/16] go people free c10 run1
+saved results/diag-gomaxprocs1/counters/go__people__free__c10__run1.json
+16:58:52 [16/16] rust people free c10 run1
+saved results/diag-gomaxprocs1/counters/rust__people__free__c10__run1.json

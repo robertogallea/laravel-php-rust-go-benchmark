@@ -9,7 +9,7 @@ from pathlib import Path
 from .protocol import PROFILES, PROTOCOL, Cell, Protocol, matrix
 from .runner import Harness, build_argv, subprocess_runner
 from .sources import BUILD_ROOT, LOCK_PATH, ROOT, SOURCES, Lock, export_argv, resolve_lock
-from .variants import VARIANTS
+from .variants import DIAGNOSTIC_VARIANTS, VARIANTS
 from .workloads import WORKLOADS, ready_workloads
 
 RAW_DIR = ROOT / "results" / "raw"
@@ -28,7 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("variants", nargs="*", metavar="VARIANT")
 
     r = sub.add_parser("run", help="run the cells of the matrix (defaults: the full protocol)")
-    r.add_argument("--variants", nargs="+", choices=list(VARIANTS))
+    r.add_argument("--variants", nargs="+", choices=[*VARIANTS, *DIAGNOSTIC_VARIANTS])
     r.add_argument("--workloads", nargs="+", choices=list(WORKLOADS))
     r.add_argument("--profiles", nargs="+", choices=list(PROFILES))
     r.add_argument("--concurrencies", nargs="+", type=int)

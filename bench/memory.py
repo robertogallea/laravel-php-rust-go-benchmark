@@ -16,7 +16,8 @@ def _stat_value(text: str, key: str) -> int:
 def parse_cgroup_sample(memory_current: str, memory_stat: str, cpu_stat: str) -> dict:
     return {"current": int(memory_current.strip()), "anon": _stat_value(memory_stat, "anon"),
             "inactive_file": _stat_value(memory_stat, "inactive_file"),
-            "cpu_usec": _stat_value(cpu_stat, "usage_usec"), "nr_throttled": _stat_value(cpu_stat, "nr_throttled")}
+            "cpu_usec": _stat_value(cpu_stat, "usage_usec"), "nr_throttled": _stat_value(cpu_stat, "nr_throttled"),
+            "nr_periods": _stat_value(cpu_stat, "nr_periods"), "throttled_usec": _stat_value(cpu_stat, "throttled_usec")}
 
 
 def cgroup_reader(container_id: str, root: str = "/sys/fs/cgroup/system.slice"):
@@ -32,14 +33,17 @@ def cgroup_reader(container_id: str, root: str = "/sys/fs/cgroup/system.slice"):
 
 def summarize_samples(samples: list[dict]) -> dict:
     """Peak and mean of anonymous memory and of what `docker stats` reports (current minus inactive file
-    cache), plus the CPU seconds and throttled periods between the first and last sample."""
+    cache), plus the CPU seconds and the CFS counters (periods elapsed, periods throttled, microseconds throttled)
+    between the first and last sample, that is over the measured window."""
     anon = [s["anon"] for s in samples]
     usage = [s["current"] - s["inactive_file"] for s in samples]
     return {"samples": len(samples),
             "anon_peak_bytes": max(anon), "anon_mean_bytes": statistics.mean(anon),
             "usage_peak_bytes": max(usage), "usage_mean_bytes": statistics.mean(usage),
             "cpu_seconds": (samples[-1]["cpu_usec"] - samples[0]["cpu_usec"]) / 1e6,
-            "throttled_periods": samples[-1]["nr_throttled"] - samples[0]["nr_throttled"]}
+            "throttled_periods": samples[-1]["nr_throttled"] - samples[0]["nr_throttled"],
+            "periods": samples[-1]["nr_periods"] - samples[0]["nr_periods"],
+            "throttled_usec": samples[-1]["throttled_usec"] - samples[0]["throttled_usec"]}
 
 
 class MemorySampler:

@@ -6,7 +6,7 @@ Rendering lives in figures.py; everything here is pure so it can be tested witho
 import statistics
 
 from .render import RENDER_SERVICES
-from .variants import VARIANTS
+from .variants import VARIANTS, get_variant
 
 MIB = 1024 * 1024
 WORKLOAD_ORDER = ["home", "calculate", "decode", "people"]
@@ -19,7 +19,7 @@ def variant_order() -> list[str]:
 
 
 def label(variant: str) -> str:
-    v = VARIANTS[variant]
+    v = get_variant(variant)
     return v.label or v.name
 
 

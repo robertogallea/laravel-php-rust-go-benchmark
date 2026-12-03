@@ -53,7 +53,7 @@ class Recorder:
 def _docker_run_for(profile, tmp_path):
     runner = Recorder()
     h = Harness(runner=runner, probe=lambda u: 200, sleep=lambda s: None, host_port=28000,
-                memory_reader=lambda name: (lambda: {"current": 1, "anon": 1, "inactive_file": 0, "cpu_usec": 0, "nr_throttled": 0}),
+                memory_reader=lambda name: (lambda: {"current": 1, "anon": 1, "inactive_file": 0, "cpu_usec": 0, "nr_throttled": 0, "nr_periods": 0, "throttled_usec": 0}),
                 sample_interval_s=0.005)
     run_cell(Cell("php-fpm-tuned", "home", profile, 10), 1,
              Protocol(warmup_s=1, measured_s=1, concurrencies=(10,), runs=1), h, LOCK, out_dir=tmp_path)
@@ -71,7 +71,7 @@ def test_each_cpu_profile_gets_its_own_fpm_sizing(tmp_path):
 def test_variants_without_profile_env_get_none(tmp_path):
     runner = Recorder()
     h = Harness(runner=runner, probe=lambda u: 200, sleep=lambda s: None, host_port=28000,
-                memory_reader=lambda name: (lambda: {"current": 1, "anon": 1, "inactive_file": 0, "cpu_usec": 0, "nr_throttled": 0}),
+                memory_reader=lambda name: (lambda: {"current": 1, "anon": 1, "inactive_file": 0, "cpu_usec": 0, "nr_throttled": 0, "nr_periods": 0, "throttled_usec": 0}),
                 sample_interval_s=0.005)
     run_cell(Cell("php-fpm-deployed", "home", "free", 10), 1,
              Protocol(warmup_s=1, measured_s=1, concurrencies=(10,), runs=1), h, LOCK, out_dir=tmp_path)

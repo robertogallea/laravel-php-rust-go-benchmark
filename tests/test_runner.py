@@ -22,8 +22,21 @@ FAST = Protocol(warmup_s=1, measured_s=2, concurrencies=(10,), runs=1)
 MIB = 1024 * 1024
 
 
+class CountingRead:
+    """A cgroup that gains 100 periods, 40 throttled periods and 8 ms of throttling per read."""
+
+    def __init__(self):
+        self.n = 0
+
+    def __call__(self):
+        self.n += 1
+        return {"current": 50 * MIB, "anon": 30 * MIB, "inactive_file": 10 * MIB, "cpu_usec": 5,
+                "nr_throttled": 40 * self.n, "nr_periods": 100 * self.n, "throttled_usec": 8_000 * self.n}
+
+
 def FAKE_READ():
-    return {"current": 50 * MIB, "anon": 30 * MIB, "inactive_file": 10 * MIB, "cpu_usec": 5, "nr_throttled": 0}
+    return {"current": 50 * MIB, "anon": 30 * MIB, "inactive_file": 10 * MIB, "cpu_usec": 5, "nr_throttled": 0,
+            "nr_periods": 0, "throttled_usec": 0}
 
 
 class FakeRunner:
@@ -368,3 +381,25 @@ def test_run_quick_takes_a_flag_and_defaults_to_its_own_directory():
     args = build_parser().parse_args(["run", "--quick"])
     assert args.quick is True
     assert str(args.out).endswith("results/raw")  # main() swaps in results/quick/raw for --quick
+
+
+def test_the_record_stores_the_cfs_throttling_delta_over_the_measured_window(tmp_path):
+    h = harness(FakeRunner())
+    read = CountingRead()
+    h.memory_reader = lambda name: read
+    run_cell(Cell("rust", "home", "cpu1", 10), 1, FAST, h, LOCK, out_dir=tmp_path)
+    mem = load_records(tmp_path)[0]["memory"]
+    # the idle reading before warm-up is not part of the window: the delta starts at the sampler's first read
+    assert mem["periods"] == 100 * (mem["samples"] - 1)
+    assert mem["throttled_periods"] == 40 * (mem["samples"] - 1)
+    assert mem["throttled_usec"] == 8_000 * (mem["samples"] - 1)
+
+
+def test_the_gomaxprocs1_diagnostic_runs_the_go_image_with_the_variable_set(tmp_path):
+    lock = Lock(commits={"go-showcase": "a46a903" + "0" * 33})
+    runner = FakeRunner()
+    run_cell(Cell("go-gomaxprocs1", "home", "cpu1", 10), 1, FAST, harness(runner), lock, out_dir=tmp_path)
+    docker_run = next(c for c in runner.calls if c[:3] == ["docker", "run", "-d"])
+    assert docker_run[-1] == "bench/go:a46a903"
+    assert "GOMAXPROCS=1" in docker_run and "--name" in docker_run and "bench-go-gomaxprocs1" in docker_run
+    assert load_records(tmp_path)[0]["meta"]["variant"] == "go-gomaxprocs1"

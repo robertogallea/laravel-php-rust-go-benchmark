@@ -5,9 +5,9 @@ from bench.memory import MemorySampler, parse_cgroup_sample, summarize_samples
 MIB = 1024 * 1024
 
 
-def sample(current, anon, inactive_file=0, cpu_usec=0, throttled=0):
+def sample(current, anon, inactive_file=0, cpu_usec=0, throttled=0, periods=0, throttled_usec=0):
     return {"current": current * MIB, "anon": anon * MIB, "inactive_file": inactive_file * MIB,
-            "cpu_usec": cpu_usec, "nr_throttled": throttled}
+            "cpu_usec": cpu_usec, "nr_throttled": throttled, "nr_periods": periods, "throttled_usec": throttled_usec}
 
 
 def test_summary_reports_peak_and_mean_of_anon_and_of_docker_stats_usage():
@@ -29,7 +29,22 @@ def test_summary_reports_cpu_time_and_throttling_consumed_during_the_window():
 def test_parse_cgroup_sample_reads_memory_current_memory_stat_and_cpu_stat():
     got = parse_cgroup_sample("1048576\n", "anon 2048\nfile 99\ninactive_file 512\n",
                               "usage_usec 77\nnr_throttled 3\nthrottled_usec 9\n")
-    assert got == {"current": 1048576, "anon": 2048, "inactive_file": 512, "cpu_usec": 77, "nr_throttled": 3}
+    assert got == {"current": 1048576, "anon": 2048, "inactive_file": 512, "cpu_usec": 77, "nr_throttled": 3,
+                   "nr_periods": 0, "throttled_usec": 9}
+
+
+def test_parse_cgroup_sample_reads_the_period_counter():
+    got = parse_cgroup_sample("1\n", "anon 1\n", "usage_usec 1\nnr_periods 201\nnr_throttled 47\nthrottled_usec 20000\n")
+    assert got["nr_periods"] == 201 and got["throttled_usec"] == 20000
+
+
+def test_summary_reports_the_cfs_counters_as_a_delta_over_the_window():
+    s = summarize_samples([sample(1, 1, throttled=7, periods=100, throttled_usec=5_000),
+                           sample(1, 1, throttled=9, periods=250, throttled_usec=9_000),
+                           sample(1, 1, throttled=54, periods=301, throttled_usec=25_000)])
+    assert s["periods"] == 201
+    assert s["throttled_periods"] == 47
+    assert s["throttled_usec"] == 20_000
 
 
 def test_sampler_collects_samples_while_running_and_one_more_at_stop():
