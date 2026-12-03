@@ -1,0 +1,120 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.14kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 0.6s
+
+#5 [internal] load metadata for docker.io/library/golang:1.27.1-bookworm
+#5 DONE 0.6s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 126B done
+#6 DONE 0.0s
+
+#7 [builder 1/7] FROM docker.io/library/golang:1.27.1-bookworm@sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66
+#7 DONE 0.0s
+
+#8 [dataset 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 490.22kB done
+#9 DONE 0.0s
+
+#10 [builder 2/7] WORKDIR /src
+#10 CACHED
+
+#11 [builder 3/7] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [builder 4/7] RUN go mod download
+#12 CACHED
+
+#13 [builder 5/7] COPY . .
+#13 DONE 0.0s
+
+#14 [builder 6/7] RUN scripts/build-css.sh     && test -s public/css/app.css
+#14 41.19 ≈ tailwindcss v4.1.18
+#14 41.19 
+#14 41.26 Done in 65ms
+#14 DONE 41.3s
+
+#15 [builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/codice-fiscale-studio .
+#15 DONE 22.3s
+
+#16 [dataset 3/6] WORKDIR /app
+#16 CACHED
+
+#17 [dataset 4/6] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+#17 CACHED
+
+#18 [dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#18 CACHED
+
+#19 [dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py
+#19 CACHED
+
+#20 [dataset 6/6] RUN unset OTEL_EXPORTER_OTLP_TRACES_ENDPOINT OTEL_EXPORTER_OTLP_ENDPOINT     && mkdir -p /app/storage/codicefiscale     && echo "dataset refresh: none"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 "https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c "import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill "$(cat /tmp/shim.pid)"     && test -s "/app/storage/codicefiscale/places.json"
+#20 0.146 dataset refresh: none
+#20 0.410 time=2026-12-03T10:08:56.723Z level=WARN msg="no birthplace dataset found, so every codice fiscale fails with `unknown_birth_place`; build the dataset with `codice-fiscale:update-places`" path=/app/storage/codicefiscale/places.json
+#20 0.413 Downloading ANPR comuni archive...
+#20 11.60 Downloading ISTAT suppressed-comuni report...
+#20 22.36 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=1&PageSize=200 HTTP/1.1" 200 -
+#20 22.37 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=2&PageSize=200 HTTP/1.1" 200 -
+#20 22.37 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=3&PageSize=200 HTTP/1.1" 200 -
+#20 22.37 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=4&PageSize=200 HTTP/1.1" 200 -
+#20 22.37 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=5&PageSize=200 HTTP/1.1" 200 -
+#20 22.37 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=6&PageSize=200 HTTP/1.1" 200 -
+#20 22.37 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=7&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=8&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=9&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=10&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=11&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=12&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=13&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 127.0.0.1 - - [03/Dec/2026 10:09:18] "POST /ISTAT_comuni_soppressi.json?PageNum=14&PageSize=200 HTTP/1.1" 200 -
+#20 22.38 Downloading MAECI stati-esteri table...
+#20 22.67 Downloading ISTAT historical foreign-countries report...
+#20 23.06 Wrote 19894 domestic and 285 foreign birthplaces to /app/storage/codicefiscale/places.json.
+#20 DONE 23.1s
+
+#21 [runtime 4/8] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+#21 CACHED
+
+#22 [runtime 3/8] WORKDIR /app
+#22 CACHED
+
+#23 [runtime 2/8] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app
+#23 CACHED
+
+#24 [runtime 5/8] COPY --from=builder --chown=app:app /src/public ./public
+#24 CACHED
+
+#25 [runtime 7/8] COPY docker/entrypoint.sh /usr/local/bin/entrypoint
+#25 CACHED
+
+#26 [runtime 6/8] COPY --from=dataset --chown=app:app /app/storage ./storage
+#26 CACHED
+
+#27 [runtime 8/8] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/app storage/framework storage/logs     && chown -R app:app storage
+#27 CACHED
+
+#28 exporting to image
+#28 exporting layers done
+#28 writing image sha256:2546d356e55984410175a40b1f1f1abcf0da4797bc3200fad05bc1707574f95c done
+#28 naming to docker.io/bench/go:e046754 done
+#28 DONE 0.0s
++ docker build -t bench/go:e046754 /home/roberto/code/laravel-php-vs-rust-benchmark/build/go-showcase
+
+real	1m28,891s
+user	0m0,274s
+sys	0m0,150s

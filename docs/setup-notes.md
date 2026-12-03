@@ -7,9 +7,9 @@
 | PHP showcase (Laravel 13, PHP 8.4 FPM + nginx) | `main` | `ba601b0af96c7372cce924b74d457bf2f547dcee` |
 | Rust showcase (`laravel-rust` 0.1.4, PR #32, unmerged) | `deps/laravel-rust-0.1.4` | `7f59eb9701d9197dd9d5339162edf2a4efb43506` |
 
-| Go showcase (Laravel Go, `go.laravel.com` v0.1.1, Go 1.27.1) | `ticket/03-calculate-decode` | `abd8cde5569cc7890b5405e2712d2f96ee2c3a15` |
+| Go showcase (Laravel Go, `go.laravel.com` v0.1.1, Go 1.27.1) | `main` | `e046754bea8af869aa9dbef9a8fded20fd1b2bf6` |
 
-The Go row is a provisional lock. The Go showcase's work is on the branch `ticket/03-calculate-decode`, not yet merged into its `main`; the final lock is re-run against its `main` after ticket 04 merges, and the same tree (`abd8cde`'s) is expected. `go.laravel.com` v0.1.1 is the latest release (`go list -m -versions go.laravel.com` on 2026-12-03 lists v0.1.0 and v0.1.1), so no version bump was needed before the lock. The Go toolchain in the build is `golang:1.27.1-bookworm` (the framework needs Go 1.27).
+The Go row is the final lock: the Go showcase's `main` after PR #1 (tickets 03 and 04) and PR #2 (which unsets the OTLP environment variables in the Dockerfile's dataset step, because buildx exports a `unix://` OTLP endpoint the framework rejects). `go.laravel.com` v0.1.1 is the latest release (`go list -m -versions go.laravel.com` on 2026-12-03 lists v0.1.0 and v0.1.1), so no version bump was needed before the lock. The PHP and Rust pins did not change. The Go toolchain in the build is `golang:1.27.1-bookworm` (the framework needs Go 1.27).
 
 All sources are exported with `git archive`; the showcase repos are untouched. The PHP image needs the BuildKit secret `composer_auth`; it is passed from the PHP repo's own `auth.json` by path and never copied here.
 
@@ -18,7 +18,7 @@ All sources are exported with `git archive`; the showcase repos are untouched. T
 `bench lock` and `bench prepare` read the showcase repos from `$BENCH_SHOWCASES_DIR`, or from the directory next to this repo when it is unset (`bench/sources.py`, `showcases_root`).
 The clones are named after their GitHub repos and sit side by side in that directory: `laravel-codicefiscale-showcase` (PHP, ref `main`, also holds `auth.json`) and `laravel-codicefiscale-rs-showcase` (Rust, ref `deps/laravel-rust-0.1.4`).
 The recorded runs used a directory holding exactly these two clones, with both pinned commits present in them.
-The Go showcase is the third clone there: `laravel-codicefiscale-go-showcase` (ref `ticket/03-calculate-decode` until it is merged to `main`). Its `origin` is the GitHub repo; while the branch is unpushed, a second remote `local` points at the author's working copy to fetch it from.
+The Go showcase is the third clone there: `laravel-codicefiscale-go-showcase` (ref `main`, a local branch tracking `origin/main`). Its `origin` is the GitHub repo.
 Check `echo $BENCH_SHOWCASES_DIR` before `bench lock`: with it unset and no clones next to this repo, `git rev-parse` fails with a path error.
 
 ## Birthplace dataset
