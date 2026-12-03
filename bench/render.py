@@ -145,6 +145,7 @@ class RenderService:
 RENDER_SERVICES = {
     "rust": RenderService("https://laravel-codicefiscale-rs-showcase.onrender.com", "Rust", "rust"),
     "php": RenderService("https://laravel-codicefiscale-showcase.onrender.com", "PHP", "php-fpm-deployed"),
+    "go": RenderService("https://laravel-codicefiscale-go-showcase.onrender.com", "Go", "go"),
 }
 SERVICES = {name: s.url for name, s in RENDER_SERVICES.items()}
 VARIANT_OF = {name: s.variant for name, s in RENDER_SERVICES.items()}

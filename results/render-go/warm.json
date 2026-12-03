@@ -1,0 +1,6767 @@
+{
+ "started_at": "2026-12-03T15:53:08Z",
+ "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+ "services": {
+  "rust": "https://laravel-codicefiscale-rs-showcase.onrender.com",
+  "php": "https://laravel-codicefiscale-showcase.onrender.com",
+  "go": "https://laravel-codicefiscale-go-showcase.onrender.com"
+ },
+ "cold_threshold_s": 2.0,
+ "note": "egress located only through the Cloudflare colo in cf-ray; times are curl's, cumulative per request",
+ "kind": "warm",
+ "n": 30,
+ "summary": {
+  "rust": {
+   "home": {
+    "total_s": {
+     "n": 30,
+     "median": 0.344723,
+     "p90": 0.413698,
+     "max": 0.554108
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.341048,
+     "p90": 0.409772,
+     "max": 0.54749
+    },
+    "size_min": 23993,
+    "size_max": 23993,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "calculate": {
+    "total_s": {
+     "n": 30,
+     "median": 0.355606,
+     "p90": 0.396512,
+     "max": 0.479255
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.35347,
+     "p90": 0.390518,
+     "max": 0.479006
+    },
+    "size_min": 10810,
+    "size_max": 10810,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "decode": {
+    "total_s": {
+     "n": 30,
+     "median": 0.355434,
+     "p90": 0.395745,
+     "max": 0.483097
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.349013,
+     "p90": 0.378931,
+     "max": 0.477999
+    },
+    "size_min": 32120,
+    "size_max": 32120,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "people": {
+    "total_s": {
+     "n": 30,
+     "median": 0.353094,
+     "p90": 0.380899,
+     "max": 0.412824
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.352071,
+     "p90": 0.37978,
+     "max": 0.412375
+    },
+    "size_min": 9283,
+    "size_max": 9283,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   }
+  },
+  "php": {
+   "home": {
+    "total_s": {
+     "n": 30,
+     "median": 0.456811,
+     "p90": 0.528963,
+     "max": 0.814104
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.445381,
+     "p90": 0.520047,
+     "max": 0.781677
+    },
+    "size_min": 51388,
+    "size_max": 51388,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "calculate": {
+    "total_s": {
+     "n": 30,
+     "median": 0.436322,
+     "p90": 0.483549,
+     "max": 0.549927
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.430902,
+     "p90": 0.477778,
+     "max": 0.548254
+    },
+    "size_min": 30374,
+    "size_max": 30374,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "decode": {
+    "total_s": {
+     "n": 30,
+     "median": 0.462697,
+     "p90": 0.730187,
+     "max": 1.100409
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.451477,
+     "p90": 0.608012,
+     "max": 0.895253
+    },
+    "size_min": 58678,
+    "size_max": 58678,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "people": {
+    "total_s": {
+     "n": 30,
+     "median": 0.434009,
+     "p90": 0.482317,
+     "max": 0.649685
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.425666,
+     "p90": 0.478858,
+     "max": 0.645113
+    },
+    "size_min": 18900,
+    "size_max": 18900,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   }
+  },
+  "go": {
+   "home": {
+    "total_s": {
+     "n": 30,
+     "median": 0.3523,
+     "p90": 0.392101,
+     "max": 0.471352
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.348571,
+     "p90": 0.382884,
+     "max": 0.469513
+    },
+    "size_min": 23987,
+    "size_max": 23987,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "calculate": {
+    "total_s": {
+     "n": 30,
+     "median": 0.354679,
+     "p90": 0.377158,
+     "max": 0.481171
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.353141,
+     "p90": 0.375652,
+     "max": 0.47644
+    },
+    "size_min": 10810,
+    "size_max": 10810,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "decode": {
+    "total_s": {
+     "n": 30,
+     "median": 0.354403,
+     "p90": 0.390646,
+     "max": 0.432593
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.349069,
+     "p90": 0.385178,
+     "max": 0.409324
+    },
+    "size_min": 32114,
+    "size_max": 32114,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   },
+   "people": {
+    "total_s": {
+     "n": 30,
+     "median": 0.346925,
+     "p90": 0.375787,
+     "max": 0.551531
+    },
+    "ttfb_s": {
+     "n": 30,
+     "median": 0.346035,
+     "p90": 0.374083,
+     "max": 0.551123
+    },
+    "size_min": 9279,
+    "size_max": 9279,
+    "statuses": [
+     200
+    ],
+    "colos": [
+     "FCO"
+    ]
+   }
+  }
+ },
+ "samples": [
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:14Z",
+    "status": 200,
+    "dns_s": 0.005322,
+    "connect_s": 0.037061,
+    "tls_s": 0.160731,
+    "ttfb_s": 0.409607,
+    "total_s": 0.413408,
+    "size": 23993,
+    "cf_ray": "a643be3beb08ea55-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:15Z",
+    "status": 200,
+    "dns_s": 0.005699,
+    "connect_s": 0.039574,
+    "tls_s": 0.257693,
+    "ttfb_s": 0.781677,
+    "total_s": 0.814104,
+    "size": 51388,
+    "cf_ray": "a643be3f2f8da32b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:15Z",
+    "status": 200,
+    "dns_s": 0.005641,
+    "connect_s": 0.037861,
+    "tls_s": 0.099337,
+    "ttfb_s": 0.349994,
+    "total_s": 0.355315,
+    "size": 23987,
+    "cf_ray": "a643be434b27ea49-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:16Z",
+    "status": 200,
+    "dns_s": 0.014535,
+    "connect_s": 0.049843,
+    "tls_s": 0.116881,
+    "ttfb_s": 0.365574,
+    "total_s": 0.366992,
+    "size": 10810,
+    "cf_ray": "a643be45abe0ea5a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:16Z",
+    "status": 200,
+    "dns_s": 0.006017,
+    "connect_s": 0.036814,
+    "tls_s": 0.102491,
+    "ttfb_s": 0.418872,
+    "total_s": 0.423487,
+    "size": 30374,
+    "cf_ray": "a643be47fe3e85a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:17Z",
+    "status": 200,
+    "dns_s": 0.007487,
+    "connect_s": 0.039556,
+    "tls_s": 0.127132,
+    "ttfb_s": 0.372417,
+    "total_s": 0.374879,
+    "size": 10810,
+    "cf_ray": "a643be4ac9094f34-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:17Z",
+    "status": 200,
+    "dns_s": 0.004879,
+    "connect_s": 0.041646,
+    "tls_s": 0.107842,
+    "ttfb_s": 0.356074,
+    "total_s": 0.360601,
+    "size": 32120,
+    "cf_ray": "a643be4d2d34ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:17Z",
+    "status": 200,
+    "dns_s": 0.005472,
+    "connect_s": 0.045703,
+    "tls_s": 0.110013,
+    "ttfb_s": 0.602744,
+    "total_s": 0.61451,
+    "size": 58678,
+    "cf_ray": "a643be4f7ff3ea66-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:18Z",
+    "status": 200,
+    "dns_s": 0.004449,
+    "connect_s": 0.03508,
+    "tls_s": 0.089758,
+    "ttfb_s": 0.336149,
+    "total_s": 0.342668,
+    "size": 32114,
+    "cf_ray": "a643be53384d752d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:18Z",
+    "status": 200,
+    "dns_s": 0.008066,
+    "connect_s": 0.047159,
+    "tls_s": 0.107611,
+    "ttfb_s": 0.379278,
+    "total_s": 0.380453,
+    "size": 9283,
+    "cf_ray": "a643be558f1dea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:19Z",
+    "status": 200,
+    "dns_s": 0.005969,
+    "connect_s": 0.044039,
+    "tls_s": 0.10968,
+    "ttfb_s": 0.645113,
+    "total_s": 0.649685,
+    "size": 18900,
+    "cf_ray": "a643be57f9e4ea54-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 1,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:19Z",
+    "status": 200,
+    "dns_s": 0.007791,
+    "connect_s": 0.044474,
+    "tls_s": 0.109514,
+    "ttfb_s": 0.363503,
+    "total_s": 0.367769,
+    "size": 9279,
+    "cf_ray": "a643be5c1c9be889-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:20Z",
+    "status": 200,
+    "dns_s": 0.005134,
+    "connect_s": 0.036622,
+    "tls_s": 0.098427,
+    "ttfb_s": 0.321036,
+    "total_s": 0.321246,
+    "size": 23993,
+    "cf_ray": "a643be5e59deea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:20Z",
+    "status": 200,
+    "dns_s": 0.007455,
+    "connect_s": 0.045044,
+    "tls_s": 0.114397,
+    "ttfb_s": 0.476611,
+    "total_s": 0.485902,
+    "size": 51388,
+    "cf_ray": "a643be608e83ea3f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:21Z",
+    "status": 200,
+    "dns_s": 0.004529,
+    "connect_s": 0.03785,
+    "tls_s": 0.108042,
+    "ttfb_s": 0.359036,
+    "total_s": 0.362239,
+    "size": 23987,
+    "cf_ray": "a643be639c81ea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:21Z",
+    "status": 200,
+    "dns_s": 0.006176,
+    "connect_s": 0.038165,
+    "tls_s": 0.096881,
+    "ttfb_s": 0.322336,
+    "total_s": 0.324856,
+    "size": 10810,
+    "cf_ray": "a643be65dc5dea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:21Z",
+    "status": 200,
+    "dns_s": 0.004541,
+    "connect_s": 0.03598,
+    "tls_s": 0.093098,
+    "ttfb_s": 0.474796,
+    "total_s": 0.47921,
+    "size": 30374,
+    "cf_ray": "a643be67ebfeea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:22Z",
+    "status": 200,
+    "dns_s": 0.005239,
+    "connect_s": 0.042109,
+    "tls_s": 0.10512,
+    "ttfb_s": 0.353087,
+    "total_s": 0.353616,
+    "size": 10810,
+    "cf_ray": "a643be6b1ecbea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:22Z",
+    "status": 200,
+    "dns_s": 0.004993,
+    "connect_s": 0.035872,
+    "tls_s": 0.098093,
+    "ttfb_s": 0.340117,
+    "total_s": 0.344159,
+    "size": 32120,
+    "cf_ray": "a643be6d4d2b1e43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:22Z",
+    "status": 200,
+    "dns_s": 0.006367,
+    "connect_s": 0.037281,
+    "tls_s": 0.102914,
+    "ttfb_s": 0.364231,
+    "total_s": 0.369504,
+    "size": 58678,
+    "cf_ray": "a643be6f8f2aea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:23Z",
+    "status": 200,
+    "dns_s": 0.004754,
+    "connect_s": 0.03677,
+    "tls_s": 0.09501,
+    "ttfb_s": 0.364759,
+    "total_s": 0.368228,
+    "size": 32114,
+    "cf_ray": "a643be71de68ea3b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:23Z",
+    "status": 200,
+    "dns_s": 0.007109,
+    "connect_s": 0.038133,
+    "tls_s": 0.127217,
+    "ttfb_s": 0.367796,
+    "total_s": 0.370308,
+    "size": 9283,
+    "cf_ray": "a643be746bb4ea5a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:24Z",
+    "status": 200,
+    "dns_s": 0.005355,
+    "connect_s": 0.042287,
+    "tls_s": 0.109,
+    "ttfb_s": 0.448961,
+    "total_s": 0.452456,
+    "size": 18900,
+    "cf_ray": "a643be76ad81ea63-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 2,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:24Z",
+    "status": 200,
+    "dns_s": 0.004019,
+    "connect_s": 0.034774,
+    "tls_s": 0.093501,
+    "ttfb_s": 0.344974,
+    "total_s": 0.345785,
+    "size": 9279,
+    "cf_ray": "a643be797896d499-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:24Z",
+    "status": 200,
+    "dns_s": 0.005511,
+    "connect_s": 0.037755,
+    "tls_s": 0.102424,
+    "ttfb_s": 0.353231,
+    "total_s": 0.356699,
+    "size": 23993,
+    "cf_ray": "a643be7bba5029c8-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:25Z",
+    "status": 200,
+    "dns_s": 0.003882,
+    "connect_s": 0.046168,
+    "tls_s": 0.111723,
+    "ttfb_s": 0.534108,
+    "total_s": 0.544495,
+    "size": 51388,
+    "cf_ray": "a643be7e2b80ea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:25Z",
+    "status": 200,
+    "dns_s": 0.005266,
+    "connect_s": 0.038472,
+    "tls_s": 0.099346,
+    "ttfb_s": 0.334731,
+    "total_s": 0.338506,
+    "size": 23987,
+    "cf_ray": "a643be817b94ea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:26Z",
+    "status": 200,
+    "dns_s": 0.00911,
+    "connect_s": 0.047714,
+    "tls_s": 0.120507,
+    "ttfb_s": 0.35004,
+    "total_s": 0.350189,
+    "size": 10810,
+    "cf_ray": "a643be83da79ea4c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:26Z",
+    "status": 200,
+    "dns_s": 0.007811,
+    "connect_s": 0.04072,
+    "tls_s": 0.105391,
+    "ttfb_s": 0.474852,
+    "total_s": 0.483361,
+    "size": 30374,
+    "cf_ray": "a643be860d7a29c8-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:27Z",
+    "status": 200,
+    "dns_s": 0.005639,
+    "connect_s": 0.04467,
+    "tls_s": 0.11497,
+    "ttfb_s": 0.350216,
+    "total_s": 0.351149,
+    "size": 10810,
+    "cf_ray": "a643be89196c8f05-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:27Z",
+    "status": 200,
+    "dns_s": 0.005023,
+    "connect_s": 0.048696,
+    "tls_s": 0.217947,
+    "ttfb_s": 0.477999,
+    "total_s": 0.483097,
+    "size": 32120,
+    "cf_ray": "a643be8bf8d0ea67-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:27Z",
+    "status": 200,
+    "dns_s": 0.006123,
+    "connect_s": 0.040477,
+    "tls_s": 0.122337,
+    "ttfb_s": 0.528181,
+    "total_s": 0.540007,
+    "size": 58678,
+    "cf_ray": "a643be8e790aea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:28Z",
+    "status": 200,
+    "dns_s": 0.008756,
+    "connect_s": 0.042135,
+    "tls_s": 0.102833,
+    "ttfb_s": 0.344681,
+    "total_s": 0.35092,
+    "size": 32114,
+    "cf_ray": "a643be91cde5fc3e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:28Z",
+    "status": 200,
+    "dns_s": 0.006131,
+    "connect_s": 0.050755,
+    "tls_s": 0.130513,
+    "ttfb_s": 0.384294,
+    "total_s": 0.384914,
+    "size": 9283,
+    "cf_ray": "a643be943ff6ea67-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:29Z",
+    "status": 200,
+    "dns_s": 0.011049,
+    "connect_s": 0.044559,
+    "tls_s": 0.113686,
+    "ttfb_s": 0.424558,
+    "total_s": 0.439572,
+    "size": 18900,
+    "cf_ray": "a643be968cd6b5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 3,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:29Z",
+    "status": 200,
+    "dns_s": 0.008281,
+    "connect_s": 0.042298,
+    "tls_s": 0.100606,
+    "ttfb_s": 0.341865,
+    "total_s": 0.34277,
+    "size": 9279,
+    "cf_ray": "a643be994fd0ea72-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:30Z",
+    "status": 200,
+    "dns_s": 0.011503,
+    "connect_s": 0.048913,
+    "tls_s": 0.122909,
+    "ttfb_s": 0.378985,
+    "total_s": 0.38559,
+    "size": 23993,
+    "cf_ray": "a643be9baca4ea5e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:30Z",
+    "status": 200,
+    "dns_s": 0.0078,
+    "connect_s": 0.03963,
+    "tls_s": 0.097031,
+    "ttfb_s": 0.438692,
+    "total_s": 0.451813,
+    "size": 51388,
+    "cf_ray": "a643be9dedc4ea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:30Z",
+    "status": 200,
+    "dns_s": 0.01052,
+    "connect_s": 0.046209,
+    "tls_s": 0.105088,
+    "ttfb_s": 0.368972,
+    "total_s": 0.370474,
+    "size": 23987,
+    "cf_ray": "a643bea0fbd4bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:31Z",
+    "status": 200,
+    "dns_s": 0.00706,
+    "connect_s": 0.043406,
+    "tls_s": 0.131596,
+    "ttfb_s": 0.372527,
+    "total_s": 0.377178,
+    "size": 10810,
+    "cf_ray": "a643bea35f18ea5c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:31Z",
+    "status": 200,
+    "dns_s": 0.007469,
+    "connect_s": 0.042693,
+    "tls_s": 0.120204,
+    "ttfb_s": 0.408467,
+    "total_s": 0.412576,
+    "size": 30374,
+    "cf_ray": "a643bea5ba9fea43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:32Z",
+    "status": 200,
+    "dns_s": 0.004557,
+    "connect_s": 0.061037,
+    "tls_s": 0.131766,
+    "ttfb_s": 0.386608,
+    "total_s": 0.388368,
+    "size": 10810,
+    "cf_ray": "a643bea879b0f373-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:32Z",
+    "status": 200,
+    "dns_s": 0.008931,
+    "connect_s": 0.053011,
+    "tls_s": 0.123463,
+    "ttfb_s": 0.358435,
+    "total_s": 0.36525,
+    "size": 32120,
+    "cf_ray": "a643beaaeac4ea54-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:32Z",
+    "status": 200,
+    "dns_s": 0.007942,
+    "connect_s": 0.043332,
+    "tls_s": 0.108876,
+    "ttfb_s": 0.491758,
+    "total_s": 0.507927,
+    "size": 58678,
+    "cf_ray": "a643bead2ba2bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:33Z",
+    "status": 200,
+    "dns_s": 0.007836,
+    "connect_s": 0.043461,
+    "tls_s": 0.132887,
+    "ttfb_s": 0.364871,
+    "total_s": 0.38227,
+    "size": 32114,
+    "cf_ray": "a643beb088d7ea72-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:33Z",
+    "status": 200,
+    "dns_s": 0.007118,
+    "connect_s": 0.038059,
+    "tls_s": 0.116367,
+    "ttfb_s": 0.354729,
+    "total_s": 0.355689,
+    "size": 9283,
+    "cf_ray": "a643beb2df1cea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:34Z",
+    "status": 200,
+    "dns_s": 0.013144,
+    "connect_s": 0.067717,
+    "tls_s": 0.148119,
+    "ttfb_s": 0.440211,
+    "total_s": 0.441668,
+    "size": 18900,
+    "cf_ray": "a643beb56ba9ea49-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 4,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:34Z",
+    "status": 200,
+    "dns_s": 0.019509,
+    "connect_s": 0.059038,
+    "tls_s": 0.125712,
+    "ttfb_s": 0.551123,
+    "total_s": 0.551531,
+    "size": 9279,
+    "cf_ray": "a643beb80929ea4d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:35Z",
+    "status": 200,
+    "dns_s": 0.009715,
+    "connect_s": 0.080167,
+    "tls_s": 0.159442,
+    "ttfb_s": 0.411258,
+    "total_s": 0.416305,
+    "size": 23993,
+    "cf_ray": "a643bebbcdc6ea43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:35Z",
+    "status": 200,
+    "dns_s": 0.006855,
+    "connect_s": 0.043947,
+    "tls_s": 0.108326,
+    "ttfb_s": 0.401665,
+    "total_s": 0.408167,
+    "size": 51388,
+    "cf_ray": "a643bebe1b6fea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:35Z",
+    "status": 200,
+    "dns_s": 0.00498,
+    "connect_s": 0.042443,
+    "tls_s": 0.111216,
+    "ttfb_s": 0.347148,
+    "total_s": 0.35142,
+    "size": 23987,
+    "cf_ray": "a643bec0cd14ea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:36Z",
+    "status": 200,
+    "dns_s": 0.005781,
+    "connect_s": 0.043313,
+    "tls_s": 0.10887,
+    "ttfb_s": 0.355423,
+    "total_s": 0.356917,
+    "size": 10810,
+    "cf_ray": "a643bec2fd72e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:36Z",
+    "status": 200,
+    "dns_s": 0.00721,
+    "connect_s": 0.045163,
+    "tls_s": 0.113168,
+    "ttfb_s": 0.457866,
+    "total_s": 0.462676,
+    "size": 30374,
+    "cf_ray": "a643bec53fc3ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:37Z",
+    "status": 200,
+    "dns_s": 0.005256,
+    "connect_s": 0.042811,
+    "tls_s": 0.118991,
+    "ttfb_s": 0.352796,
+    "total_s": 0.3548,
+    "size": 10810,
+    "cf_ray": "a643bec84cceea5f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:37Z",
+    "status": 200,
+    "dns_s": 0.004855,
+    "connect_s": 0.035449,
+    "tls_s": 0.097663,
+    "ttfb_s": 0.44254,
+    "total_s": 0.447776,
+    "size": 32120,
+    "cf_ray": "a643beca5fccea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:37Z",
+    "status": 200,
+    "dns_s": 0.005474,
+    "connect_s": 0.059002,
+    "tls_s": 0.209279,
+    "ttfb_s": 0.655421,
+    "total_s": 0.671567,
+    "size": 58678,
+    "cf_ray": "a643bece0c8aea3f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:38Z",
+    "status": 200,
+    "dns_s": 0.01236,
+    "connect_s": 0.062261,
+    "tls_s": 0.141389,
+    "ttfb_s": 0.400386,
+    "total_s": 0.432593,
+    "size": 32114,
+    "cf_ray": "a643bed1cc8cea4e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:39Z",
+    "status": 200,
+    "dns_s": 0.084558,
+    "connect_s": 0.119535,
+    "tls_s": 0.194286,
+    "ttfb_s": 0.412375,
+    "total_s": 0.412824,
+    "size": 9283,
+    "cf_ray": "a643bed4edf2ea67-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:39Z",
+    "status": 200,
+    "dns_s": 0.006164,
+    "connect_s": 0.042547,
+    "tls_s": 0.146981,
+    "ttfb_s": 0.416469,
+    "total_s": 0.418631,
+    "size": 18900,
+    "cf_ray": "a643bed739ddea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 5,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:39Z",
+    "status": 200,
+    "dns_s": 0.011312,
+    "connect_s": 0.044431,
+    "tls_s": 0.109524,
+    "ttfb_s": 0.351286,
+    "total_s": 0.351366,
+    "size": 9279,
+    "cf_ray": "a643bed9a84aea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:40Z",
+    "status": 200,
+    "dns_s": 0.003897,
+    "connect_s": 0.034025,
+    "tls_s": 0.121577,
+    "ttfb_s": 0.364392,
+    "total_s": 0.364612,
+    "size": 23993,
+    "cf_ray": "a643bedbf9dfea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:40Z",
+    "status": 200,
+    "dns_s": 0.005419,
+    "connect_s": 0.048477,
+    "tls_s": 0.113842,
+    "ttfb_s": 0.457405,
+    "total_s": 0.461808,
+    "size": 51388,
+    "cf_ray": "a643bede4f3eea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:41Z",
+    "status": 200,
+    "dns_s": 0.008115,
+    "connect_s": 0.081724,
+    "tls_s": 0.157296,
+    "ttfb_s": 0.399556,
+    "total_s": 0.402434,
+    "size": 23987,
+    "cf_ray": "a643bee18bceea65-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:41Z",
+    "status": 200,
+    "dns_s": 0.005665,
+    "connect_s": 0.06419,
+    "tls_s": 0.130875,
+    "ttfb_s": 0.368878,
+    "total_s": 0.37292,
+    "size": 10810,
+    "cf_ray": "a643bee3fd5bea59-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:41Z",
+    "status": 200,
+    "dns_s": 0.007269,
+    "connect_s": 0.040331,
+    "tls_s": 0.101948,
+    "ttfb_s": 0.391626,
+    "total_s": 0.40116,
+    "size": 30374,
+    "cf_ray": "a643bee61d29e889-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:42Z",
+    "status": 200,
+    "dns_s": 0.010693,
+    "connect_s": 0.048915,
+    "tls_s": 0.115333,
+    "ttfb_s": 0.357992,
+    "total_s": 0.358854,
+    "size": 10810,
+    "cf_ray": "a643bee8cfb3ea40-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:42Z",
+    "status": 200,
+    "dns_s": 0.005511,
+    "connect_s": 0.038183,
+    "tls_s": 0.115683,
+    "ttfb_s": 0.366566,
+    "total_s": 0.371312,
+    "size": 32120,
+    "cf_ray": "a643beeb1e74ea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:43Z",
+    "status": 200,
+    "dns_s": 0.027915,
+    "connect_s": 0.059856,
+    "tls_s": 0.132104,
+    "ttfb_s": 0.734228,
+    "total_s": 0.746373,
+    "size": 58678,
+    "cf_ray": "a643beed8801b5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:43Z",
+    "status": 200,
+    "dns_s": 0.013511,
+    "connect_s": 0.092885,
+    "tls_s": 0.155084,
+    "ttfb_s": 0.373757,
+    "total_s": 0.388858,
+    "size": 32114,
+    "cf_ray": "a643bef26a6fea3f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:44Z",
+    "status": 200,
+    "dns_s": 0.005863,
+    "connect_s": 0.042986,
+    "tls_s": 0.115191,
+    "ttfb_s": 0.360359,
+    "total_s": 0.361516,
+    "size": 9283,
+    "cf_ray": "a643bef4cab5ea3f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:44Z",
+    "status": 200,
+    "dns_s": 0.010394,
+    "connect_s": 0.047546,
+    "tls_s": 0.113952,
+    "ttfb_s": 0.393356,
+    "total_s": 0.397487,
+    "size": 18900,
+    "cf_ray": "a643bef6fbbaea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 6,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:45Z",
+    "status": 200,
+    "dns_s": 0.007554,
+    "connect_s": 0.052346,
+    "tls_s": 0.122377,
+    "ttfb_s": 0.352302,
+    "total_s": 0.354155,
+    "size": 9279,
+    "cf_ray": "a643bef99b70ea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:45Z",
+    "status": 200,
+    "dns_s": 0.012742,
+    "connect_s": 0.05375,
+    "tls_s": 0.13985,
+    "ttfb_s": 0.369179,
+    "total_s": 0.372462,
+    "size": 23993,
+    "cf_ray": "a643befbf942e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:45Z",
+    "status": 200,
+    "dns_s": 0.012562,
+    "connect_s": 0.044635,
+    "tls_s": 0.1062,
+    "ttfb_s": 0.452071,
+    "total_s": 0.462031,
+    "size": 51388,
+    "cf_ray": "a643befe296b752d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:46Z",
+    "status": 200,
+    "dns_s": 0.00548,
+    "connect_s": 0.038149,
+    "tls_s": 0.097546,
+    "ttfb_s": 0.337275,
+    "total_s": 0.350727,
+    "size": 23987,
+    "cf_ray": "a643bf01083bea4d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:46Z",
+    "status": 200,
+    "dns_s": 0.006704,
+    "connect_s": 0.047057,
+    "tls_s": 0.139166,
+    "ttfb_s": 0.364134,
+    "total_s": 0.364311,
+    "size": 10810,
+    "cf_ray": "a643bf039ed5b5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:47Z",
+    "status": 200,
+    "dns_s": 0.007414,
+    "connect_s": 0.045275,
+    "tls_s": 0.112564,
+    "ttfb_s": 0.548254,
+    "total_s": 0.549927,
+    "size": 30374,
+    "cf_ray": "a643bf05bb16ea50-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:47Z",
+    "status": 200,
+    "dns_s": 0.016398,
+    "connect_s": 0.048291,
+    "tls_s": 0.121,
+    "ttfb_s": 0.372945,
+    "total_s": 0.373536,
+    "size": 10810,
+    "cf_ray": "a643bf094972ea59-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:47Z",
+    "status": 200,
+    "dns_s": 0.007074,
+    "connect_s": 0.054263,
+    "tls_s": 0.11942,
+    "ttfb_s": 0.349411,
+    "total_s": 0.355744,
+    "size": 32120,
+    "cf_ray": "a643bf0baa48ea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:48Z",
+    "status": 200,
+    "dns_s": 0.006363,
+    "connect_s": 0.037351,
+    "tls_s": 0.12045,
+    "ttfb_s": 0.438006,
+    "total_s": 0.45342,
+    "size": 58678,
+    "cf_ray": "a643bf0de9f8ea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:48Z",
+    "status": 200,
+    "dns_s": 0.006836,
+    "connect_s": 0.045382,
+    "tls_s": 0.124048,
+    "ttfb_s": 0.36711,
+    "total_s": 0.369693,
+    "size": 32114,
+    "cf_ray": "a643bf10e8fcea5c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:49Z",
+    "status": 200,
+    "dns_s": 0.005886,
+    "connect_s": 0.039153,
+    "tls_s": 0.120268,
+    "ttfb_s": 0.336336,
+    "total_s": 0.337774,
+    "size": 9283,
+    "cf_ray": "a643bf132edfea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:49Z",
+    "status": 200,
+    "dns_s": 0.010332,
+    "connect_s": 0.052677,
+    "tls_s": 0.12986,
+    "ttfb_s": 0.444907,
+    "total_s": 0.446082,
+    "size": 18900,
+    "cf_ray": "a643bf156c3fa325-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 7,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:49Z",
+    "status": 200,
+    "dns_s": 0.006234,
+    "connect_s": 0.044716,
+    "tls_s": 0.131464,
+    "ttfb_s": 0.354083,
+    "total_s": 0.354876,
+    "size": 9279,
+    "cf_ray": "a643bf184f1fea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:50Z",
+    "status": 200,
+    "dns_s": 0.007361,
+    "connect_s": 0.044713,
+    "tls_s": 0.129713,
+    "ttfb_s": 0.371855,
+    "total_s": 0.377288,
+    "size": 23993,
+    "cf_ray": "a643bf1a9cb5ea69-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:50Z",
+    "status": 200,
+    "dns_s": 0.013111,
+    "connect_s": 0.049389,
+    "tls_s": 0.111567,
+    "ttfb_s": 0.431582,
+    "total_s": 0.441372,
+    "size": 51388,
+    "cf_ray": "a643bf1ce909ea5a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:51Z",
+    "status": 200,
+    "dns_s": 0.00891,
+    "connect_s": 0.041289,
+    "tls_s": 0.111698,
+    "ttfb_s": 0.365599,
+    "total_s": 0.369753,
+    "size": 23987,
+    "cf_ray": "a643bf1fae957677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:51Z",
+    "status": 200,
+    "dns_s": 0.007231,
+    "connect_s": 0.044702,
+    "tls_s": 0.117819,
+    "ttfb_s": 0.364725,
+    "total_s": 0.365371,
+    "size": 10810,
+    "cf_ray": "a643bf221927ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:51Z",
+    "status": 200,
+    "dns_s": 0.004849,
+    "connect_s": 0.037462,
+    "tls_s": 0.095949,
+    "ttfb_s": 0.43559,
+    "total_s": 0.442856,
+    "size": 30374,
+    "cf_ray": "a643bf244ed1ea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:52Z",
+    "status": 200,
+    "dns_s": 0.006124,
+    "connect_s": 0.038047,
+    "tls_s": 0.104694,
+    "ttfb_s": 0.339562,
+    "total_s": 0.340125,
+    "size": 10810,
+    "cf_ray": "a643bf272d0fbb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:52Z",
+    "status": 200,
+    "dns_s": 0.009199,
+    "connect_s": 0.046775,
+    "tls_s": 0.139401,
+    "ttfb_s": 0.377228,
+    "total_s": 0.395216,
+    "size": 32120,
+    "cf_ray": "a643bf299e55ea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:53Z",
+    "status": 200,
+    "dns_s": 0.012583,
+    "connect_s": 0.063859,
+    "tls_s": 0.126628,
+    "ttfb_s": 0.434911,
+    "total_s": 0.445791,
+    "size": 58678,
+    "cf_ray": "a643bf2c0c32ea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:53Z",
+    "status": 200,
+    "dns_s": 0.011492,
+    "connect_s": 0.04701,
+    "tls_s": 0.115346,
+    "ttfb_s": 0.365903,
+    "total_s": 0.368177,
+    "size": 32114,
+    "cf_ray": "a643bf2ec8bfbb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:53Z",
+    "status": 200,
+    "dns_s": 0.004662,
+    "connect_s": 0.038841,
+    "tls_s": 0.099914,
+    "ttfb_s": 0.319912,
+    "total_s": 0.328332,
+    "size": 9283,
+    "cf_ray": "a643bf310ae8ea6d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:54Z",
+    "status": 200,
+    "dns_s": 0.008713,
+    "connect_s": 0.051685,
+    "tls_s": 0.127812,
+    "ttfb_s": 0.469645,
+    "total_s": 0.479587,
+    "size": 18900,
+    "cf_ray": "a643bf336ecfbb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 8,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:54Z",
+    "status": 200,
+    "dns_s": 0.013884,
+    "connect_s": 0.046576,
+    "tls_s": 0.106051,
+    "ttfb_s": 0.338237,
+    "total_s": 0.338316,
+    "size": 9279,
+    "cf_ray": "a643bf365bcf6130-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:55Z",
+    "status": 200,
+    "dns_s": 0.010327,
+    "connect_s": 0.042403,
+    "tls_s": 0.1072,
+    "ttfb_s": 0.342057,
+    "total_s": 0.344662,
+    "size": 23993,
+    "cf_ray": "a643bf386bb1ea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:55Z",
+    "status": 200,
+    "dns_s": 0.005359,
+    "connect_s": 0.040727,
+    "tls_s": 0.12391,
+    "ttfb_s": 0.560117,
+    "total_s": 0.574198,
+    "size": 51388,
+    "cf_ray": "a643bf3acb92e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:53:56Z",
+    "status": 200,
+    "dns_s": 0.01265,
+    "connect_s": 0.052724,
+    "tls_s": 0.117888,
+    "ttfb_s": 0.353022,
+    "total_s": 0.356804,
+    "size": 23987,
+    "cf_ray": "a643bf3e6d50ea72-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:56Z",
+    "status": 200,
+    "dns_s": 0.023254,
+    "connect_s": 0.056501,
+    "tls_s": 0.121591,
+    "ttfb_s": 0.360271,
+    "total_s": 0.363271,
+    "size": 10810,
+    "cf_ray": "a643bf40bd88ea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:53:56Z",
+    "status": 200,
+    "dns_s": 0.012228,
+    "connect_s": 0.051849,
+    "tls_s": 0.120383,
+    "ttfb_s": 0.444852,
+    "total_s": 0.449879,
+    "size": 30374,
+    "cf_ray": "a643bf430c27ea62-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:53:57Z",
+    "status": 200,
+    "dns_s": 0.004716,
+    "connect_s": 0.054631,
+    "tls_s": 0.127518,
+    "ttfb_s": 0.359807,
+    "total_s": 0.360216,
+    "size": 10810,
+    "cf_ray": "a643bf45f852ea5d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:57Z",
+    "status": 200,
+    "dns_s": 0.006147,
+    "connect_s": 0.042003,
+    "tls_s": 0.107366,
+    "ttfb_s": 0.358285,
+    "total_s": 0.362944,
+    "size": 32120,
+    "cf_ray": "a643bf481978ea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:58Z",
+    "status": 200,
+    "dns_s": 0.007953,
+    "connect_s": 0.052327,
+    "tls_s": 0.140401,
+    "ttfb_s": 0.4499,
+    "total_s": 0.458711,
+    "size": 58678,
+    "cf_ray": "a643bf4aa9ab9468-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:53:58Z",
+    "status": 200,
+    "dns_s": 0.009157,
+    "connect_s": 0.055739,
+    "tls_s": 0.126781,
+    "ttfb_s": 0.378466,
+    "total_s": 0.385365,
+    "size": 32114,
+    "cf_ray": "a643bf4d8913a325-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:58Z",
+    "status": 200,
+    "dns_s": 0.015307,
+    "connect_s": 0.057384,
+    "tls_s": 0.140795,
+    "ttfb_s": 0.377234,
+    "total_s": 0.377338,
+    "size": 9283,
+    "cf_ray": "a643bf501b98ea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:59Z",
+    "status": 200,
+    "dns_s": 0.008791,
+    "connect_s": 0.048406,
+    "tls_s": 0.113392,
+    "ttfb_s": 0.399915,
+    "total_s": 0.408811,
+    "size": 18900,
+    "cf_ray": "a643bf525d0fea66-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 9,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:53:59Z",
+    "status": 200,
+    "dns_s": 0.011034,
+    "connect_s": 0.049028,
+    "tls_s": 0.1165,
+    "ttfb_s": 0.399752,
+    "total_s": 0.401162,
+    "size": 9279,
+    "cf_ray": "a643bf54fdcfea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:00Z",
+    "status": 200,
+    "dns_s": 0.006257,
+    "connect_s": 0.037824,
+    "tls_s": 0.100646,
+    "ttfb_s": 0.322874,
+    "total_s": 0.329539,
+    "size": 23993,
+    "cf_ray": "a643bf576a127677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:00Z",
+    "status": 200,
+    "dns_s": 0.008881,
+    "connect_s": 0.053647,
+    "tls_s": 0.12211,
+    "ttfb_s": 0.414069,
+    "total_s": 0.425781,
+    "size": 51388,
+    "cf_ray": "a643bf59a958ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:00Z",
+    "status": 200,
+    "dns_s": 0.006875,
+    "connect_s": 0.038682,
+    "tls_s": 0.101599,
+    "ttfb_s": 0.35721,
+    "total_s": 0.358845,
+    "size": 23987,
+    "cf_ray": "a643bf5c4df59616-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:01Z",
+    "status": 200,
+    "dns_s": 0.008274,
+    "connect_s": 0.045886,
+    "tls_s": 0.11446,
+    "ttfb_s": 0.371671,
+    "total_s": 0.374663,
+    "size": 10810,
+    "cf_ray": "a643bf5ece73ea5e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:01Z",
+    "status": 200,
+    "dns_s": 0.012141,
+    "connect_s": 0.045307,
+    "tls_s": 0.127699,
+    "ttfb_s": 0.513303,
+    "total_s": 0.523278,
+    "size": 30374,
+    "cf_ray": "a643bf612ae2fc3e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:02Z",
+    "status": 200,
+    "dns_s": 0.00712,
+    "connect_s": 0.041142,
+    "tls_s": 0.113531,
+    "ttfb_s": 0.329842,
+    "total_s": 0.333473,
+    "size": 10810,
+    "cf_ray": "a643bf646b50ea3b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:02Z",
+    "status": 200,
+    "dns_s": 0.006297,
+    "connect_s": 0.03793,
+    "tls_s": 0.099553,
+    "ttfb_s": 0.317594,
+    "total_s": 0.320994,
+    "size": 32120,
+    "cf_ray": "a643bf667d22ea72-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:02Z",
+    "status": 200,
+    "dns_s": 0.006966,
+    "connect_s": 0.046958,
+    "tls_s": 0.155689,
+    "ttfb_s": 0.432806,
+    "total_s": 0.447605,
+    "size": 58678,
+    "cf_ray": "a643bf68eb32ea5c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:03Z",
+    "status": 200,
+    "dns_s": 0.00604,
+    "connect_s": 0.043422,
+    "tls_s": 0.107889,
+    "ttfb_s": 0.32709,
+    "total_s": 0.332245,
+    "size": 32114,
+    "cf_ray": "a643bf6b6f6eea46-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:03Z",
+    "status": 200,
+    "dns_s": 0.006856,
+    "connect_s": 0.043968,
+    "tls_s": 0.137079,
+    "ttfb_s": 0.367054,
+    "total_s": 0.368185,
+    "size": 9283,
+    "cf_ray": "a643bf6dcf8d1e43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:04Z",
+    "status": 200,
+    "dns_s": 0.006454,
+    "connect_s": 0.038291,
+    "tls_s": 0.11688,
+    "ttfb_s": 0.449593,
+    "total_s": 0.451726,
+    "size": 18900,
+    "cf_ray": "a643bf6ff86b6130-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 10,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:04Z",
+    "status": 200,
+    "dns_s": 0.00638,
+    "connect_s": 0.050388,
+    "tls_s": 0.119246,
+    "ttfb_s": 0.371231,
+    "total_s": 0.372968,
+    "size": 9279,
+    "cf_ray": "a643bf72dec0ea3b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:04Z",
+    "status": 200,
+    "dns_s": 0.00678,
+    "connect_s": 0.041541,
+    "tls_s": 0.106515,
+    "ttfb_s": 0.337433,
+    "total_s": 0.340232,
+    "size": 23993,
+    "cf_ray": "a643bf752fbbea67-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:05Z",
+    "status": 200,
+    "dns_s": 0.006025,
+    "connect_s": 0.03857,
+    "tls_s": 0.120152,
+    "ttfb_s": 0.45772,
+    "total_s": 0.46599,
+    "size": 51388,
+    "cf_ray": "a643bf77785aea3b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:05Z",
+    "status": 200,
+    "dns_s": 0.007226,
+    "connect_s": 0.039657,
+    "tls_s": 0.115089,
+    "ttfb_s": 0.341726,
+    "total_s": 0.345355,
+    "size": 23987,
+    "cf_ray": "a643bf7a6b18ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:06Z",
+    "status": 200,
+    "dns_s": 0.005762,
+    "connect_s": 0.042479,
+    "tls_s": 0.110647,
+    "ttfb_s": 0.351031,
+    "total_s": 0.352865,
+    "size": 10810,
+    "cf_ray": "a643bf7c9e88d499-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:06Z",
+    "status": 200,
+    "dns_s": 0.007638,
+    "connect_s": 0.039235,
+    "tls_s": 0.110061,
+    "ttfb_s": 0.465945,
+    "total_s": 0.469016,
+    "size": 30374,
+    "cf_ray": "a643bf7edb5cea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:06Z",
+    "status": 200,
+    "dns_s": 0.009202,
+    "connect_s": 0.041119,
+    "tls_s": 0.105499,
+    "ttfb_s": 0.34209,
+    "total_s": 0.345658,
+    "size": 10810,
+    "cf_ray": "a643bf81cc51ea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:07Z",
+    "status": 200,
+    "dns_s": 0.015166,
+    "connect_s": 0.058445,
+    "tls_s": 0.122443,
+    "ttfb_s": 0.349075,
+    "total_s": 0.355755,
+    "size": 32120,
+    "cf_ray": "a643bf842d58ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:07Z",
+    "status": 200,
+    "dns_s": 0.011295,
+    "connect_s": 0.054081,
+    "tls_s": 0.111069,
+    "ttfb_s": 0.895253,
+    "total_s": 1.100409,
+    "size": 58678,
+    "cf_ray": "a643bf865e4185a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:08Z",
+    "status": 200,
+    "dns_s": 0.006506,
+    "connect_s": 0.038204,
+    "tls_s": 0.105367,
+    "ttfb_s": 0.339172,
+    "total_s": 0.341796,
+    "size": 32114,
+    "cf_ray": "a643bf8d396aea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:09Z",
+    "status": 200,
+    "dns_s": 0.006095,
+    "connect_s": 0.043419,
+    "tls_s": 0.114493,
+    "ttfb_s": 0.362546,
+    "total_s": 0.363345,
+    "size": 9283,
+    "cf_ray": "a643bf8f8f589616-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:09Z",
+    "status": 200,
+    "dns_s": 0.012654,
+    "connect_s": 0.044054,
+    "tls_s": 0.173265,
+    "ttfb_s": 0.42571,
+    "total_s": 0.427641,
+    "size": 18900,
+    "cf_ray": "a643bf923f7fea51-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 11,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:09Z",
+    "status": 200,
+    "dns_s": 0.008164,
+    "connect_s": 0.046785,
+    "tls_s": 0.11652,
+    "ttfb_s": 0.34392,
+    "total_s": 0.34412,
+    "size": 9279,
+    "cf_ray": "a643bf949c73ea40-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:10Z",
+    "status": 200,
+    "dns_s": 0.008551,
+    "connect_s": 0.049749,
+    "tls_s": 0.123627,
+    "ttfb_s": 0.354692,
+    "total_s": 0.359681,
+    "size": 23993,
+    "cf_ray": "a643bf96e9b76130-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:10Z",
+    "status": 200,
+    "dns_s": 0.008197,
+    "connect_s": 0.039842,
+    "tls_s": 0.150277,
+    "ttfb_s": 0.484339,
+    "total_s": 0.491212,
+    "size": 51388,
+    "cf_ray": "a643bf99593cea61-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:11Z",
+    "status": 200,
+    "dns_s": 0.007067,
+    "connect_s": 0.047217,
+    "tls_s": 0.120963,
+    "ttfb_s": 0.352339,
+    "total_s": 0.35318,
+    "size": 23987,
+    "cf_ray": "a643bf9c4906ea5d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:11Z",
+    "status": 200,
+    "dns_s": 0.010122,
+    "connect_s": 0.04585,
+    "tls_s": 0.114177,
+    "ttfb_s": 0.351517,
+    "total_s": 0.354296,
+    "size": 10810,
+    "cf_ray": "a643bf9e8d6fe1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:11Z",
+    "status": 200,
+    "dns_s": 0.006017,
+    "connect_s": 0.038819,
+    "tls_s": 0.099449,
+    "ttfb_s": 0.443408,
+    "total_s": 0.448858,
+    "size": 30374,
+    "cf_ray": "a643bfa0bfd9ea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:12Z",
+    "status": 200,
+    "dns_s": 0.007453,
+    "connect_s": 0.047644,
+    "tls_s": 0.116054,
+    "ttfb_s": 0.354478,
+    "total_s": 0.354757,
+    "size": 10810,
+    "cf_ray": "a643bfa3b943ea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:12Z",
+    "status": 200,
+    "dns_s": 0.00783,
+    "connect_s": 0.048178,
+    "tls_s": 0.118506,
+    "ttfb_s": 0.348952,
+    "total_s": 0.354659,
+    "size": 32120,
+    "cf_ray": "a643bfa60d59ea6d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:13Z",
+    "status": 200,
+    "dns_s": 0.005679,
+    "connect_s": 0.039098,
+    "tls_s": 0.127511,
+    "ttfb_s": 0.550734,
+    "total_s": 0.559629,
+    "size": 58678,
+    "cf_ray": "a643bfa8495dea62-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:13Z",
+    "status": 200,
+    "dns_s": 0.010623,
+    "connect_s": 0.049754,
+    "tls_s": 0.120827,
+    "ttfb_s": 0.344469,
+    "total_s": 0.3513,
+    "size": 32114,
+    "cf_ray": "a643bfabde01ea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:13Z",
+    "status": 200,
+    "dns_s": 0.004916,
+    "connect_s": 0.037587,
+    "tls_s": 0.098854,
+    "ttfb_s": 0.330102,
+    "total_s": 0.335558,
+    "size": 9283,
+    "cf_ray": "a643bfadfe33a32b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:14Z",
+    "status": 200,
+    "dns_s": 0.009082,
+    "connect_s": 0.040414,
+    "tls_s": 0.101252,
+    "ttfb_s": 0.355029,
+    "total_s": 0.359457,
+    "size": 18900,
+    "cf_ray": "a643bfb01c9dea3c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 12,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:14Z",
+    "status": 200,
+    "dns_s": 0.006952,
+    "connect_s": 0.043121,
+    "tls_s": 0.105878,
+    "ttfb_s": 0.338875,
+    "total_s": 0.342071,
+    "size": 9279,
+    "cf_ray": "a643bfb27c3eea41-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:15Z",
+    "status": 200,
+    "dns_s": 0.004651,
+    "connect_s": 0.03518,
+    "tls_s": 0.100852,
+    "ttfb_s": 0.337375,
+    "total_s": 0.341142,
+    "size": 23993,
+    "cf_ray": "a643bfb4ade2ea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:15Z",
+    "status": 200,
+    "dns_s": 0.004821,
+    "connect_s": 0.036209,
+    "tls_s": 0.103923,
+    "ttfb_s": 0.391814,
+    "total_s": 0.399246,
+    "size": 51388,
+    "cf_ray": "a643bfb6dd12ea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:15Z",
+    "status": 200,
+    "dns_s": 0.00607,
+    "connect_s": 0.039103,
+    "tls_s": 0.102761,
+    "ttfb_s": 0.326683,
+    "total_s": 0.329888,
+    "size": 23987,
+    "cf_ray": "a643bfb96d4729c8-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:16Z",
+    "status": 200,
+    "dns_s": 0.005878,
+    "connect_s": 0.037511,
+    "tls_s": 0.096306,
+    "ttfb_s": 0.357061,
+    "total_s": 0.357165,
+    "size": 10810,
+    "cf_ray": "a643bfbb7e92a325-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:16Z",
+    "status": 200,
+    "dns_s": 0.014813,
+    "connect_s": 0.045722,
+    "tls_s": 0.102601,
+    "ttfb_s": 0.477538,
+    "total_s": 0.482776,
+    "size": 30374,
+    "cf_ray": "a643bfbdd947e889-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:16Z",
+    "status": 200,
+    "dns_s": 0.006356,
+    "connect_s": 0.038328,
+    "tls_s": 0.103556,
+    "ttfb_s": 0.47644,
+    "total_s": 0.481171,
+    "size": 10810,
+    "cf_ray": "a643bfc0ea968f05-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:17Z",
+    "status": 200,
+    "dns_s": 0.005041,
+    "connect_s": 0.043596,
+    "tls_s": 0.116544,
+    "ttfb_s": 0.354415,
+    "total_s": 0.359866,
+    "size": 32120,
+    "cf_ray": "a643bfc41cabea5c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:17Z",
+    "status": 200,
+    "dns_s": 0.007595,
+    "connect_s": 0.044331,
+    "tls_s": 0.127134,
+    "ttfb_s": 0.431963,
+    "total_s": 0.442977,
+    "size": 58678,
+    "cf_ray": "a643bfc678cf85a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:18Z",
+    "status": 200,
+    "dns_s": 0.005024,
+    "connect_s": 0.040788,
+    "tls_s": 0.099911,
+    "ttfb_s": 0.321314,
+    "total_s": 0.32459,
+    "size": 32114,
+    "cf_ray": "a643bfc91de3bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:18Z",
+    "status": 200,
+    "dns_s": 0.006103,
+    "connect_s": 0.038669,
+    "tls_s": 0.100768,
+    "ttfb_s": 0.317422,
+    "total_s": 0.318807,
+    "size": 9283,
+    "cf_ray": "a643bfcb38bcea63-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:18Z",
+    "status": 200,
+    "dns_s": 0.009029,
+    "connect_s": 0.047995,
+    "tls_s": 0.113841,
+    "ttfb_s": 0.400596,
+    "total_s": 0.40614,
+    "size": 18900,
+    "cf_ray": "a643bfcd6e47ea55-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 13,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:19Z",
+    "status": 200,
+    "dns_s": 0.005732,
+    "connect_s": 0.038319,
+    "tls_s": 0.126566,
+    "ttfb_s": 0.345983,
+    "total_s": 0.347093,
+    "size": 9279,
+    "cf_ray": "a643bfd00aa5ea3c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:19Z",
+    "status": 200,
+    "dns_s": 0.015827,
+    "connect_s": 0.048136,
+    "tls_s": 0.107516,
+    "ttfb_s": 0.332533,
+    "total_s": 0.337489,
+    "size": 23993,
+    "cf_ray": "a643bfd22c93ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:20Z",
+    "status": 200,
+    "dns_s": 0.011615,
+    "connect_s": 0.046982,
+    "tls_s": 0.116663,
+    "ttfb_s": 0.378773,
+    "total_s": 0.388931,
+    "size": 51388,
+    "cf_ray": "a643bfd45eb4ea61-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:20Z",
+    "status": 200,
+    "dns_s": 0.006303,
+    "connect_s": 0.046195,
+    "tls_s": 0.111604,
+    "ttfb_s": 0.338444,
+    "total_s": 0.34216,
+    "size": 23987,
+    "cf_ray": "a643bfd6df72ea41-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:20Z",
+    "status": 200,
+    "dns_s": 0.006904,
+    "connect_s": 0.038631,
+    "tls_s": 0.098378,
+    "ttfb_s": 0.32413,
+    "total_s": 0.326122,
+    "size": 10810,
+    "cf_ray": "a643bfd8fd948f05-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:21Z",
+    "status": 200,
+    "dns_s": 0.006018,
+    "connect_s": 0.037955,
+    "tls_s": 0.095892,
+    "ttfb_s": 0.388629,
+    "total_s": 0.395601,
+    "size": 30374,
+    "cf_ray": "a643bfdb0839ea54-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:21Z",
+    "status": 200,
+    "dns_s": 0.00647,
+    "connect_s": 0.046207,
+    "tls_s": 0.115407,
+    "ttfb_s": 0.353195,
+    "total_s": 0.354601,
+    "size": 10810,
+    "cf_ray": "a643bfddba6cbb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:21Z",
+    "status": 200,
+    "dns_s": 0.005913,
+    "connect_s": 0.037867,
+    "tls_s": 0.116928,
+    "ttfb_s": 0.353059,
+    "total_s": 0.35831,
+    "size": 32120,
+    "cf_ray": "a643bfdffd38ea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:22Z",
+    "status": 200,
+    "dns_s": 0.006256,
+    "connect_s": 0.038672,
+    "tls_s": 0.097934,
+    "ttfb_s": 0.433813,
+    "total_s": 0.448383,
+    "size": 58678,
+    "cf_ray": "a643bfe22e9fea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:22Z",
+    "status": 200,
+    "dns_s": 0.005233,
+    "connect_s": 0.043841,
+    "tls_s": 0.135024,
+    "ttfb_s": 0.368706,
+    "total_s": 0.372207,
+    "size": 32114,
+    "cf_ray": "a643bfe54806a321-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:23Z",
+    "status": 200,
+    "dns_s": 0.00854,
+    "connect_s": 0.041454,
+    "tls_s": 0.112952,
+    "ttfb_s": 0.349466,
+    "total_s": 0.350499,
+    "size": 9283,
+    "cf_ray": "a643bfe788afea4e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:23Z",
+    "status": 200,
+    "dns_s": 0.011869,
+    "connect_s": 0.045644,
+    "tls_s": 0.106929,
+    "ttfb_s": 0.351255,
+    "total_s": 0.355545,
+    "size": 18900,
+    "cf_ray": "a643bfe9b875ea66-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 14,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:23Z",
+    "status": 200,
+    "dns_s": 0.006543,
+    "connect_s": 0.038748,
+    "tls_s": 0.100045,
+    "ttfb_s": 0.352777,
+    "total_s": 0.354253,
+    "size": 9279,
+    "cf_ray": "a643bfebfa35bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:24Z",
+    "status": 200,
+    "dns_s": 0.006596,
+    "connect_s": 0.042877,
+    "tls_s": 0.104965,
+    "ttfb_s": 0.326025,
+    "total_s": 0.330246,
+    "size": 23993,
+    "cf_ray": "a643bfee4dfbea49-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:24Z",
+    "status": 200,
+    "dns_s": 0.005786,
+    "connect_s": 0.043959,
+    "tls_s": 0.114213,
+    "ttfb_s": 0.38137,
+    "total_s": 0.389296,
+    "size": 51388,
+    "cf_ray": "a643bff07ea6ea5c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:24Z",
+    "status": 200,
+    "dns_s": 0.008112,
+    "connect_s": 0.04298,
+    "tls_s": 0.110626,
+    "ttfb_s": 0.327327,
+    "total_s": 0.329306,
+    "size": 23987,
+    "cf_ray": "a643bff2f803ea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:25Z",
+    "status": 200,
+    "dns_s": 0.006539,
+    "connect_s": 0.038191,
+    "tls_s": 0.106549,
+    "ttfb_s": 0.340181,
+    "total_s": 0.341311,
+    "size": 10810,
+    "cf_ray": "a643bff5096de889-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:25Z",
+    "status": 200,
+    "dns_s": 0.006272,
+    "connect_s": 0.03863,
+    "tls_s": 0.095184,
+    "ttfb_s": 0.479933,
+    "total_s": 0.485244,
+    "size": 30374,
+    "cf_ray": "a643bff72df1ea54-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:26Z",
+    "status": 200,
+    "dns_s": 0.004938,
+    "connect_s": 0.039627,
+    "tls_s": 0.10295,
+    "ttfb_s": 0.349873,
+    "total_s": 0.351445,
+    "size": 10810,
+    "cf_ray": "a643bffa4efaea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:26Z",
+    "status": 200,
+    "dns_s": 0.005629,
+    "connect_s": 0.045456,
+    "tls_s": 0.116914,
+    "ttfb_s": 0.345232,
+    "total_s": 0.350643,
+    "size": 32120,
+    "cf_ray": "a643bffcaf49ea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:26Z",
+    "status": 200,
+    "dns_s": 0.008611,
+    "connect_s": 0.041531,
+    "tls_s": 0.100745,
+    "ttfb_s": 0.377514,
+    "total_s": 0.385691,
+    "size": 58678,
+    "cf_ray": "a643bffecdfcea5f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:27Z",
+    "status": 200,
+    "dns_s": 0.006912,
+    "connect_s": 0.039703,
+    "tls_s": 0.099187,
+    "ttfb_s": 0.320415,
+    "total_s": 0.326414,
+    "size": 32114,
+    "cf_ray": "a643c001488fea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:27Z",
+    "status": 200,
+    "dns_s": 0.00601,
+    "connect_s": 0.038811,
+    "tls_s": 0.09764,
+    "ttfb_s": 0.313789,
+    "total_s": 0.315912,
+    "size": 9283,
+    "cf_ray": "a643c0035a97e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:27Z",
+    "status": 200,
+    "dns_s": 0.007069,
+    "connect_s": 0.046141,
+    "tls_s": 0.111618,
+    "ttfb_s": 0.509273,
+    "total_s": 0.511382,
+    "size": 18900,
+    "cf_ray": "a643c0057977fc3e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 15,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:28Z",
+    "status": 200,
+    "dns_s": 0.006999,
+    "connect_s": 0.045971,
+    "tls_s": 0.113544,
+    "ttfb_s": 0.357201,
+    "total_s": 0.358397,
+    "size": 9279,
+    "cf_ray": "a643c008bf61ea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:28Z",
+    "status": 200,
+    "dns_s": 0.008486,
+    "connect_s": 0.041931,
+    "tls_s": 0.109217,
+    "ttfb_s": 0.330435,
+    "total_s": 0.334464,
+    "size": 23993,
+    "cf_ray": "a643c00b0e74bb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:29Z",
+    "status": 200,
+    "dns_s": 0.006328,
+    "connect_s": 0.038437,
+    "tls_s": 0.104933,
+    "ttfb_s": 0.386311,
+    "total_s": 0.39339,
+    "size": 51388,
+    "cf_ray": "a643c00d2e17ea41-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:29Z",
+    "status": 200,
+    "dns_s": 0.006342,
+    "connect_s": 0.038501,
+    "tls_s": 0.101672,
+    "ttfb_s": 0.320765,
+    "total_s": 0.323677,
+    "size": 23987,
+    "cf_ray": "a643c00f9f75ea4d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:29Z",
+    "status": 200,
+    "dns_s": 0.007871,
+    "connect_s": 0.039487,
+    "tls_s": 0.101656,
+    "ttfb_s": 0.323655,
+    "total_s": 0.323817,
+    "size": 10810,
+    "cf_ray": "a643c011be88752d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:30Z",
+    "status": 200,
+    "dns_s": 0.012409,
+    "connect_s": 0.050973,
+    "tls_s": 0.11625,
+    "ttfb_s": 0.423831,
+    "total_s": 0.427753,
+    "size": 30374,
+    "cf_ray": "a643c013ec33ea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:30Z",
+    "status": 200,
+    "dns_s": 0.006076,
+    "connect_s": 0.037843,
+    "tls_s": 0.133041,
+    "ttfb_s": 0.355057,
+    "total_s": 0.35605,
+    "size": 10810,
+    "cf_ray": "a643c016bd37ea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:31Z",
+    "status": 200,
+    "dns_s": 0.005623,
+    "connect_s": 0.042545,
+    "tls_s": 0.109494,
+    "ttfb_s": 0.347559,
+    "total_s": 0.352118,
+    "size": 32120,
+    "cf_ray": "a643c018ef85ea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:31Z",
+    "status": 200,
+    "dns_s": 0.005816,
+    "connect_s": 0.036859,
+    "tls_s": 0.138384,
+    "ttfb_s": 0.545379,
+    "total_s": 0.554806,
+    "size": 58678,
+    "cf_ray": "a643c01b5901bb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:31Z",
+    "status": 200,
+    "dns_s": 0.005014,
+    "connect_s": 0.042799,
+    "tls_s": 0.106699,
+    "ttfb_s": 0.338482,
+    "total_s": 0.344071,
+    "size": 32114,
+    "cf_ray": "a643c01eae68ea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:32Z",
+    "status": 200,
+    "dns_s": 0.00822,
+    "connect_s": 0.039149,
+    "tls_s": 0.097806,
+    "ttfb_s": 0.31577,
+    "total_s": 0.316616,
+    "size": 9283,
+    "cf_ray": "a643c020c864ea41-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:32Z",
+    "status": 200,
+    "dns_s": 0.005561,
+    "connect_s": 0.038739,
+    "tls_s": 0.116635,
+    "ttfb_s": 0.3661,
+    "total_s": 0.368005,
+    "size": 18900,
+    "cf_ray": "a643c022f847ea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 16,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:33Z",
+    "status": 200,
+    "dns_s": 0.005212,
+    "connect_s": 0.042409,
+    "tls_s": 0.114047,
+    "ttfb_s": 0.341665,
+    "total_s": 0.342505,
+    "size": 9279,
+    "cf_ray": "a643c0255c10ea43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:33Z",
+    "status": 200,
+    "dns_s": 0.004979,
+    "connect_s": 0.040492,
+    "tls_s": 0.11114,
+    "ttfb_s": 0.334231,
+    "total_s": 0.338136,
+    "size": 23993,
+    "cf_ray": "a643c0278beeea65-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:33Z",
+    "status": 200,
+    "dns_s": 0.005363,
+    "connect_s": 0.03841,
+    "tls_s": 0.09839,
+    "ttfb_s": 0.42042,
+    "total_s": 0.428641,
+    "size": 51388,
+    "cf_ray": "a643c0299f12ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:34Z",
+    "status": 200,
+    "dns_s": 0.005514,
+    "connect_s": 0.049261,
+    "tls_s": 0.117544,
+    "ttfb_s": 0.368655,
+    "total_s": 0.372862,
+    "size": 23987,
+    "cf_ray": "a643c02c8f86ea40-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:34Z",
+    "status": 200,
+    "dns_s": 0.012225,
+    "connect_s": 0.043099,
+    "tls_s": 0.10655,
+    "ttfb_s": 0.479006,
+    "total_s": 0.479255,
+    "size": 10810,
+    "cf_ray": "a643c02ece7eea6f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:35Z",
+    "status": 200,
+    "dns_s": 0.006571,
+    "connect_s": 0.038425,
+    "tls_s": 0.095439,
+    "ttfb_s": 0.41033,
+    "total_s": 0.414005,
+    "size": 30374,
+    "cf_ray": "a643c031cd38ea55-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:35Z",
+    "status": 200,
+    "dns_s": 0.00483,
+    "connect_s": 0.036483,
+    "tls_s": 0.114147,
+    "ttfb_s": 0.375162,
+    "total_s": 0.376604,
+    "size": 10810,
+    "cf_ray": "a643c0349abcd499-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:35Z",
+    "status": 200,
+    "dns_s": 0.013524,
+    "connect_s": 0.071032,
+    "tls_s": 0.167739,
+    "ttfb_s": 0.394255,
+    "total_s": 0.400509,
+    "size": 32120,
+    "cf_ray": "a643c0375cbaea50-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:36Z",
+    "status": 200,
+    "dns_s": 0.00659,
+    "connect_s": 0.049044,
+    "tls_s": 0.132924,
+    "ttfb_s": 0.405643,
+    "total_s": 0.420304,
+    "size": 58678,
+    "cf_ray": "a643c039b918ea61-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:36Z",
+    "status": 200,
+    "dns_s": 0.006331,
+    "connect_s": 0.039401,
+    "tls_s": 0.096481,
+    "ttfb_s": 0.324496,
+    "total_s": 0.329614,
+    "size": 32114,
+    "cf_ray": "a643c03c1b68ea43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:37Z",
+    "status": 200,
+    "dns_s": 0.010914,
+    "connect_s": 0.072144,
+    "tls_s": 0.140059,
+    "ttfb_s": 0.374219,
+    "total_s": 0.375614,
+    "size": 9283,
+    "cf_ray": "a643c03e7efaf373-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:37Z",
+    "status": 200,
+    "dns_s": 0.010787,
+    "connect_s": 0.056367,
+    "tls_s": 0.126948,
+    "ttfb_s": 0.445067,
+    "total_s": 0.449862,
+    "size": 18900,
+    "cf_ray": "a643c0411bfdea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 17,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:37Z",
+    "status": 200,
+    "dns_s": 0.012636,
+    "connect_s": 0.049854,
+    "tls_s": 0.12378,
+    "ttfb_s": 0.451156,
+    "total_s": 0.451228,
+    "size": 9279,
+    "cf_ray": "a643c043bfd6ea50-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:38Z",
+    "status": 200,
+    "dns_s": 0.006302,
+    "connect_s": 0.156524,
+    "tls_s": 0.296539,
+    "ttfb_s": 0.54749,
+    "total_s": 0.554108,
+    "size": 23993,
+    "cf_ray": "a643c047cdceea61-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:38Z",
+    "status": 200,
+    "dns_s": 0.007534,
+    "connect_s": 0.044256,
+    "tls_s": 0.113673,
+    "ttfb_s": 0.431573,
+    "total_s": 0.448279,
+    "size": 51388,
+    "cf_ray": "a643c04a0e57ea6d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:39Z",
+    "status": 200,
+    "dns_s": 0.005537,
+    "connect_s": 0.039831,
+    "tls_s": 0.140968,
+    "ttfb_s": 0.381824,
+    "total_s": 0.391659,
+    "size": 23987,
+    "cf_ray": "a643c04d1b84dd1f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:39Z",
+    "status": 200,
+    "dns_s": 0.024128,
+    "connect_s": 0.057539,
+    "tls_s": 0.135097,
+    "ttfb_s": 0.417813,
+    "total_s": 0.418117,
+    "size": 10810,
+    "cf_ray": "a643c04fbaf89468-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:40Z",
+    "status": 200,
+    "dns_s": 0.006237,
+    "connect_s": 0.039585,
+    "tls_s": 0.106066,
+    "ttfb_s": 0.363511,
+    "total_s": 0.367021,
+    "size": 30374,
+    "cf_ray": "a643c052093385a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:40Z",
+    "status": 200,
+    "dns_s": 0.006576,
+    "connect_s": 0.040952,
+    "tls_s": 0.119374,
+    "ttfb_s": 0.367553,
+    "total_s": 0.368332,
+    "size": 10810,
+    "cf_ray": "a643c0547887ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:40Z",
+    "status": 200,
+    "dns_s": 0.005925,
+    "connect_s": 0.045298,
+    "tls_s": 0.117768,
+    "ttfb_s": 0.355272,
+    "total_s": 0.360808,
+    "size": 32120,
+    "cf_ray": "a643c056ddff9a1f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:41Z",
+    "status": 200,
+    "dns_s": 0.005111,
+    "connect_s": 0.038016,
+    "tls_s": 0.105169,
+    "ttfb_s": 0.549073,
+    "total_s": 0.557091,
+    "size": 58678,
+    "cf_ray": "a643c0590a5dea4d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:41Z",
+    "status": 200,
+    "dns_s": 0.005202,
+    "connect_s": 0.038105,
+    "tls_s": 0.09928,
+    "ttfb_s": 0.316056,
+    "total_s": 0.320685,
+    "size": 32114,
+    "cf_ray": "a643c05c9accbb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:42Z",
+    "status": 200,
+    "dns_s": 0.017038,
+    "connect_s": 0.057894,
+    "tls_s": 0.130835,
+    "ttfb_s": 0.362319,
+    "total_s": 0.363521,
+    "size": 9283,
+    "cf_ray": "a643c05edffcea51-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:42Z",
+    "status": 200,
+    "dns_s": 0.004978,
+    "connect_s": 0.035785,
+    "tls_s": 0.103956,
+    "ttfb_s": 0.375111,
+    "total_s": 0.377312,
+    "size": 18900,
+    "cf_ray": "a643c0610a1aea6d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 18,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:42Z",
+    "status": 200,
+    "dns_s": 0.006272,
+    "connect_s": 0.038268,
+    "tls_s": 0.098105,
+    "ttfb_s": 0.348712,
+    "total_s": 0.348796,
+    "size": 9279,
+    "cf_ray": "a643c0636c11ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:43Z",
+    "status": 200,
+    "dns_s": 0.005113,
+    "connect_s": 0.042483,
+    "tls_s": 0.106202,
+    "ttfb_s": 0.338506,
+    "total_s": 0.341398,
+    "size": 23993,
+    "cf_ray": "a643c065bc7aea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:43Z",
+    "status": 200,
+    "dns_s": 0.010991,
+    "connect_s": 0.050585,
+    "tls_s": 0.11989,
+    "ttfb_s": 0.471246,
+    "total_s": 0.480317,
+    "size": 51388,
+    "cf_ray": "a643c068095429c8-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:44Z",
+    "status": 200,
+    "dns_s": 0.009387,
+    "connect_s": 0.047738,
+    "tls_s": 0.125878,
+    "ttfb_s": 0.392423,
+    "total_s": 0.396075,
+    "size": 23987,
+    "cf_ray": "a643c06b5870ea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:44Z",
+    "status": 200,
+    "dns_s": 0.011346,
+    "connect_s": 0.044059,
+    "tls_s": 0.107881,
+    "ttfb_s": 0.345068,
+    "total_s": 0.351775,
+    "size": 10810,
+    "cf_ray": "a643c06d8e6fea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:44Z",
+    "status": 200,
+    "dns_s": 0.005041,
+    "connect_s": 0.037168,
+    "tls_s": 0.106302,
+    "ttfb_s": 0.425663,
+    "total_s": 0.429249,
+    "size": 30374,
+    "cf_ray": "a643c06fcd40ea50-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:45Z",
+    "status": 200,
+    "dns_s": 0.004842,
+    "connect_s": 0.040871,
+    "tls_s": 0.107703,
+    "ttfb_s": 0.326886,
+    "total_s": 0.327358,
+    "size": 10810,
+    "cf_ray": "a643c0728ea3ea46-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:45Z",
+    "status": 200,
+    "dns_s": 0.006983,
+    "connect_s": 0.046394,
+    "tls_s": 0.120604,
+    "ttfb_s": 0.345815,
+    "total_s": 0.351933,
+    "size": 32120,
+    "cf_ray": "a643c074bd8ea32b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:46Z",
+    "status": 200,
+    "dns_s": 0.005254,
+    "connect_s": 0.041329,
+    "tls_s": 0.111758,
+    "ttfb_s": 0.400987,
+    "total_s": 0.411258,
+    "size": 58678,
+    "cf_ray": "a643c076ecfaea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:46Z",
+    "status": 200,
+    "dns_s": 0.007646,
+    "connect_s": 0.041126,
+    "tls_s": 0.140508,
+    "ttfb_s": 0.401635,
+    "total_s": 0.406742,
+    "size": 32114,
+    "cf_ray": "a643c079bac0a321-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:46Z",
+    "status": 200,
+    "dns_s": 0.005431,
+    "connect_s": 0.047645,
+    "tls_s": 0.122203,
+    "ttfb_s": 0.368454,
+    "total_s": 0.370462,
+    "size": 9283,
+    "cf_ray": "a643c07c4b78752d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:47Z",
+    "status": 200,
+    "dns_s": 0.007519,
+    "connect_s": 0.045727,
+    "tls_s": 0.111558,
+    "ttfb_s": 0.46704,
+    "total_s": 0.46771,
+    "size": 18900,
+    "cf_ray": "a643c07e8bf2ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 19,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:47Z",
+    "status": 200,
+    "dns_s": 0.011876,
+    "connect_s": 0.051221,
+    "tls_s": 0.119729,
+    "ttfb_s": 0.337294,
+    "total_s": 0.338452,
+    "size": 9279,
+    "cf_ray": "a643c0819e658f05-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:48Z",
+    "status": 200,
+    "dns_s": 0.005271,
+    "connect_s": 0.03649,
+    "tls_s": 0.107908,
+    "ttfb_s": 0.415533,
+    "total_s": 0.42056,
+    "size": 23993,
+    "cf_ray": "a643c083a8b1ea5d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:48Z",
+    "status": 200,
+    "dns_s": 0.008795,
+    "connect_s": 0.039717,
+    "tls_s": 0.099613,
+    "ttfb_s": 0.398868,
+    "total_s": 0.406311,
+    "size": 51388,
+    "cf_ray": "a643c086480de1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:48Z",
+    "status": 200,
+    "dns_s": 0.005954,
+    "connect_s": 0.042832,
+    "tls_s": 0.111288,
+    "ttfb_s": 0.351716,
+    "total_s": 0.363719,
+    "size": 23987,
+    "cf_ray": "a643c0890d0aea5d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:49Z",
+    "status": 200,
+    "dns_s": 0.005356,
+    "connect_s": 0.054311,
+    "tls_s": 0.162308,
+    "ttfb_s": 0.387543,
+    "total_s": 0.395943,
+    "size": 10810,
+    "cf_ray": "a643c08b9a0dea50-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:49Z",
+    "status": 200,
+    "dns_s": 0.018312,
+    "connect_s": 0.059063,
+    "tls_s": 0.123342,
+    "ttfb_s": 0.426215,
+    "total_s": 0.427769,
+    "size": 30374,
+    "cf_ray": "a643c08debcdea63-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:50Z",
+    "status": 200,
+    "dns_s": 0.007831,
+    "connect_s": 0.041145,
+    "tls_s": 0.108709,
+    "ttfb_s": 0.33733,
+    "total_s": 0.337407,
+    "size": 10810,
+    "cf_ray": "a643c09089969468-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:50Z",
+    "status": 200,
+    "dns_s": 0.005973,
+    "connect_s": 0.036593,
+    "tls_s": 0.109162,
+    "ttfb_s": 0.348284,
+    "total_s": 0.351558,
+    "size": 32120,
+    "cf_ray": "a643c092bfb1ea4d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:50Z",
+    "status": 200,
+    "dns_s": 0.004608,
+    "connect_s": 0.038393,
+    "tls_s": 0.101974,
+    "ttfb_s": 0.360277,
+    "total_s": 0.37176,
+    "size": 58678,
+    "cf_ray": "a643c094e865ea72-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:51Z",
+    "status": 200,
+    "dns_s": 0.005342,
+    "connect_s": 0.036825,
+    "tls_s": 0.109723,
+    "ttfb_s": 0.336932,
+    "total_s": 0.341157,
+    "size": 32114,
+    "cf_ray": "a643c0975c94ea61-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:51Z",
+    "status": 200,
+    "dns_s": 0.005106,
+    "connect_s": 0.0378,
+    "tls_s": 0.12807,
+    "ttfb_s": 0.354677,
+    "total_s": 0.364692,
+    "size": 9283,
+    "cf_ray": "a643c099adabea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:52Z",
+    "status": 200,
+    "dns_s": 0.006242,
+    "connect_s": 0.042151,
+    "tls_s": 0.10759,
+    "ttfb_s": 0.468181,
+    "total_s": 0.474768,
+    "size": 18900,
+    "cf_ray": "a643c09bec2dea3d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 20,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:52Z",
+    "status": 200,
+    "dns_s": 0.004547,
+    "connect_s": 0.035396,
+    "tls_s": 0.104801,
+    "ttfb_s": 0.325933,
+    "total_s": 0.326452,
+    "size": 9279,
+    "cf_ray": "a643c09edee6ea5f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:52Z",
+    "status": 200,
+    "dns_s": 0.009995,
+    "connect_s": 0.051488,
+    "tls_s": 0.120844,
+    "ttfb_s": 0.353802,
+    "total_s": 0.356772,
+    "size": 23993,
+    "cf_ray": "a643c0a11aaa1e43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:53Z",
+    "status": 200,
+    "dns_s": 0.004993,
+    "connect_s": 0.035881,
+    "tls_s": 0.119794,
+    "ttfb_s": 0.471491,
+    "total_s": 0.474936,
+    "size": 51388,
+    "cf_ray": "a643c0a358ebea6f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:53Z",
+    "status": 200,
+    "dns_s": 0.005345,
+    "connect_s": 0.036072,
+    "tls_s": 0.115128,
+    "ttfb_s": 0.335152,
+    "total_s": 0.337384,
+    "size": 23987,
+    "cf_ray": "a643c0a66ea1b5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:54Z",
+    "status": 200,
+    "dns_s": 0.005628,
+    "connect_s": 0.089942,
+    "tls_s": 0.162768,
+    "ttfb_s": 0.397666,
+    "total_s": 0.401636,
+    "size": 10810,
+    "cf_ray": "a643c0a8eb38ea49-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:54Z",
+    "status": 200,
+    "dns_s": 0.021648,
+    "connect_s": 0.059778,
+    "tls_s": 0.14724,
+    "ttfb_s": 0.417292,
+    "total_s": 0.422108,
+    "size": 30374,
+    "cf_ray": "a643c0ab5c721e43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:54Z",
+    "status": 200,
+    "dns_s": 0.004464,
+    "connect_s": 0.036892,
+    "tls_s": 0.103924,
+    "ttfb_s": 0.353783,
+    "total_s": 0.355361,
+    "size": 10810,
+    "cf_ray": "a643c0adcc07bb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:55Z",
+    "status": 200,
+    "dns_s": 0.006048,
+    "connect_s": 0.041419,
+    "tls_s": 0.105357,
+    "ttfb_s": 0.326849,
+    "total_s": 0.33101,
+    "size": 32120,
+    "cf_ray": "a643c0b00b22ea59-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:55Z",
+    "status": 200,
+    "dns_s": 0.011365,
+    "connect_s": 0.057157,
+    "tls_s": 0.132674,
+    "ttfb_s": 0.601911,
+    "total_s": 0.798998,
+    "size": 58678,
+    "cf_ray": "a643c0b268f4ea6d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:54:56Z",
+    "status": 200,
+    "dns_s": 0.005346,
+    "connect_s": 0.037752,
+    "tls_s": 0.099695,
+    "ttfb_s": 0.353457,
+    "total_s": 0.357506,
+    "size": 32114,
+    "cf_ray": "a643c0b738fba0f9-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:56Z",
+    "status": 200,
+    "dns_s": 0.006434,
+    "connect_s": 0.038153,
+    "tls_s": 0.100644,
+    "ttfb_s": 0.325711,
+    "total_s": 0.326054,
+    "size": 9283,
+    "cf_ray": "a643c0b989d1ea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:57Z",
+    "status": 200,
+    "dns_s": 0.006065,
+    "connect_s": 0.038643,
+    "tls_s": 0.096213,
+    "ttfb_s": 0.368136,
+    "total_s": 0.37434,
+    "size": 18900,
+    "cf_ray": "a643c0bb9eb0ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 21,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:54:57Z",
+    "status": 200,
+    "dns_s": 0.006307,
+    "connect_s": 0.03743,
+    "tls_s": 0.104175,
+    "ttfb_s": 0.329225,
+    "total_s": 0.329789,
+    "size": 9279,
+    "cf_ray": "a643c0be0822a32b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:57Z",
+    "status": 200,
+    "dns_s": 0.006767,
+    "connect_s": 0.04432,
+    "tls_s": 0.125832,
+    "ttfb_s": 0.362338,
+    "total_s": 0.366284,
+    "size": 23993,
+    "cf_ray": "a643c0c04ad6e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:58Z",
+    "status": 200,
+    "dns_s": 0.005801,
+    "connect_s": 0.037454,
+    "tls_s": 0.101432,
+    "ttfb_s": 0.459322,
+    "total_s": 0.465594,
+    "size": 51388,
+    "cf_ray": "a643c0c2883bea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:54:58Z",
+    "status": 200,
+    "dns_s": 0.006151,
+    "connect_s": 0.037722,
+    "tls_s": 0.103809,
+    "ttfb_s": 0.340785,
+    "total_s": 0.343493,
+    "size": 23987,
+    "cf_ray": "a643c0c57c6dea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:59Z",
+    "status": 200,
+    "dns_s": 0.00989,
+    "connect_s": 0.050574,
+    "tls_s": 0.113939,
+    "ttfb_s": 0.389724,
+    "total_s": 0.390266,
+    "size": 10810,
+    "cf_ray": "a643c0c7ee7fea71-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:54:59Z",
+    "status": 200,
+    "dns_s": 0.006362,
+    "connect_s": 0.046242,
+    "tls_s": 0.11107,
+    "ttfb_s": 0.456022,
+    "total_s": 0.460249,
+    "size": 30374,
+    "cf_ray": "a643c0ca4883ea4d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:54:59Z",
+    "status": 200,
+    "dns_s": 0.007127,
+    "connect_s": 0.039135,
+    "tls_s": 0.120109,
+    "ttfb_s": 0.340284,
+    "total_s": 0.342023,
+    "size": 10810,
+    "cf_ray": "a643c0cd3829ea54-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:00Z",
+    "status": 200,
+    "dns_s": 0.008245,
+    "connect_s": 0.047542,
+    "tls_s": 0.11756,
+    "ttfb_s": 0.349309,
+    "total_s": 0.355125,
+    "size": 32120,
+    "cf_ray": "a643c0cf79c3ea71-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:00Z",
+    "status": 200,
+    "dns_s": 0.017208,
+    "connect_s": 0.055971,
+    "tls_s": 0.136752,
+    "ttfb_s": 0.453055,
+    "total_s": 0.466683,
+    "size": 58678,
+    "cf_ray": "a643c0d1df06ea62-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:01Z",
+    "status": 200,
+    "dns_s": 0.005272,
+    "connect_s": 0.037893,
+    "tls_s": 0.106125,
+    "ttfb_s": 0.327216,
+    "total_s": 0.332804,
+    "size": 32114,
+    "cf_ray": "a643c0d49c38e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:01Z",
+    "status": 200,
+    "dns_s": 0.006411,
+    "connect_s": 0.04447,
+    "tls_s": 0.121145,
+    "ttfb_s": 0.363902,
+    "total_s": 0.364091,
+    "size": 9283,
+    "cf_ray": "a643c0d6da68ea66-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:01Z",
+    "status": 200,
+    "dns_s": 0.010059,
+    "connect_s": 0.048232,
+    "tls_s": 0.125821,
+    "ttfb_s": 0.463169,
+    "total_s": 0.465887,
+    "size": 18900,
+    "cf_ray": "a643c0d93c8aea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 22,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:02Z",
+    "status": 200,
+    "dns_s": 0.008743,
+    "connect_s": 0.04689,
+    "tls_s": 0.120991,
+    "ttfb_s": 0.349665,
+    "total_s": 0.351221,
+    "size": 9279,
+    "cf_ray": "a643c0dc2a201e43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:02Z",
+    "status": 200,
+    "dns_s": 0.006195,
+    "connect_s": 0.043842,
+    "tls_s": 0.108996,
+    "ttfb_s": 0.335642,
+    "total_s": 0.341286,
+    "size": 23993,
+    "cf_ray": "a643c0de5ddfea40-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:02Z",
+    "status": 200,
+    "dns_s": 0.004878,
+    "connect_s": 0.03772,
+    "tls_s": 0.101001,
+    "ttfb_s": 0.367587,
+    "total_s": 0.374611,
+    "size": 51388,
+    "cf_ray": "a643c0e07fe47677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:03Z",
+    "status": 200,
+    "dns_s": 0.005559,
+    "connect_s": 0.038358,
+    "tls_s": 0.104013,
+    "ttfb_s": 0.469513,
+    "total_s": 0.471352,
+    "size": 23987,
+    "cf_ray": "a643c0e2e8f2ea61-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:03Z",
+    "status": 200,
+    "dns_s": 0.007459,
+    "connect_s": 0.040361,
+    "tls_s": 0.111016,
+    "ttfb_s": 0.342921,
+    "total_s": 0.343016,
+    "size": 10810,
+    "cf_ray": "a643c0e5fff9ea51-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:04Z",
+    "status": 200,
+    "dns_s": 0.007239,
+    "connect_s": 0.045681,
+    "tls_s": 0.142269,
+    "ttfb_s": 0.451034,
+    "total_s": 0.456862,
+    "size": 30374,
+    "cf_ray": "a643c0e85f41b5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:04Z",
+    "status": 200,
+    "dns_s": 0.006124,
+    "connect_s": 0.048245,
+    "tls_s": 0.115339,
+    "ttfb_s": 0.3534,
+    "total_s": 0.355565,
+    "size": 10810,
+    "cf_ray": "a643c0eb298fea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:05Z",
+    "status": 200,
+    "dns_s": 0.009053,
+    "connect_s": 0.041443,
+    "tls_s": 0.102125,
+    "ttfb_s": 0.333335,
+    "total_s": 0.339144,
+    "size": 32120,
+    "cf_ray": "a643c0ed5a29ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:05Z",
+    "status": 200,
+    "dns_s": 0.016801,
+    "connect_s": 0.048957,
+    "tls_s": 0.117102,
+    "ttfb_s": 0.561064,
+    "total_s": 0.574946,
+    "size": 58678,
+    "cf_ray": "a643c0ef9edc7677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:05Z",
+    "status": 200,
+    "dns_s": 0.006039,
+    "connect_s": 0.03776,
+    "tls_s": 0.098128,
+    "ttfb_s": 0.319766,
+    "total_s": 0.324925,
+    "size": 32114,
+    "cf_ray": "a643c0f31c1aea43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:06Z",
+    "status": 200,
+    "dns_s": 0.007949,
+    "connect_s": 0.044839,
+    "tls_s": 0.102091,
+    "ttfb_s": 0.320263,
+    "total_s": 0.320842,
+    "size": 9283,
+    "cf_ray": "a643c0f53c75ea66-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:06Z",
+    "status": 200,
+    "dns_s": 0.007312,
+    "connect_s": 0.046172,
+    "tls_s": 0.113732,
+    "ttfb_s": 0.412365,
+    "total_s": 0.415947,
+    "size": 18900,
+    "cf_ray": "a643c0f76f69ea73-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 23,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:07Z",
+    "status": 200,
+    "dns_s": 0.005999,
+    "connect_s": 0.037647,
+    "tls_s": 0.109806,
+    "ttfb_s": 0.346088,
+    "total_s": 0.346758,
+    "size": 9279,
+    "cf_ray": "a643c0fa093e9468-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:07Z",
+    "status": 200,
+    "dns_s": 0.005841,
+    "connect_s": 0.038768,
+    "tls_s": 0.10319,
+    "ttfb_s": 0.341461,
+    "total_s": 0.344783,
+    "size": 23993,
+    "cf_ray": "a643c0fc3d0eea35-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:07Z",
+    "status": 200,
+    "dns_s": 0.005414,
+    "connect_s": 0.037585,
+    "tls_s": 0.108637,
+    "ttfb_s": 0.391727,
+    "total_s": 0.395209,
+    "size": 51388,
+    "cf_ray": "a643c0fe7983bb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:08Z",
+    "status": 200,
+    "dns_s": 0.010234,
+    "connect_s": 0.040889,
+    "tls_s": 0.101952,
+    "ttfb_s": 0.314584,
+    "total_s": 0.318444,
+    "size": 23987,
+    "cf_ray": "a643c100fdc6ea48-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:08Z",
+    "status": 200,
+    "dns_s": 0.005427,
+    "connect_s": 0.042129,
+    "tls_s": 0.105903,
+    "ttfb_s": 0.337226,
+    "total_s": 0.338686,
+    "size": 10810,
+    "cf_ray": "a643c1031960ea5f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:08Z",
+    "status": 200,
+    "dns_s": 0.011127,
+    "connect_s": 0.043679,
+    "tls_s": 0.1175,
+    "ttfb_s": 0.402125,
+    "total_s": 0.406307,
+    "size": 30374,
+    "cf_ray": "a643c105499ea321-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:09Z",
+    "status": 200,
+    "dns_s": 0.005905,
+    "connect_s": 0.039074,
+    "tls_s": 0.15211,
+    "ttfb_s": 0.380057,
+    "total_s": 0.382147,
+    "size": 10810,
+    "cf_ray": "a643c1081f20ea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:09Z",
+    "status": 200,
+    "dns_s": 0.004901,
+    "connect_s": 0.041352,
+    "tls_s": 0.107076,
+    "ttfb_s": 0.345506,
+    "total_s": 0.352222,
+    "size": 32120,
+    "cf_ray": "a643c10a4dc1fc3e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:10Z",
+    "status": 200,
+    "dns_s": 0.005935,
+    "connect_s": 0.038342,
+    "tls_s": 0.106068,
+    "ttfb_s": 0.425482,
+    "total_s": 0.436521,
+    "size": 58678,
+    "cf_ray": "a643c10c8b02ea5e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:10Z",
+    "status": 200,
+    "dns_s": 0.004683,
+    "connect_s": 0.04119,
+    "tls_s": 0.13546,
+    "ttfb_s": 0.379052,
+    "total_s": 0.383726,
+    "size": 32114,
+    "cf_ray": "a643c10f8fd5ea62-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:10Z",
+    "status": 200,
+    "dns_s": 0.005325,
+    "connect_s": 0.048969,
+    "tls_s": 0.145578,
+    "ttfb_s": 0.397328,
+    "total_s": 0.398387,
+    "size": 9283,
+    "cf_ray": "a643c1120be9b5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:11Z",
+    "status": 200,
+    "dns_s": 0.005289,
+    "connect_s": 0.047018,
+    "tls_s": 0.118583,
+    "ttfb_s": 0.489489,
+    "total_s": 0.49186,
+    "size": 18900,
+    "cf_ray": "a643c1146a6fea59-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 24,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:11Z",
+    "status": 200,
+    "dns_s": 0.004712,
+    "connect_s": 0.037995,
+    "tls_s": 0.110018,
+    "ttfb_s": 0.358038,
+    "total_s": 0.358706,
+    "size": 9279,
+    "cf_ray": "a643c1177c63ea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:12Z",
+    "status": 200,
+    "dns_s": 0.006427,
+    "connect_s": 0.042755,
+    "tls_s": 0.112899,
+    "ttfb_s": 0.335721,
+    "total_s": 0.339591,
+    "size": 23993,
+    "cf_ray": "a643c119cf547677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:12Z",
+    "status": 200,
+    "dns_s": 0.004107,
+    "connect_s": 0.040779,
+    "tls_s": 0.108024,
+    "ttfb_s": 0.469588,
+    "total_s": 0.478038,
+    "size": 51388,
+    "cf_ray": "a643c11bf8857677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:12Z",
+    "status": 200,
+    "dns_s": 0.004228,
+    "connect_s": 0.03508,
+    "tls_s": 0.100853,
+    "ttfb_s": 0.324116,
+    "total_s": 0.327332,
+    "size": 23987,
+    "cf_ray": "a643c11efd78ea65-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:13Z",
+    "status": 200,
+    "dns_s": 0.006134,
+    "connect_s": 0.036061,
+    "tls_s": 0.094564,
+    "ttfb_s": 0.337558,
+    "total_s": 0.33898,
+    "size": 10810,
+    "cf_ray": "a643c1210c13ea6e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:13Z",
+    "status": 200,
+    "dns_s": 0.008068,
+    "connect_s": 0.051669,
+    "tls_s": 0.120245,
+    "ttfb_s": 0.391022,
+    "total_s": 0.395519,
+    "size": 30374,
+    "cf_ray": "a643c1236a24ea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:14Z",
+    "status": 200,
+    "dns_s": 0.005423,
+    "connect_s": 0.035588,
+    "tls_s": 0.094874,
+    "ttfb_s": 0.317087,
+    "total_s": 0.318253,
+    "size": 10810,
+    "cf_ray": "a643c125bc1985a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:14Z",
+    "status": 200,
+    "dns_s": 0.0054,
+    "connect_s": 0.043335,
+    "tls_s": 0.106843,
+    "ttfb_s": 0.335139,
+    "total_s": 0.339888,
+    "size": 32120,
+    "cf_ray": "a643c127de68ea6b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:14Z",
+    "status": 200,
+    "dns_s": 0.004707,
+    "connect_s": 0.036246,
+    "tls_s": 0.099456,
+    "ttfb_s": 0.406715,
+    "total_s": 0.418799,
+    "size": 58678,
+    "cf_ray": "a643c12a0c34ea5c-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:15Z",
+    "status": 200,
+    "dns_s": 0.005578,
+    "connect_s": 0.042115,
+    "tls_s": 0.119555,
+    "ttfb_s": 0.370547,
+    "total_s": 0.374722,
+    "size": 32114,
+    "cf_ray": "a643c12cda8cea6d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:15Z",
+    "status": 200,
+    "dns_s": 0.007539,
+    "connect_s": 0.043743,
+    "tls_s": 0.107485,
+    "ttfb_s": 0.343735,
+    "total_s": 0.344474,
+    "size": 9283,
+    "cf_ray": "a643c12f3fc5ea72-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:15Z",
+    "status": 200,
+    "dns_s": 0.004814,
+    "connect_s": 0.035921,
+    "tls_s": 0.099172,
+    "ttfb_s": 0.425621,
+    "total_s": 0.428446,
+    "size": 18900,
+    "cf_ray": "a643c131495aea35-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 25,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:16Z",
+    "status": 200,
+    "dns_s": 0.004958,
+    "connect_s": 0.038119,
+    "tls_s": 0.102037,
+    "ttfb_s": 0.315535,
+    "total_s": 0.317505,
+    "size": 9279,
+    "cf_ray": "a643c1340c94ea35-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:16Z",
+    "status": 200,
+    "dns_s": 0.005143,
+    "connect_s": 0.0428,
+    "tls_s": 0.105932,
+    "ttfb_s": 0.340636,
+    "total_s": 0.345213,
+    "size": 23993,
+    "cf_ray": "a643c1362a39ea63-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:17Z",
+    "status": 200,
+    "dns_s": 0.008118,
+    "connect_s": 0.042077,
+    "tls_s": 0.110232,
+    "ttfb_s": 0.505266,
+    "total_s": 0.513566,
+    "size": 51388,
+    "cf_ray": "a643c1386b08a32b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:17Z",
+    "status": 200,
+    "dns_s": 0.006095,
+    "connect_s": 0.037654,
+    "tls_s": 0.117354,
+    "ttfb_s": 0.341271,
+    "total_s": 0.342919,
+    "size": 23987,
+    "cf_ray": "a643c13bbebdb5d3-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:17Z",
+    "status": 200,
+    "dns_s": 0.005001,
+    "connect_s": 0.041795,
+    "tls_s": 0.12342,
+    "ttfb_s": 0.348157,
+    "total_s": 0.349015,
+    "size": 10810,
+    "cf_ray": "a643c13dfbdbea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:18Z",
+    "status": 200,
+    "dns_s": 0.005169,
+    "connect_s": 0.037746,
+    "tls_s": 0.118367,
+    "ttfb_s": 0.370217,
+    "total_s": 0.37575,
+    "size": 30374,
+    "cf_ray": "a643c1402c96ea50-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:18Z",
+    "status": 200,
+    "dns_s": 0.005513,
+    "connect_s": 0.039015,
+    "tls_s": 0.09845,
+    "ttfb_s": 0.323918,
+    "total_s": 0.324338,
+    "size": 10810,
+    "cf_ray": "a643c1427c31e1f2-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:19Z",
+    "status": 200,
+    "dns_s": 0.006422,
+    "connect_s": 0.038892,
+    "tls_s": 0.101742,
+    "ttfb_s": 0.330433,
+    "total_s": 0.334866,
+    "size": 32120,
+    "cf_ray": "a643c1448bbe9616-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:19Z",
+    "status": 200,
+    "dns_s": 0.007144,
+    "connect_s": 0.039149,
+    "tls_s": 0.121786,
+    "ttfb_s": 0.53106,
+    "total_s": 0.728389,
+    "size": 58678,
+    "cf_ray": "a643c146d980ea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:20Z",
+    "status": 200,
+    "dns_s": 0.009406,
+    "connect_s": 0.04242,
+    "tls_s": 0.101924,
+    "ttfb_s": 0.320227,
+    "total_s": 0.32544,
+    "size": 32114,
+    "cf_ray": "a643c14b5937ea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:20Z",
+    "status": 200,
+    "dns_s": 0.005585,
+    "connect_s": 0.039021,
+    "tls_s": 0.107559,
+    "ttfb_s": 0.326383,
+    "total_s": 0.327048,
+    "size": 9283,
+    "cf_ray": "a643c14d6b5d1e43-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:20Z",
+    "status": 200,
+    "dns_s": 0.010217,
+    "connect_s": 0.043347,
+    "tls_s": 0.104646,
+    "ttfb_s": 0.408445,
+    "total_s": 0.411655,
+    "size": 18900,
+    "cf_ray": "a643c14f8ceaea69-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 26,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:21Z",
+    "status": 200,
+    "dns_s": 0.007009,
+    "connect_s": 0.039694,
+    "tls_s": 0.101651,
+    "ttfb_s": 0.316736,
+    "total_s": 0.31824,
+    "size": 9279,
+    "cf_ray": "a643c1522eecea3b-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:21Z",
+    "status": 200,
+    "dns_s": 0.007291,
+    "connect_s": 0.038918,
+    "tls_s": 0.104794,
+    "ttfb_s": 0.322613,
+    "total_s": 0.325232,
+    "size": 23993,
+    "cf_ray": "a643c15438ecea3f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:21Z",
+    "status": 200,
+    "dns_s": 0.006987,
+    "connect_s": 0.038945,
+    "tls_s": 0.102954,
+    "ttfb_s": 0.424265,
+    "total_s": 0.431019,
+    "size": 51388,
+    "cf_ray": "a643c156496a9616-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:22Z",
+    "status": 200,
+    "dns_s": 0.007454,
+    "connect_s": 0.040071,
+    "tls_s": 0.098202,
+    "ttfb_s": 0.356601,
+    "total_s": 0.358032,
+    "size": 23987,
+    "cf_ray": "a643c1590a5dea39-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:22Z",
+    "status": 200,
+    "dns_s": 0.005772,
+    "connect_s": 0.0375,
+    "tls_s": 0.101238,
+    "ttfb_s": 0.334312,
+    "total_s": 0.335905,
+    "size": 10810,
+    "cf_ray": "a643c15b5b64fc3e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:22Z",
+    "status": 200,
+    "dns_s": 0.005805,
+    "connect_s": 0.03844,
+    "tls_s": 0.097775,
+    "ttfb_s": 0.466361,
+    "total_s": 0.470302,
+    "size": 30374,
+    "cf_ray": "a643c15d7a5fea65-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:23Z",
+    "status": 200,
+    "dns_s": 0.010611,
+    "connect_s": 0.048654,
+    "tls_s": 0.11547,
+    "ttfb_s": 0.347102,
+    "total_s": 0.348586,
+    "size": 10810,
+    "cf_ray": "a643c16098ddbb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:23Z",
+    "status": 200,
+    "dns_s": 0.006596,
+    "connect_s": 0.038014,
+    "tls_s": 0.100896,
+    "ttfb_s": 0.359293,
+    "total_s": 0.364184,
+    "size": 32120,
+    "cf_ray": "a643c162bde3ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:24Z",
+    "status": 200,
+    "dns_s": 0.006106,
+    "connect_s": 0.038247,
+    "tls_s": 0.09684,
+    "ttfb_s": 0.545118,
+    "total_s": 0.552229,
+    "size": 58678,
+    "cf_ray": "a643c1650ab3ea35-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:24Z",
+    "status": 200,
+    "dns_s": 0.006727,
+    "connect_s": 0.044495,
+    "tls_s": 0.136316,
+    "ttfb_s": 0.383488,
+    "total_s": 0.388274,
+    "size": 32114,
+    "cf_ray": "a643c168d874ea59-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:25Z",
+    "status": 200,
+    "dns_s": 0.006908,
+    "connect_s": 0.039042,
+    "tls_s": 0.108571,
+    "ttfb_s": 0.32244,
+    "total_s": 0.323027,
+    "size": 9283,
+    "cf_ray": "a643c16b1ee99468-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:25Z",
+    "status": 200,
+    "dns_s": 0.006788,
+    "connect_s": 0.044771,
+    "tls_s": 0.106844,
+    "ttfb_s": 0.477677,
+    "total_s": 0.481257,
+    "size": 18900,
+    "cf_ray": "a643c16d3b87ea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 27,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:25Z",
+    "status": 200,
+    "dns_s": 0.005006,
+    "connect_s": 0.036129,
+    "tls_s": 0.105828,
+    "ttfb_s": 0.320588,
+    "total_s": 0.321885,
+    "size": 9279,
+    "cf_ray": "a643c1703f7dea56-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:26Z",
+    "status": 200,
+    "dns_s": 0.006503,
+    "connect_s": 0.038331,
+    "tls_s": 0.099872,
+    "ttfb_s": 0.318203,
+    "total_s": 0.322485,
+    "size": 23993,
+    "cf_ray": "a643c1724b3eea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:26Z",
+    "status": 200,
+    "dns_s": 0.005583,
+    "connect_s": 0.042363,
+    "tls_s": 0.123162,
+    "ttfb_s": 0.518485,
+    "total_s": 0.527237,
+    "size": 51388,
+    "cf_ray": "a643c1747893ea38-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:27Z",
+    "status": 200,
+    "dns_s": 0.005146,
+    "connect_s": 0.036447,
+    "tls_s": 0.101225,
+    "ttfb_s": 0.323294,
+    "total_s": 0.327058,
+    "size": 23987,
+    "cf_ray": "a643c177bf45ea5e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:27Z",
+    "status": 200,
+    "dns_s": 0.005825,
+    "connect_s": 0.043145,
+    "tls_s": 0.113508,
+    "ttfb_s": 0.349259,
+    "total_s": 0.352203,
+    "size": 10810,
+    "cf_ray": "a643c179fa2abb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:27Z",
+    "status": 200,
+    "dns_s": 0.005846,
+    "connect_s": 0.048835,
+    "tls_s": 0.122997,
+    "ttfb_s": 0.476981,
+    "total_s": 0.482307,
+    "size": 30374,
+    "cf_ray": "a643c17c4e23bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:28Z",
+    "status": 200,
+    "dns_s": 0.006456,
+    "connect_s": 0.042882,
+    "tls_s": 0.118006,
+    "ttfb_s": 0.355323,
+    "total_s": 0.357196,
+    "size": 10810,
+    "cf_ray": "a643c17f485ee889-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:28Z",
+    "status": 200,
+    "dns_s": 0.005929,
+    "connect_s": 0.036631,
+    "tls_s": 0.104986,
+    "ttfb_s": 0.325088,
+    "total_s": 0.329531,
+    "size": 32120,
+    "cf_ray": "a643c1817b1cea51-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:29Z",
+    "status": 200,
+    "dns_s": 0.005356,
+    "connect_s": 0.042626,
+    "tls_s": 0.111102,
+    "ttfb_s": 0.384001,
+    "total_s": 0.394603,
+    "size": 58678,
+    "cf_ray": "a643c183ac2e85a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:29Z",
+    "status": 200,
+    "dns_s": 0.005555,
+    "connect_s": 0.043361,
+    "tls_s": 0.10783,
+    "ttfb_s": 0.331998,
+    "total_s": 0.33724,
+    "size": 32114,
+    "cf_ray": "a643c1862dea752d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:29Z",
+    "status": 200,
+    "dns_s": 0.008022,
+    "connect_s": 0.038984,
+    "tls_s": 0.096462,
+    "ttfb_s": 0.314046,
+    "total_s": 0.314226,
+    "size": 9283,
+    "cf_ray": "a643c1883d71ea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:30Z",
+    "status": 200,
+    "dns_s": 0.007861,
+    "connect_s": 0.042253,
+    "tls_s": 0.106362,
+    "ttfb_s": 0.393708,
+    "total_s": 0.398475,
+    "size": 18900,
+    "cf_ray": "a643c18a5f5f85a4-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 28,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:30Z",
+    "status": 200,
+    "dns_s": 0.005963,
+    "connect_s": 0.043234,
+    "tls_s": 0.111581,
+    "ttfb_s": 0.358448,
+    "total_s": 0.360022,
+    "size": 9279,
+    "cf_ray": "a643c18ceeafea41-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:30Z",
+    "status": 200,
+    "dns_s": 0.007836,
+    "connect_s": 0.039697,
+    "tls_s": 0.124909,
+    "ttfb_s": 0.372363,
+    "total_s": 0.377815,
+    "size": 23993,
+    "cf_ray": "a643c18f5d21ea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:31Z",
+    "status": 200,
+    "dns_s": 0.004979,
+    "connect_s": 0.03486,
+    "tls_s": 0.092431,
+    "ttfb_s": 0.427646,
+    "total_s": 0.433848,
+    "size": 51388,
+    "cf_ray": "a643c1918c8e752d-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:31Z",
+    "status": 200,
+    "dns_s": 0.004571,
+    "connect_s": 0.037747,
+    "tls_s": 0.094033,
+    "ttfb_s": 0.304313,
+    "total_s": 0.307711,
+    "size": 23987,
+    "cf_ray": "a643c194591c6130-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:32Z",
+    "status": 200,
+    "dns_s": 0.005538,
+    "connect_s": 0.042177,
+    "tls_s": 0.104295,
+    "ttfb_s": 0.340854,
+    "total_s": 0.343695,
+    "size": 10810,
+    "cf_ray": "a643c196691aea45-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:32Z",
+    "status": 200,
+    "dns_s": 0.005699,
+    "connect_s": 0.036655,
+    "tls_s": 0.094007,
+    "ttfb_s": 0.424209,
+    "total_s": 0.429788,
+    "size": 30374,
+    "cf_ray": "a643c1988e37bb8e-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:32Z",
+    "status": 200,
+    "dns_s": 0.004982,
+    "connect_s": 0.035886,
+    "tls_s": 0.095213,
+    "ttfb_s": 0.325455,
+    "total_s": 0.327357,
+    "size": 10810,
+    "cf_ray": "a643c19b4c36ea5f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:33Z",
+    "status": 200,
+    "dns_s": 0.006559,
+    "connect_s": 0.04277,
+    "tls_s": 0.113871,
+    "ttfb_s": 0.346994,
+    "total_s": 0.352167,
+    "size": 32120,
+    "cf_ray": "a643c19d88aaea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:33Z",
+    "status": 200,
+    "dns_s": 0.005079,
+    "connect_s": 0.036486,
+    "tls_s": 0.092811,
+    "ttfb_s": 0.380395,
+    "total_s": 0.388848,
+    "size": 58678,
+    "cf_ray": "a643c19f9971bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:33Z",
+    "status": 200,
+    "dns_s": 0.006065,
+    "connect_s": 0.039692,
+    "tls_s": 0.0999,
+    "ttfb_s": 0.358864,
+    "total_s": 0.362562,
+    "size": 32114,
+    "cf_ray": "a643c1a22af1bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:34Z",
+    "status": 200,
+    "dns_s": 0.005692,
+    "connect_s": 0.036813,
+    "tls_s": 0.094462,
+    "ttfb_s": 0.336517,
+    "total_s": 0.336867,
+    "size": 9283,
+    "cf_ray": "a643c1a47d9cea52-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:34Z",
+    "status": 200,
+    "dns_s": 0.005037,
+    "connect_s": 0.04246,
+    "tls_s": 0.106992,
+    "ttfb_s": 0.467829,
+    "total_s": 0.476379,
+    "size": 18900,
+    "cf_ray": "a643c1a6bb74bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 29,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:35Z",
+    "status": 200,
+    "dns_s": 0.010018,
+    "connect_s": 0.042544,
+    "tls_s": 0.10845,
+    "ttfb_s": 0.32911,
+    "total_s": 0.331431,
+    "size": 9279,
+    "cf_ray": "a643c1a9c8a3a0f9-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "home",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:35Z",
+    "status": 200,
+    "dns_s": 0.005357,
+    "connect_s": 0.038559,
+    "tls_s": 0.116429,
+    "ttfb_s": 0.334785,
+    "total_s": 0.336491,
+    "size": 23993,
+    "cf_ray": "a643c1abeba8ea65-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "home",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:35Z",
+    "status": 200,
+    "dns_s": 0.005079,
+    "connect_s": 0.036071,
+    "tls_s": 0.101573,
+    "ttfb_s": 0.476477,
+    "total_s": 0.484466,
+    "size": 51388,
+    "cf_ray": "a643c1adfd46dd1f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "home",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/",
+    "at": "2026-12-03T15:55:36Z",
+    "status": 200,
+    "dns_s": 0.006864,
+    "connect_s": 0.044183,
+    "tls_s": 0.128208,
+    "ttfb_s": 0.354015,
+    "total_s": 0.356776,
+    "size": 23987,
+    "cf_ray": "a643c1b13bb4ea62-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "calculate",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:36Z",
+    "status": 200,
+    "dns_s": 0.005161,
+    "connect_s": 0.043978,
+    "tls_s": 0.113856,
+    "ttfb_s": 0.361234,
+    "total_s": 0.363993,
+    "size": 10810,
+    "cf_ray": "a643c1b37df3ea6a-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "calculate",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/livewire/update",
+    "at": "2026-12-03T15:55:37Z",
+    "status": 200,
+    "dns_s": 0.00595,
+    "connect_s": 0.036806,
+    "tls_s": 0.099425,
+    "ttfb_s": 0.366481,
+    "total_s": 0.369592,
+    "size": 30374,
+    "cf_ray": "a643c1b5ba54bb9f-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "calculate",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/calculate",
+    "at": "2026-12-03T15:55:37Z",
+    "status": 200,
+    "dns_s": 0.00776,
+    "connect_s": 0.039037,
+    "tls_s": 0.096346,
+    "ttfb_s": 0.321048,
+    "total_s": 0.323126,
+    "size": 10810,
+    "cf_ray": "a643c1b80bc9d499-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "decode",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:37Z",
+    "status": 200,
+    "dns_s": 0.006589,
+    "connect_s": 0.040196,
+    "tls_s": 0.104975,
+    "ttfb_s": 0.331143,
+    "total_s": 0.35702,
+    "size": 32120,
+    "cf_ray": "a643c1ba287b7677-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "decode",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:38Z",
+    "status": 200,
+    "dns_s": 0.004988,
+    "connect_s": 0.035568,
+    "tls_s": 0.133525,
+    "ttfb_s": 0.473394,
+    "total_s": 0.482037,
+    "size": 58678,
+    "cf_ray": "a643c1bcbb52ea46-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "decode",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/?mode=decode&cf=RSSMRA85D12F205O",
+    "at": "2026-12-03T15:55:38Z",
+    "status": 200,
+    "dns_s": 0.005615,
+    "connect_s": 0.044667,
+    "tls_s": 0.148836,
+    "ttfb_s": 0.409324,
+    "total_s": 0.413556,
+    "size": 32114,
+    "cf_ray": "a643c1bfdb56ea51-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "rust",
+   "workload": "people",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-rs-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:39Z",
+    "status": 200,
+    "dns_s": 0.009913,
+    "connect_s": 0.045096,
+    "tls_s": 0.114028,
+    "ttfb_s": 0.334165,
+    "total_s": 0.334258,
+    "size": 9283,
+    "cf_ray": "a643c1c24c34ea37-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "php",
+   "workload": "people",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:39Z",
+    "status": 200,
+    "dns_s": 0.008462,
+    "connect_s": 0.0469,
+    "tls_s": 0.114308,
+    "ttfb_s": 0.41708,
+    "total_s": 0.420255,
+    "size": 18900,
+    "cf_ray": "a643c1c46f95ea65-FCO",
+    "colo": "FCO"
+   }
+  },
+  {
+   "service": "go",
+   "workload": "people",
+   "i": 30,
+   "sample": {
+    "url": "https://laravel-codicefiscale-go-showcase.onrender.com/people",
+    "at": "2026-12-03T15:55:39Z",
+    "status": 200,
+    "dns_s": 0.005849,
+    "connect_s": 0.042393,
+    "tls_s": 0.104873,
+    "ttfb_s": 0.338329,
+    "total_s": 0.338776,
+    "size": 9279,
+    "cf_ray": "a643c1c71d79fc3e-FCO",
+    "colo": "FCO"
+   }
+  }
+ ]
+}
