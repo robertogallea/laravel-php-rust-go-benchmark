@@ -117,6 +117,22 @@ VARIANTS = {
         # than CPUs bought no throughput and cost memory and tail latency (see overlays/php-octane/README.md).
         profile_env={"free": {"OCTANE_WORKERS": "1"}, "cpu1": {"OCTANE_WORKERS": "1"}},
     ),
+    # The Go showcase on laravel-go. Same conventions as Rust: PORT, SERVER_HOST, Host: localhost; the image
+    # makes its own APP_KEY when none is given, the harness passes the throwaway one like for the others.
+    "go": Variant(
+        name="go",
+        label="Go",
+        source="go-showcase",
+        port=10000,
+        env={
+            "APP_ENV": "production",
+            "APP_DEBUG": "false",
+            "APP_KEY": BENCH_APP_KEY,
+            "APP_URL": "http://localhost",
+            "SERVER_HOST": "0.0.0.0",
+            "PORT": "10000",
+        },
+    ),
 }
 
 def get_variant(name: str) -> Variant:

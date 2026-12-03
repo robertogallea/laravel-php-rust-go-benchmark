@@ -2,7 +2,7 @@
 
 The benchmark behind the post [Laravel for Rust, first look: the same app, measured against PHP](https://robertogallea.com/posts/development/laravel-for-rust-first-look). The post is not live yet, so the link will not resolve until it is published.
 
-It measures one app built once per stack: the Laravel PHP showcase of [`laravel-codicefiscale`](https://github.com/robertogallea/laravel-codicefiscale-showcase) and its twin on [Laravel for Rust](https://github.com/laravel/rust-framework) (`laravel-rust` 0.1.4), [`laravel-codicefiscale-rs-showcase`](https://github.com/robertogallea/laravel-codicefiscale-rs-showcase). A Laravel Go showcase joins as a further variant, which is a new entry in `bench/variants.py` and `bench/sources.py`.
+It measures one app built once per stack: the Laravel PHP showcase of [`laravel-codicefiscale`](https://github.com/robertogallea/laravel-codicefiscale-showcase) and its twin on [Laravel for Rust](https://github.com/laravel/rust-framework) (`laravel-rust` 0.1.4), [`laravel-codicefiscale-rs-showcase`](https://github.com/robertogallea/laravel-codicefiscale-rs-showcase). The Laravel Go showcase ([`laravel-codicefiscale-go-showcase`](https://github.com/robertogallea/laravel-codicefiscale-go-showcase), `go.laravel.com` v0.1.1) is the fifth variant, a plain entry in `bench/variants.py` and `bench/sources.py`.
 Each variant is built into a container from a pinned commit of the showcase repos and measured with [oha](https://github.com/hatoo/oha).
 The harness is Python and never modifies the showcase repos.
 
@@ -12,6 +12,7 @@ The harness is Python and never modifies the showcase repos.
 - `php-fpm-deployed`: the PHP showcase as it runs on Render (PHP 8.4.28, FPM and nginx, database sessions and cache).
 - `php-fpm-tuned`: the same image with standard production settings (opcache without timestamp checks, JIT, Laravel caches, static FPM pool, file sessions).
 - `php-octane-frankenphp`: the same PHP revision on Laravel Octane and FrankenPHP.
+- `go`: the Go showcase on Laravel Go (`go.laravel.com` v0.1.1, Go 1.27.1), as its own Dockerfile builds it.
 
 Every setting that differs is listed in `docs/variants.md` and `overlays/*/README.md`.
 Pinned commits are in `sources.lock.json` and `docs/setup-notes.md`.

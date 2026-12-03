@@ -11,8 +11,10 @@ _LINE = re.compile(r"^#(\d+) ([\d.]+) (.*)$")
 def parse_build_log(log: str, app_marker: str | None = None) -> dict:
     """Step durations from `docker build --progress=plain`. With `app_marker` (a regex, see Source.app_build_marker),
     the step whose output first matches it is split there: before it, downloads and dependency build; after it,
-    the app build and link."""
-    names, seconds, cached, compiling = {}, {}, set(), {}
+    the app build and link. A marker that matches a step header instead (a build that prints nothing, like
+    `go build`) makes that whole step the app build; what comes before it is then the sum of the steps before it
+    in the same stage."""
+    names, seconds, cached, compiling, header_hit = {}, {}, set(), {}, None
     order = []
     for line in log.splitlines():
         if m := _DONE.match(line):
@@ -23,6 +25,8 @@ def parse_build_log(log: str, app_marker: str | None = None) -> dict:
             if m[1] not in names:  # BuildKit repeats a step's header when other output interleaves
                 order.append(m[1])
             names[m[1]] = m[2]
+            if app_marker and header_hit is None and re.search(app_marker, m[2]):
+                header_hit = m[1]
         elif (m := _LINE.match(line)) and app_marker and re.search(app_marker, m[3]):
             compiling.setdefault(m[1], float(m[2]))
     steps = [{"name": names[i], "seconds": seconds.get(i), "cached": i in cached} for i in order]
@@ -30,6 +34,11 @@ def parse_build_log(log: str, app_marker: str | None = None) -> dict:
     for step_id, offset in compiling.items():
         total = seconds[step_id]
         split = {"before_app_crate_s": offset, "app_crate_s": round(total - offset, 3), "step_s": total}
+    if split is None and header_hit in seconds:
+        stage = names[header_hit].split(" ")[0]  # "[builder"
+        before = sum(seconds.get(i, 0.0) for i in order[:order.index(header_hit)] if names[i].startswith(stage + " "))
+        split = {"before_app_crate_s": round(before, 3), "app_crate_s": seconds[header_hit],
+                 "step_s": seconds[header_hit]}
     return {"steps": steps, "split": split}
 
 

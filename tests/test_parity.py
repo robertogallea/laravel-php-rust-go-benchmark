@@ -19,7 +19,7 @@ class FakeApp:
 
     def __init__(self, app, *, code="RSSMRA85D12F205O", people=None, home="<html>home</html>"):
         self.app, self.code, self.people, self.home = app, code, people, home
-        home_page = ('<meta name="csrf-token" content="T">' if app == "rust"
+        home_page = ('<meta name="csrf-token" content="T">' if app in ("rust", "go")
                      else '<div wire:snapshot="{}" ></div><i data-csrf="T"></i>')
         self.pages = {"/": home_page}
 
@@ -37,13 +37,14 @@ class FakeApp:
     def send(self, request):
         if request.method == "GET":
             return self.get(request.path)
-        body = page("rust_calculate.html") if self.app == "rust" else page("php_calculate.json")
+        body = page(f"{self.app}_calculate.html") if self.app in ("rust", "go") else page("php_calculate.json")
         return Response(200, body.replace("RSSMRA85D12F205O", self.code), {})
 
 
 def clients(**overrides):
     return {"rust": FakeApp("rust", **overrides.get("rust", {})),
-            "php-fpm-deployed": FakeApp("php", **overrides.get("php", {}))}
+            "php-fpm-deployed": FakeApp("php", **overrides.get("php", {})),
+            "go": FakeApp("go", **overrides.get("go", {}))}
 
 
 def test_collect_records_status_size_and_the_observed_value_for_every_workload():
@@ -79,6 +80,12 @@ def test_a_non_2xx_answer_is_a_mismatch():
     obs = observations()
     obs["rust"]["home"]["status"] = 500
     assert any("rust" in m and "home" in m and "500" in m for m in find_mismatches(obs))
+
+
+def test_the_go_variant_is_checked_on_its_own_pages_and_a_wrong_go_code_is_a_mismatch():
+    assert find_mismatches({"go": collect("go", FakeApp("go"), replay_times=2)}) == []
+    bad = {"go": collect("go", FakeApp("go", code="RSSMRA85D12F205Z"), replay_times=2)}
+    assert any(m.startswith("go calculate") for m in find_mismatches(bad))
 
 
 def test_the_table_lists_bytes_per_workload_per_variant():

@@ -76,7 +76,8 @@ def prepare_php_calculate(client) -> Request:
 
 
 # source name (see sources.SOURCES) -> how to prepare the calculate request
-CALCULATE_PREPARE = {"rust-showcase": prepare_rust_calculate, "php-showcase": prepare_php_calculate}
+CALCULATE_PREPARE = {"rust-showcase": prepare_rust_calculate, "php-showcase": prepare_php_calculate,
+                     "go-showcase": prepare_rust_calculate}  # the Go app answers the same form POST as Rust
 
 
 def replay_check(client, request: Request, times: int) -> int:

@@ -67,3 +67,38 @@ def test_each_source_declares_where_its_app_build_starts():
 
     assert re.search(SOURCES["rust-showcase"].app_build_marker, "#12 190.0 Compiling codice-fiscale-studio v0.1.0 (/app)")
     assert SOURCES["php-showcase"].app_build_marker is None
+
+
+GO_LOG = """\
+#13 [builder 4/7] RUN go mod download
+#13 DONE 34.0s
+
+#17 [builder 5/7] COPY . .
+#17 DONE 0.0s
+
+#18 [builder 6/7] RUN scripts/build-css.sh     && test -s public/css/app.css
+#18 36.15 Done in 60ms
+#18 DONE 36.3s
+
+#19 [builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/codice-fiscale-studio .
+#19 DONE 15.2s
+
+#24 [dataset 6/6] RUN mkdir -p /app/storage/codicefiscale
+#24 DONE 23.1s
+"""
+
+
+def test_a_build_step_that_prints_nothing_is_split_off_by_its_header_from_the_builder_steps_before_it():
+    # `go build` is silent: the app build is the whole step, the dependency part the builder steps before it.
+    split = parse_build_log(GO_LOG, app_marker=r"RUN CGO_ENABLED=0 go build")["split"]
+    assert split == {"before_app_crate_s": 70.3, "app_crate_s": 15.2, "step_s": 15.2}
+
+
+def test_the_go_source_declares_the_go_build_step_as_its_app_build():
+    import re
+
+    from bench.sources import SOURCES
+
+    header = '#19 [builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/codice-fiscale-studio .'
+    assert re.search(SOURCES["go-showcase"].app_build_marker, header)
+    assert parse_build_log(GO_LOG, app_marker=SOURCES["go-showcase"].app_build_marker)["split"]["app_crate_s"] == 15.2

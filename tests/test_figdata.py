@@ -13,7 +13,8 @@ ROWS = [row("php-fpm-tuned", rps=500), row("rust", rps=4000), row("php-fpm-deplo
 
 
 def test_variants_have_a_fixed_order_and_human_labels():
-    assert variant_order() == ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp"]
+    assert variant_order() == ["rust", "php-fpm-deployed", "php-fpm-tuned", "php-octane-frankenphp", "go"]
+    assert label("go") == "Go"
     assert label("php-fpm-deployed") == "PHP-FPM (as deployed)"
     assert label("php-octane-frankenphp") == "Octane (FrankenPHP)"
 
@@ -31,7 +32,7 @@ def test_a_new_variant_definition_joins_the_order_and_the_tables(monkeypatch):
 def test_per_workload_picks_one_cell_and_keeps_variant_order():
     data = per_workload(ROWS, "rps", profile="cpu1", concurrency=10)
     assert list(data) == ["home", "calculate"]
-    assert list(data["home"]) == variant_order()
+    assert list(data["home"]) == [v for v in variant_order() if v != "go"]  # ROWS holds no Go record
     assert data["home"]["rust"] == 4000
     assert data["calculate"] == {"rust": 2000}
 

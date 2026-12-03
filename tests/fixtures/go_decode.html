@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="YBIyMF9pdiNme1eSKLqpqrLCY67Z9ZcENAfLjosO">
+
+    <title>Codice Fiscale Studio · Go</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/alpine.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-sfondo font-sans text-inchiostro dark:bg-bosco-night dark:text-avorio" hx-headers='{"X-CSRF-TOKEN": "YBIyMF9pdiNme1eSKLqpqrLCY67Z9ZcENAfLjosO"}'>
+    <header class="border-b border-filigrana dark:border-filigrana-night">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+            <a
+                href="/"
+                class="flex items-center gap-3 text-lg font-semibold text-inchiostro dark:text-avorio"
+                aria-label="Back to the card"
+            >
+                
+<svg class="h-7 w-10 shrink-0" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="39" height="27" rx="4" class="fill-pergamena stroke-bosco dark:fill-pergamena-panel dark:stroke-salvia-bright" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="39" height="7.5" rx="4" class="fill-bosco dark:fill-salvia-bright" />
+    <rect x="4" y="13.5" width="20" height="2.4" rx="1.2" class="fill-salvia dark:fill-avorio" />
+    <rect x="4" y="18.5" width="14" height="2.4" rx="1.2" class="fill-filigrana dark:fill-filigrana-night" />
+</svg>
+                Codice Fiscale Studio · Go
+            </a>
+
+            <div class="flex items-center gap-4 text-sm">
+                <a
+                    href="https://laravel-codicefiscale-showcase.onrender.com/?mode=decode&amp;cf=RSSMRA85D12F205O"
+                    class="font-mono text-xs uppercase tracking-[0.15em] text-salvia hover:text-bosco dark:text-salvia-bright dark:hover:text-avorio"
+                    rel="noopener"
+                    data-twin
+                >PHP showcase &nearr;</a>
+
+                <nav class="flex items-center gap-2" aria-label="Language">
+                    
+                        
+                            <a href="/locale/en" aria-current="true" class="font-semibold">EN</a>
+                        
+                        <span class="text-filigrana dark:text-filigrana-night">/</span>
+                    
+                        
+                            <a href="/locale/it" class="text-salvia dark:text-salvia-bright">IT</a>
+                        
+                        
+                    
+                </nav>
+
+                <div class="relative" x-data="themeMenu()" @click.outside="open = false" @keydown.escape="open = false">
+                    <button
+                        type="button"
+                        class="rounded-md border border-filigrana px-2 py-1 text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+                        aria-haspopup="menu"
+                        :aria-expanded="open"
+                        @click="open = !open"
+                    >Theme</button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        role="menu"
+                        class="absolute right-0 z-10 mt-2 w-36 rounded-md border border-filigrana bg-pergamena py-1 shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+                    >
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'light' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'light'"
+                                @click="choose('light')"
+                            >Light</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'dark' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'dark'"
+                                @click="choose('dark')"
+                            >Dark</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'system' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'system'"
+                                @click="choose('system')"
+                            >System</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+        
+<div class="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+    <div class="relative overflow-hidden rounded-2xl border border-filigrana bg-pergamena shadow-[0_18px_40px_-24px_rgba(18,59,44,0.45)] dark:border-filigrana-night dark:bg-pergamena-panel">
+        <div class="flex items-center justify-between bg-bosco px-6 py-3 dark:bg-bosco-night">
+            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-pergamena/80">Demonstration card</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-pergamena/80">Ed. 2026</span>
+        </div>
+
+        <div class="px-6 py-8 sm:px-10 sm:py-10">
+            <h1 class="text-3xl font-semibold">Codice Fiscale Studio · Go</h1>
+            <p class="mt-2 max-w-lg font-serif text-inchiostro/80 dark:text-avorio/80">A showcase of every laravel-codicefiscale feature, in Rust.</p>
+
+            <script src="/js/birthplace-box.js"></script>
+            <div id="hero-tool" class="mt-8" x-data="{ mode: 'decode' }">
+                <div role="tablist" class="flex gap-6 border-b border-filigrana dark:border-filigrana-night">
+                    
+                        <button
+                            type="button"
+                            role="tab"
+                            class="-mb-px border-b-2 px-1 pb-2 font-medium"
+                            :class="mode === 'calculate' ? 'border-bosco text-bosco dark:border-salvia-bright dark:text-salvia-bright' : 'border-transparent text-salvia hover:text-bosco dark:text-salvia dark:hover:text-salvia-bright'"
+                            :aria-selected="mode === 'calculate'"
+                            @click="mode = 'calculate'"
+                        >Calculate</button>
+                    
+                        <button
+                            type="button"
+                            role="tab"
+                            class="-mb-px border-b-2 px-1 pb-2 font-medium"
+                            :class="mode === 'decode' ? 'border-bosco text-bosco dark:border-salvia-bright dark:text-salvia-bright' : 'border-transparent text-salvia hover:text-bosco dark:text-salvia dark:hover:text-salvia-bright'"
+                            :aria-selected="mode === 'decode'"
+                            @click="mode = 'decode'"
+                        >Decode</button>
+                    
+                </div>
+
+                <div role="tabpanel" x-show="mode === 'calculate'">
+                    
+                    <div id="calculate-panel" class="mt-6">
+                        <form method="post" action="/calculate" hx-post="/calculate" hx-target="#calculate-panel" hx-swap="outerHTML" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="_token" value="YBIyMF9pdiNme1eSKLqpqrLCY67Z9ZcENAfLjosO">
+
+                            
+                                <div>
+                                    <label for="calculate-first_name" class="block text-sm font-medium">First name</label>
+                                    <input id="calculate-first_name" name="first_name" type="text" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                    
+                                </div>
+                            
+                                <div>
+                                    <label for="calculate-last_name" class="block text-sm font-medium">Last name</label>
+                                    <input id="calculate-last_name" name="last_name" type="text" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                    
+                                </div>
+                            
+
+                            <div>
+                                <label for="calculate-birth_date" class="block text-sm font-medium">Birth date</label>
+                                <input id="calculate-birth_date" name="birth_date" type="date" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                
+                            </div>
+
+                            <fieldset>
+                                <legend class="block text-sm font-medium">Gender</legend>
+                                <div class="mt-1 flex gap-6">
+                                    
+                                        <label class="flex items-center gap-2">
+                                            <input type="radio" name="gender" value="M" checked>
+                                            Male
+                                        </label>
+                                    
+                                        <label class="flex items-center gap-2">
+                                            <input type="radio" name="gender" value="F" >
+                                            Female
+                                        </label>
+                                    
+                                </div>
+                                
+                            </fieldset>
+
+                            
+<div class="relative" x-data="birthplaceBox()" @click.outside="open = false" @keydown.escape="open = false">
+    <label for="calculate-birth_place" class="block text-sm font-medium">Birth place</label>
+    <input type="hidden" name="birth_place_code" value="" x-ref="code">
+    <input
+        id="calculate-birth_place"
+        name="q"
+        type="text"
+        value=""
+        placeholder="Search a comune or country…"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="calculate-birth_place-options"
+        :aria-expanded="open"
+        class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night"
+        x-ref="input"
+        hx-get="/birthplaces"
+        hx-trigger="input changed delay:250ms, focus"
+        hx-target="#calculate-birth_place-options"
+        hx-swap="innerHTML"
+        hx-replace-url="false"
+        @input="typed()"
+        @keydown.arrow-down.prevent="move(1)"
+        @keydown.arrow-up.prevent="move(-1)"
+        @keydown.enter="pick($event)"
+    >
+    <ul
+        id="calculate-birth_place-options"
+        role="listbox"
+        x-ref="list"
+        x-show="open"
+        x-cloak
+        @htmx:after-swap="afterSwap()"
+        @click="choose($event.target.closest('[role=option]'))"
+        class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-filigrana bg-pergamena shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+    ></ul>
+    
+</div>
+
+
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Generate</button>
+                            </div>
+                        </form>
+
+                        
+                    </div>
+                    
+                </div>
+
+                <div role="tabpanel" x-show="mode === 'decode'" x-cloak>
+                    
+                    <div id="decode-panel" class="mt-6">
+                        <form method="get" action="/" hx-get="/" hx-target="#decode-panel" hx-swap="outerHTML" hx-push-url="true" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="mode" value="decode">
+                            
+                            <div>
+                                <label for="decode-cf" class="block text-sm font-medium">Codice fiscale</label>
+                                <input id="decode-cf" name="cf" type="text" value="RSSMRA85D12F205O" placeholder="e.g. RSSMRA95E05F205Z" autocomplete="off" spellcheck="false" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 font-mono uppercase dark:border-filigrana-night dark:bg-bosco-night">
+                            </div>
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Decode</button>
+                            </div>
+                        </form>
+
+                        
+                            <div class="mt-6 space-y-4" data-decode-result>
+                                
+
+<div class="flex flex-wrap items-center gap-3" data-codice-fiscale-breakdown>
+    <div class="flex rounded-md border border-filigrana font-mono text-lg tracking-wider dark:border-filigrana-night" aria-label="RSSMRA85D12F205O">
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                data-segment="surname"
+                tabindex="0"
+                aria-describedby="tip-surname"
+            >
+                RSS
+                <span
+                    id="tip-surname"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Surname code — the first three consonants of the surname.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200"
+                data-segment="name"
+                tabindex="0"
+                aria-describedby="tip-name"
+            >
+                MRA
+                <span
+                    id="tip-name"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Name code — three letters taken from the first name.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200"
+                data-segment="date_gender"
+                tabindex="0"
+                aria-describedby="tip-date_gender"
+            >
+                85D12
+                <span
+                    id="tip-date_gender"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Birth year, month, and day — the day is offset by 40 for a female birth date.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
+                data-segment="birthplace"
+                tabindex="0"
+                aria-describedby="tip-birthplace"
+            >
+                F205
+                <span
+                    id="tip-birthplace"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Birthplace code — the cadastral code of the comune or country of birth.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200"
+                data-segment="checksum"
+                tabindex="0"
+                aria-describedby="tip-checksum"
+            >
+                O
+                <span
+                    id="tip-checksum"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Check character — computed from the other 15, used to detect typos.</span>
+            </span>
+        
+    </div>
+
+    <button
+        type="button"
+        class="rounded-md border border-filigrana px-3 py-1 text-sm text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+        x-data="{ copied: false }"
+        @click="navigator.clipboard.writeText('RSSMRA85D12F205O'); copied = true; setTimeout(() => copied = false, 1500)"
+    >
+        <span x-show="!copied">Copy</span>
+        <span x-show="copied" x-cloak>Copied!</span>
+    </button>
+</div>
+
+                                <dl class="max-w-lg divide-y divide-filigrana text-sm dark:divide-filigrana-night">
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Gender</dt>
+                                        <dd data-decoded="gender">Male</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Birth date</dt>
+                                        <dd data-decoded="birth_date">1985-04-12</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Birth place</dt>
+                                        <dd data-decoded="birth_place">MILANO</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Omocodia variant</dt>
+                                        <dd data-decoded="omocodia" data-omocodia="false">No</dd>
+                                    </div>
+                                </dl>
+                                <div class="max-w-lg" data-match-toggle>
+                                    <a
+                                        href="/?mode=decode&amp;cf=RSSMRA85D12F205O&amp;match=1"
+                                        hx-get="/?mode=decode&amp;cf=RSSMRA85D12F205O&amp;match=1"
+                                        hx-target="#decode-panel"
+                                        hx-swap="outerHTML"
+                                        hx-push-url="true"
+                                        role="switch"
+                                        aria-checked="false"
+                                        class="inline-flex items-center gap-3 text-sm font-medium"
+                                    >
+                                        <span aria-hidden="true" class="relative h-5 w-9 rounded-full bg-filigrana dark:bg-filigrana-night">
+                                            <span class="absolute top-0.5 h-4 w-4 rounded-full bg-pergamena left-0.5"></span>
+                                        </span>
+                                        Also check against a person
+                                    </a>
+                                </div>
+
+                                
+                            </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2 class="text-xl font-semibold">Explore every feature</h2>
+
+        <ol class="mt-4 divide-y divide-filigrana border-y border-filigrana dark:divide-filigrana-night dark:border-filigrana-night">
+            
+                <li>
+                    <a
+                        href="/"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">CF·1</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Calculate</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">Generate a codice fiscale from a name, birth date, gender, and birthplace.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/?mode=decode"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">CF·2</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Decode</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">Decode an existing code into gender, birth date, and birthplace, with a specific reason for any failure.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/?mode=decode&amp;match=1"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">CF·3</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Person matching</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">Check a decoded code against a person&#039;s own name, birth date, birthplace, and gender, field by field.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/explore/omocodia"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">OM</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Omocodia playground</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">Toggle any of the 7 substitutable digit positions and watch the resulting variant stay equivalent to the canonical code.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/explore/repositories"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">RS</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Repository-swap demo</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">Resolve the same fixed code under two different BirthPlaceRepository bindings - the real one and a fictional one.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/explore/birth-date-resolver"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">BD</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Birth-year resolution playground</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">Adjust the maximum plausible age and watch the resolver pick between an ambiguous two-digit year&#039;s two candidates.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/explore/birthplace-history"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">BH</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">Birthplace history</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">See a comune&#039;s renamed/reprovinced identity resolve correctly by date, and &quot;never existed&quot; distinguished from &quot;wrong date.&quot;</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/explore/validation-rule"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">VR</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">The plain validation rule</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">The bare CodiceFiscaleRule in an ordinary form validation - the simplest possible integration.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a
+                        href="/people"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">PD</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">People directory</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">A real model with a CodiceFiscaleColumn, seeded, listed, and creatable.</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            
+        </ol>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-10">
+        
+            <p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of 3 Dec 2026</p>
+        
+    </footer>
+</body>
+</html>

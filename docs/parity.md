@@ -6,9 +6,9 @@ It works on any set of variants (`bench parity --variants rust php-fpm-deployed 
 
 ## Result
 
-Every app returns the same values on all four workloads.
-Calculating Mario Rossi, born 1985-04-12 in Milano (F205), gives `RSSMRA85D12F205O` in both.
-Decoding `RSSMRA85D12F205O` gives Male, 1985-04-12, MILANO, and no omocodia variant, in both.
+Every app returns the same values on all four workloads, including the Go app (checked on 2026-12-03 against the provisional Go lock, commit `abd8cde`, 50 calculate replays per variant).
+Calculating Mario Rossi, born 1985-04-12 in Milano (F205), gives `RSSMRA85D12F205O` in all.
+Decoding `RSSMRA85D12F205O` gives Male, 1985-04-12, MILANO, and no omocodia variant, in all.
 `/people` lists the same three rows in the same order: Giulia Bianchi `BNCGLI90P63F839R`, Mario Rossi `RSSMRA85D12F205O`, Luca Verdi `VRDLCU78T01L219R`.
 The birthplace dataset is the same release assets in both (19,894 municipalities, 285 foreign countries).
 
@@ -16,7 +16,7 @@ The birthplace dataset is the same release assets in both (19,894 municipalities
 
 `/`, decode and `/people` are the same plain GET in every app.
 Calculate has no GET in either app, so the harness prepares one fixed request per container and oha replays it.
-In the Rust app calculate is a form POST to `/calculate` with a session cookie, a CSRF token and the htmx header, which is what the page's own form sends.
+In the Rust and Go apps calculate is a form POST to `/calculate` with a session cookie, a CSRF token and the htmx header, which is what the page's own form sends.
 In the PHP app calculate is a Livewire call: a JSON POST to `/livewire/update` with the session cookie, the CSRF token, the component snapshot taken from `/` and a `generate` call with the five field values.
 The cookie, token and snapshot come from one GET of `/` when the container starts, and the request is then fixed.
 Before every load run the request is replayed 50 times and each answer must be 2xx and contain the correct code, so a request that only works once never reaches the timer.
@@ -24,12 +24,12 @@ A 20 second run at 50 connections ended with 200 as the only status code in both
 
 ## Response sizes
 
-| workload | Rust | PHP (FPM, as deployed) |
-|---|---|---|
-| `/` | 23,993 B | 50,721 B |
-| decode | 32,120 B | 58,011 B |
-| `/people` | 9,283 B | 18,432 B |
-| calculate | 10,810 B | 30,374 B |
+| workload | Rust | PHP (FPM, as deployed) | Go |
+|---|---|---|---|
+| `/` | 23,993 B | 50,721 B | 23,987 B |
+| decode | 32,120 B | 58,011 B | 32,114 B |
+| `/people` | 9,283 B | 18,432 B | 9,279 B |
+| calculate | 10,810 B | 30,374 B | 10,810 B |
 
 The sizes are raw HTML. oha asks for compressed bodies by default and FrankenPHP's Caddy then answers with zstd (the home page shrank from 50.7 KB to 7.5 KB), while nginx and the Rust server send plain bodies. The load runs therefore send `Accept-Encoding: identity` on every request in every variant.
 The calculate sizes depend on the protocol.

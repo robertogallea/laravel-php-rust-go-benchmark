@@ -278,13 +278,14 @@ def test_container_without_a_readable_cgroup_fails_the_run_instead_of_saving_it_
 def test_run_takes_an_oha_cpuset_option_and_a_plan_in_round_robin_order():
     from bench.cli import build_parser, plan_run
     from bench.matrix import run_order
+    from bench.variants import VARIANTS
 
     args = build_parser().parse_args(["run", "--oha-cpuset", "0,1,3", "--runs", "2", "--concurrencies", "10",
                                       "--workloads", "home", "--profiles", "cpu1"])
     assert args.oha_cpuset == "0,1,3"
     assert build_parser().parse_args(["run"]).oha_cpuset is None
     plan = plan_run(args)
-    assert [r for _, r in run_order(plan.cells, plan.protocol)] == [1, 1, 1, 1, 2, 2, 2, 2]
+    assert [r for _, r in run_order(plan.cells, plan.protocol)] == [1] * len(VARIANTS) + [2] * len(VARIANTS)
 
 
 def test_every_request_asks_for_an_uncompressed_body_so_no_variant_spends_cpu_compressing(tmp_path):

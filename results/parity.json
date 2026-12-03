@@ -1,10 +1,59 @@
 {
  "commits": {
+  "go-showcase": "abd8cde5569cc7890b5405e2712d2f96ee2c3a15",
   "php-showcase": "ba601b0af96c7372cce924b74d457bf2f547dcee",
   "rust-showcase": "7f59eb9701d9197dd9d5339162edf2a4efb43506"
  },
  "mismatches": [],
  "variants": {
+  "go": {
+   "calculate": {
+    "bytes": 10810,
+    "method": "POST",
+    "observed": "RSSMRA85D12F205O",
+    "path": "/calculate",
+    "replays": 50,
+    "status": 200
+   },
+   "decode": {
+    "bytes": 32114,
+    "method": "GET",
+    "observed": {
+     "Birth date": "1985-04-12",
+     "Birth place": "MILANO",
+     "Gender": "Male",
+     "Omocodia variant": "No"
+    },
+    "path": "/?mode=decode&cf=RSSMRA85D12F205O",
+    "status": 200
+   },
+   "home": {
+    "bytes": 23987,
+    "method": "GET",
+    "path": "/",
+    "status": 200
+   },
+   "people": {
+    "bytes": 9279,
+    "method": "GET",
+    "observed": [
+     [
+      "Giulia Bianchi",
+      "BNCGLI90P63F839R"
+     ],
+     [
+      "Mario Rossi",
+      "RSSMRA85D12F205O"
+     ],
+     [
+      "Luca Verdi",
+      "VRDLCU78T01L219R"
+     ]
+    ],
+    "path": "/people",
+    "status": 200
+   }
+  },
   "php-fpm-deployed": {
    "calculate": {
     "bytes": 30374,
