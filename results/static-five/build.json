@@ -1,0 +1,2569 @@
+{
+ "kind": "build",
+ "method": "docker build --no-cache --progress=plain (no --pull), throwaway tag",
+ "runs": [
+  {
+   "variant": "rust",
+   "profile": null,
+   "rep": 1,
+   "seconds": 181.96996072100592,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/rust:1.100-bookworm",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/9] FROM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/9] COPY Cargo.toml Cargo.lock build.rs* ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 21.6,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/9] COPY --parents database*/** ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/9] COPY src ./src",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 8/9] COPY scripts ./scripts",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/9] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 9/9] RUN scripts/build-css.sh     && test -s public/css/app.css     && cargo build --release --locked --bin codice-fiscale-studio",
+     "seconds": 155.4,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 23.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage",
+     "seconds": 0.2,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 84.66,
+   "app_crate_s": 70.74,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     9.55,
+     5.13,
+     2.85
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "rep": 1,
+   "seconds": 80.8103767010034,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context php:8.4-fpm-alpine] load metadata for php:8.4.28-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context php:8.4-fpm-alpine] php:8.4.28-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime  2/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx",
+     "seconds": 73.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.4,
+     "cached": true
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.6,
+     "cached": true
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 10.4,
+     "cached": false
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader",
+     "seconds": 16.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 3.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY docker/nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY docker/default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY docker/start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] RUN chmod +x /usr/local/bin/start-container     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan package:discover --ansi     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan migrate --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 5.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.9,
+     4.79,
+     2.92
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "rep": 1,
+   "seconds": 2.641591002990026,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  1/10] FROM docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  2/10] COPY php-tuned.ini /usr/local/etc/php/conf.d/zz-tuned.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  3/10] COPY php-fpm.conf.template /usr/local/etc/php-fpm-tuned.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  4/10] COPY nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  5/10] COPY default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  6/10] COPY start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  7/10] COPY status.php /opt/bench/status.php",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  8/10] RUN chmod +x /usr/local/bin/start-container     && touch /usr/local/etc/php-fpm.d/zz-tuned.conf     && chown www-data:www-data /usr/local/etc/php-fpm.d/zz-tuned.conf",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  9/10] RUN --mount=from=composer:2.8,source=/usr/bin/composer,target=/usr/bin/composer     cd /app && composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction",
+     "seconds": 1.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0 10/10] RUN cd /app     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=               DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan route:cache && php artisan event:cache && php artisan view:cache     && chown -R www-data:www-data bootstrap/cache storage/framework/views",
+     "seconds": 0.9,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.58,
+     4.73,
+     2.91
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "rep": 1,
+   "seconds": 36.19049916201038,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN install-php-extensions zip pdo_sqlite dom pcntl",
+     "seconds": 31.9,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer require laravel/octane:2.23.0 --update-no-dev --ignore-platform-req=ext-sockets --no-interaction --no-progress --no-scripts --optimize-autoloader",
+     "seconds": 18.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 6.6,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 3.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=vendor /app/composer.json /app/composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY --from=overlay php-opcache.ini /usr/local/etc/php/conf.d/zz-bench-opcache.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY --from=overlay start-octane /usr/local/bin/start-octane",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-octane     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan package:discover --ansi     && php artisan octane:install --server=frankenphp --no-interaction     && php artisan migrate --force     && php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.4,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.54,
+     4.67,
+     2.96
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "go",
+   "profile": null,
+   "rep": 1,
+   "seconds": 106.67067945399322,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/golang:1.27.1-bookworm",
+     "seconds": 0.8,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/7] FROM docker.io/library/golang:1.27.1-bookworm@sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/7] WORKDIR /src",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/7] COPY go.mod go.sum ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/8] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/7] RUN go mod download",
+     "seconds": 32.9,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/8] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 18.7,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/7] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/7] RUN scripts/build-css.sh     && test -s public/css/app.css",
+     "seconds": 33.8,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/codice-fiscale-studio .",
+     "seconds": 14.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/8] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/8] COPY --from=builder --chown=app:app /src/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN unset OTEL_EXPORTER_OTLP_TRACES_ENDPOINT OTEL_EXPORTER_OTLP_ENDPOINT     && mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 22.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/8] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/8] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/8] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/app storage/framework storage/logs     && chown -R app:app storage",
+     "seconds": 0.2,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 66.7,
+   "app_crate_s": 14.8,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.72,
+     4.59,
+     3.1
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": null,
+   "rep": 2,
+   "seconds": 179.63345818399102,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/rust:1.100-bookworm",
+     "seconds": 0.8,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/9] FROM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/9] COPY Cargo.toml Cargo.lock build.rs* ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/9] COPY --parents database*/** ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 20.2,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/9] COPY src ./src",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[builder 8/9] COPY scripts ./scripts",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/9] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 9/9] RUN scripts/build-css.sh     && test -s public/css/app.css     && cargo build --release --locked --bin codice-fiscale-studio",
+     "seconds": 154.7,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 22.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage",
+     "seconds": 0.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 84.55,
+   "app_crate_s": 70.15,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     8.48,
+     6.26,
+     3.97
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "rep": 2,
+   "seconds": 69.89738794000004,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context php:8.4-fpm-alpine] load metadata for php:8.4.28-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context php:8.4-fpm-alpine] php:8.4.28-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  1/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader",
+     "seconds": 14.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.2,
+     "cached": true
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.4,
+     "cached": true
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 7.7,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx",
+     "seconds": 65.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 4.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY docker/nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY docker/default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY docker/start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] RUN chmod +x /usr/local/bin/start-container     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan package:discover --ansi     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan migrate --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.72,
+     5.24,
+     3.78
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "rep": 2,
+   "seconds": 2.54029938900203,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  1/10] FROM docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  2/10] COPY php-tuned.ini /usr/local/etc/php/conf.d/zz-tuned.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  3/10] COPY php-fpm.conf.template /usr/local/etc/php-fpm-tuned.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  4/10] COPY nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  5/10] COPY default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  6/10] COPY start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  7/10] COPY status.php /opt/bench/status.php",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  8/10] RUN chmod +x /usr/local/bin/start-container     && touch /usr/local/etc/php-fpm.d/zz-tuned.conf     && chown www-data:www-data /usr/local/etc/php-fpm.d/zz-tuned.conf",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  9/10] RUN --mount=from=composer:2.8,source=/usr/bin/composer,target=/usr/bin/composer     cd /app && composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction",
+     "seconds": 1.1,
+     "cached": false
+    },
+    {
+     "name": "[stage-0 10/10] RUN cd /app     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=               DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan route:cache && php artisan event:cache && php artisan view:cache     && chown -R www-data:www-data bootstrap/cache storage/framework/views",
+     "seconds": 0.8,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.5,
+     5.17,
+     3.76
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "rep": 2,
+   "seconds": 38.27207591300248,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN install-php-extensions zip pdo_sqlite dom pcntl",
+     "seconds": 34.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 6.5,
+     "cached": false
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer require laravel/octane:2.23.0 --update-no-dev --ignore-platform-req=ext-sockets --no-interaction --no-progress --no-scripts --optimize-autoloader",
+     "seconds": 18.2,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 4.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=vendor /app/composer.json /app/composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY --from=overlay php-opcache.ini /usr/local/etc/php/conf.d/zz-bench-opcache.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY --from=overlay start-octane /usr/local/bin/start-octane",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-octane     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan package:discover --ansi     && php artisan octane:install --server=frankenphp --no-interaction     && php artisan migrate --force     && php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.4,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     2.97,
+     4.84,
+     3.7
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "go",
+   "profile": null,
+   "rep": 2,
+   "seconds": 98.31786651999573,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/golang:1.27.1-bookworm",
+     "seconds": 0.8,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/7] FROM docker.io/library/golang:1.27.1-bookworm@sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/7] WORKDIR /src",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/7] COPY go.mod go.sum ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/7] RUN go mod download",
+     "seconds": 21.7,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/8] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/8] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 21.8,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/7] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/7] RUN scripts/build-css.sh     && test -s public/css/app.css",
+     "seconds": 35.8,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/codice-fiscale-studio .",
+     "seconds": 14.4,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/8] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.7,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/8] COPY --from=builder --chown=app:app /src/public ./public",
+     "seconds": 0.6,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.6,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN unset OTEL_EXPORTER_OTLP_TRACES_ENDPOINT OTEL_EXPORTER_OTLP_ENDPOINT     && mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 23.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/8] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/8] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/8] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/app storage/framework storage/logs     && chown -R app:app storage",
+     "seconds": 0.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 57.5,
+   "app_crate_s": 14.4,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     1.93,
+     3.96,
+     3.5
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "rust",
+   "profile": null,
+   "rep": 3,
+   "seconds": 181.80837405700004,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/rust:1.100-bookworm",
+     "seconds": 1.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/9] FROM docker.io/library/rust:1.100-bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[builder 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/9] COPY Cargo.toml Cargo.lock build.rs* ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/9] COPY --parents database*/** ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 20.7,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/9] COPY src ./src",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/9] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[builder 8/9] COPY scripts ./scripts",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/9] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 9/9] RUN scripts/build-css.sh     && test -s public/css/app.css     && cargo build --release --locked --bin codice-fiscale-studio",
+     "seconds": 155.9,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/9] COPY --from=builder /app/target/release/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/9] COPY --from=builder --chown=app:app /app/resources ./resources",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/9] COPY --from=builder --chown=app:app /app/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 23.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/9] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/9] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 9/9] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/framework storage/logs storage/app     && chown -R app:app storage",
+     "seconds": 0.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 84.49,
+   "app_crate_s": 71.41,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     7.62,
+     5.87,
+     4.3
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "rep": 3,
+   "seconds": 74.40468279199558,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context php:8.4-fpm-alpine] load metadata for php:8.4.28-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context php:8.4-fpm-alpine] php:8.4.28-fpm-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 9.7,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.4,
+     "cached": true
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader",
+     "seconds": 15.6,
+     "cached": false
+    },
+    {
+     "name": "[runtime  2/11] RUN apk add --no-cache nginx gettext libzip-dev libxml2-dev sqlite-dev     && docker-php-ext-install pdo_sqlite zip dom     && mkdir -p /run/nginx /var/lib/nginx /tmp/nginx",
+     "seconds": 70.2,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.9,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 4.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY docker/nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY docker/default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY docker/start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] RUN chmod +x /usr/local/bin/start-container     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan package:discover --ansi     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan migrate --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 2.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     4.21,
+     5.19,
+     4.17
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "rep": 3,
+   "seconds": 3.122035573993344,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  1/10] FROM docker.io/bench/php-fpm-deployed:ba601b0",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  2/10] COPY php-tuned.ini /usr/local/etc/php/conf.d/zz-tuned.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  3/10] COPY php-fpm.conf.template /usr/local/etc/php-fpm-tuned.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  4/10] COPY nginx.conf /etc/nginx/nginx.conf",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  5/10] COPY default.conf.template /etc/nginx/http.d/default.conf.template",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  6/10] COPY start-container /usr/local/bin/start-container",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  7/10] COPY status.php /opt/bench/status.php",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  8/10] RUN chmod +x /usr/local/bin/start-container     && touch /usr/local/etc/php-fpm.d/zz-tuned.conf     && chown www-data:www-data /usr/local/etc/php-fpm.d/zz-tuned.conf",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[stage-0  9/10] RUN --mount=from=composer:2.8,source=/usr/bin/composer,target=/usr/bin/composer     cd /app && composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction",
+     "seconds": 1.1,
+     "cached": false
+    },
+    {
+     "name": "[stage-0 10/10] RUN cd /app     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=               DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan route:cache && php artisan event:cache && php artisan view:cache     && chown -R www-data:www-data bootstrap/cache storage/framework/views",
+     "seconds": 1.2,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     3.95,
+     5.12,
+     4.16
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "rep": 3,
+   "seconds": 43.85219563099963,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load .dockerignore",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 1/9] FROM docker.io/library/node:22-alpine",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[vendor 1/4] FROM docker.io/library/composer:2.8",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  1/11] FROM docker.io/dunglas/frankenphp@sha256:f81693fa548684eb12964eeab78d86325b75c5cd91289c09ffc4dd4404a641e5",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 2/9] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[vendor 2/4] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime  2/11] WORKDIR /app",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[context overlay] load from client",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.2,
+     "cached": false
+    },
+    {
+     "name": "[vendor 3/4] COPY composer.json composer.lock ./",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.5,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[assets 3/9] COPY package.json package-lock.json ./",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  3/11] RUN install-php-extensions zip pdo_sqlite dom pcntl",
+     "seconds": 36.5,
+     "cached": false
+    },
+    {
+     "name": "[vendor 4/4] RUN --mount=type=secret,id=composer_auth,dst=/run/secrets/composer_auth     COMPOSER_AUTH=\"$(cat /run/secrets/composer_auth)\"     composer require laravel/octane:2.23.0 --update-no-dev --ignore-platform-req=ext-sockets --no-interaction --no-progress --no-scripts --optimize-autoloader",
+     "seconds": 20.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 4/9] RUN npm ci",
+     "seconds": 6.6,
+     "cached": false
+    },
+    {
+     "name": "[assets 5/9] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.5,
+     "cached": false
+    },
+    {
+     "name": "[assets 6/9] COPY vite.config.js ./",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[assets 7/9] COPY resources ./resources",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 8/9] COPY public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[assets 9/9] RUN npm run build",
+     "seconds": 4.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  4/11] COPY --from=vendor /app/vendor ./vendor",
+     "seconds": 0.4,
+     "cached": false
+    },
+    {
+     "name": "[runtime  5/11] COPY . .",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  6/11] COPY --from=vendor /app/composer.json /app/composer.lock ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  7/11] COPY --from=assets /app/public/build ./public/build",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  8/11] COPY --from=overlay php-opcache.ini /usr/local/etc/php/conf.d/zz-bench-opcache.ini",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime  9/11] COPY --from=overlay start-octane /usr/local/bin/start-octane",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 10/11] ADD https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ANPR_archivio_comuni.csv     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_comuni_soppressi.json     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/tabella_2_statiesteri.xlsx     https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources/ISTAT_storico_paesi_esteri.json     /tmp/anpr/",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 11/11] RUN chmod +x /usr/local/bin/start-octane     && mkdir -p storage/app/codicefiscale storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache     && touch database/database.sqlite     && export APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DB_CONNECTION=sqlite DB_DATABASE=/app/database/database.sqlite     && php artisan package:discover --ansi     && php artisan octane:install --server=frankenphp --no-interaction     && php artisan migrate --force     && php artisan db:seed --class=Database\\\\Seeders\\\\ProductionDemoSeeder --force     && php artisan codice-fiscale:import-places /tmp/anpr/ANPR_archivio_comuni.csv /tmp/anpr/ISTAT_comuni_soppressi.json /tmp/anpr/tabella_2_statiesteri.xlsx /tmp/anpr/ISTAT_storico_paesi_esteri.json     && rm -rf /tmp/anpr     && chown -R www-data:www-data bootstrap/cache database storage",
+     "seconds": 4.9,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": null,
+   "app_crate_s": null,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     2.49,
+     4.58,
+     4.02
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  },
+  {
+   "variant": "go",
+   "profile": null,
+   "rep": 3,
+   "seconds": 96.92501356999855,
+   "steps": [
+    {
+     "name": "[internal] load build definition from Dockerfile",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[internal] load metadata for docker.io/library/golang:1.27.1-bookworm",
+     "seconds": 0.8,
+     "cached": false
+    },
+    {
+     "name": "[internal] load .dockerignore",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 1/7] FROM docker.io/library/golang:1.27.1-bookworm@sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 2/7] WORKDIR /src",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[dataset 1/6] FROM docker.io/library/debian:bookworm-slim",
+     "seconds": null,
+     "cached": true
+    },
+    {
+     "name": "[internal] load build context",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 3/7] COPY go.mod go.sum ./",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 4/7] RUN go mod download",
+     "seconds": 22.2,
+     "cached": false
+    },
+    {
+     "name": "[runtime 2/8] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app",
+     "seconds": 0.3,
+     "cached": false
+    },
+    {
+     "name": "[runtime 3/8] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*",
+     "seconds": 21.7,
+     "cached": false
+    },
+    {
+     "name": "[dataset 3/6] WORKDIR /app",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 5/7] COPY . .",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[builder 6/7] RUN scripts/build-css.sh     && test -s public/css/app.css",
+     "seconds": 35.0,
+     "cached": false
+    },
+    {
+     "name": "[builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/codice-fiscale-studio .",
+     "seconds": 14.7,
+     "cached": false
+    },
+    {
+     "name": "[dataset 4/6] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[runtime 4/8] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio",
+     "seconds": 0.1,
+     "cached": false
+    },
+    {
+     "name": "[dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 5/8] COPY --from=builder --chown=app:app /src/public ./public",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[dataset 6/6] RUN unset OTEL_EXPORTER_OTLP_TRACES_ENDPOINT OTEL_EXPORTER_OTLP_ENDPOINT     && mkdir -p /app/storage/codicefiscale     && echo \"dataset refresh: none\"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 \"https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources\" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c \"import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()\" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill \"$(cat /tmp/shim.pid)\"     && test -s \"/app/storage/codicefiscale/places.json\"",
+     "seconds": 22.8,
+     "cached": false
+    },
+    {
+     "name": "[runtime 6/8] COPY --from=dataset --chown=app:app /app/storage ./storage",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 7/8] COPY docker/entrypoint.sh /usr/local/bin/entrypoint",
+     "seconds": 0.0,
+     "cached": false
+    },
+    {
+     "name": "[runtime 8/8] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/app storage/framework storage/logs     && chown -R app:app storage",
+     "seconds": 0.1,
+     "cached": false
+    }
+   ],
+   "before_app_crate_s": 57.3,
+   "app_crate_s": 14.7,
+   "conditions": {
+    "nproc": 22,
+    "loadavg": [
+     2.01,
+     3.81,
+     3.79
+    ],
+    "containers": [
+     "nexus-compose-mcpo-1 nexus-mcpo",
+     "nexus-compose-neo4j-1 neo4j:5-community",
+     "nexus-compose-open-webui-1 ghcr.io/open-webui/open-webui:main",
+     "nexus-compose-postgres-1 postgres:16-alpine"
+    ]
+   }
+  }
+ ],
+ "summary": [
+  {
+   "variant": "rust",
+   "profile": null,
+   "seconds": {
+    "median": 181.80837405700004,
+    "raw": [
+     181.96996072100592,
+     179.63345818399102,
+     181.80837405700004
+    ],
+    "min": 179.63345818399102,
+    "max": 181.96996072100592
+   },
+   "before_app_crate_s": {
+    "median": 84.55,
+    "raw": [
+     84.66,
+     84.55,
+     84.49
+    ],
+    "min": 84.49,
+    "max": 84.66
+   },
+   "app_crate_s": {
+    "median": 70.74,
+    "raw": [
+     70.74,
+     70.15,
+     71.41
+    ],
+    "min": 70.15,
+    "max": 71.41
+   }
+  },
+  {
+   "variant": "php-fpm-deployed",
+   "profile": null,
+   "seconds": {
+    "median": 74.40468279199558,
+    "raw": [
+     80.8103767010034,
+     69.89738794000004,
+     74.40468279199558
+    ],
+    "min": 69.89738794000004,
+    "max": 80.8103767010034
+   },
+   "before_app_crate_s": null,
+   "app_crate_s": null
+  },
+  {
+   "variant": "php-fpm-tuned",
+   "profile": null,
+   "seconds": {
+    "median": 2.641591002990026,
+    "raw": [
+     2.641591002990026,
+     2.54029938900203,
+     3.122035573993344
+    ],
+    "min": 2.54029938900203,
+    "max": 3.122035573993344
+   },
+   "before_app_crate_s": null,
+   "app_crate_s": null
+  },
+  {
+   "variant": "php-octane-frankenphp",
+   "profile": null,
+   "seconds": {
+    "median": 38.27207591300248,
+    "raw": [
+     36.19049916201038,
+     38.27207591300248,
+     43.85219563099963
+    ],
+    "min": 36.19049916201038,
+    "max": 43.85219563099963
+   },
+   "before_app_crate_s": null,
+   "app_crate_s": null
+  },
+  {
+   "variant": "go",
+   "profile": null,
+   "seconds": {
+    "median": 98.31786651999573,
+    "raw": [
+     106.67067945399322,
+     98.31786651999573,
+     96.92501356999855
+    ],
+    "min": 96.92501356999855,
+    "max": 106.67067945399322
+   },
+   "before_app_crate_s": {
+    "median": 57.5,
+    "raw": [
+     66.7,
+     57.5,
+     57.3
+    ],
+    "min": 57.3,
+    "max": 66.7
+   },
+   "app_crate_s": {
+    "median": 14.7,
+    "raw": [
+     14.8,
+     14.4,
+     14.7
+    ],
+    "min": 14.4,
+    "max": 14.8
+   }
+  }
+ ]
+}
