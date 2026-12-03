@@ -1,0 +1,95 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.14kB done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 6.3s
+
+#5 [internal] load metadata for docker.io/library/golang:1.27.1-bookworm
+#5 DONE 6.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 126B done
+#6 DONE 0.0s
+
+#7 [builder 1/7] FROM docker.io/library/golang:1.27.1-bookworm@sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66
+#7 DONE 0.0s
+
+#8 [dataset 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 495.90kB done
+#9 DONE 0.0s
+
+#10 [builder 2/7] WORKDIR /src
+#10 CACHED
+
+#11 [builder 3/7] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [builder 4/7] RUN go mod download
+#12 CACHED
+
+#13 [builder 5/7] COPY . .
+#13 DONE 0.0s
+
+#14 [builder 6/7] RUN scripts/build-css.sh     && test -s public/css/app.css
+#14 40.64 ≈ tailwindcss v4.1.18
+#14 40.64 
+#14 40.71 Done in 65ms
+#14 DONE 41.1s
+
+#15 [builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/codice-fiscale-studio .
+#15 DONE 17.2s
+
+#16 [dataset 3/6] WORKDIR /app
+#16 CACHED
+
+#17 [dataset 5/6] COPY docker/istat-mirror-shim.py /usr/local/share/istat-mirror-shim.py
+#17 CACHED
+
+#18 [dataset 6/6] RUN unset OTEL_EXPORTER_OTLP_TRACES_ENDPOINT OTEL_EXPORTER_OTLP_ENDPOINT     && mkdir -p /app/storage/codicefiscale     && echo "dataset refresh: none"     && (python3 /usr/local/share/istat-mirror-shim.py 8099 "https://github.com/robertogallea/laravel-codicefiscale-showcase/releases/download/anpr-sources" & echo $! > /tmp/shim.pid)     && for i in $(seq 50); do python3 -c "import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()" 2>/dev/null && break; sleep 0.2; done     && codice-fiscale-studio codice-fiscale:update-places     && kill "$(cat /tmp/shim.pid)"     && test -s "/app/storage/codicefiscale/places.json"
+#18 CACHED
+
+#19 [runtime 4/8] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+#19 CACHED
+
+#20 [runtime 6/8] COPY --from=dataset --chown=app:app /app/storage ./storage
+#20 CACHED
+
+#21 [runtime 2/8] RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app
+#21 CACHED
+
+#22 [dataset 4/6] COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+#22 CACHED
+
+#23 [dataset 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#23 CACHED
+
+#24 [runtime 7/8] COPY docker/entrypoint.sh /usr/local/bin/entrypoint
+#24 CACHED
+
+#25 [runtime 3/8] WORKDIR /app
+#25 CACHED
+
+#26 [runtime 5/8] COPY --from=builder --chown=app:app /src/public ./public
+#26 CACHED
+
+#27 [runtime 8/8] RUN chmod +x /usr/local/bin/entrypoint     && mkdir -p storage/app storage/framework storage/logs     && chown -R app:app storage
+#27 CACHED
+
+#28 exporting to image
+#28 exporting layers done
+#28 writing image sha256:2546d356e55984410175a40b1f1f1abcf0da4797bc3200fad05bc1707574f95c 0.0s done
+#28 naming to docker.io/bench/go:a46a903 0.0s done
+#28 DONE 0.1s
++ docker build -t bench/go:a46a903 /home/roberto/code/laravel-php-vs-rust-benchmark/build/go-showcase
