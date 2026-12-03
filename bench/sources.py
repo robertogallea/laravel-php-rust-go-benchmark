@@ -58,6 +58,8 @@ class Lock:
         from .variants import get_variant
 
         v = get_variant(variant_name)
+        if v.image_of:
+            return self.image_tag(v.image_of)
         return f"{v.image_prefix}/{v.name}:{self.commits[v.source][:7]}"
 
     def sources_meta(self) -> dict:

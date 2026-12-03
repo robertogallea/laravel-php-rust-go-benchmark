@@ -1,5 +1,7 @@
 import pytest
 
+from bench.sources import Lock
+
 from bench.protocol import PROTOCOL, PROFILES, Cell, matrix
 from bench.variants import VARIANTS, get_variant
 from bench.workloads import WORKLOADS, get_workload, ready_workloads
@@ -105,3 +107,25 @@ def test_go_calculate_is_prepared_like_rust():
     from bench.workloads import CALCULATE_PREPARE, prepare_rust_calculate
 
     assert CALCULATE_PREPARE["go-showcase"] is prepare_rust_calculate
+
+
+def test_the_gomaxprocs1_diagnostic_is_defined_but_outside_the_default_matrix_and_the_figures():
+    from bench.figdata import label, variant_order
+    from bench.matrix import quick_groups
+    from bench.variants import DIAGNOSTIC_VARIANTS
+
+    d = get_variant("go-gomaxprocs1")
+    assert "go-gomaxprocs1" in DIAGNOSTIC_VARIANTS and "go-gomaxprocs1" not in VARIANTS
+    assert d.env == {**get_variant("go").env, "GOMAXPROCS": "1"} and d.image_of == "go" and d.source == "go-showcase"
+    assert "diagnostic" in label("go-gomaxprocs1").lower() and "GOMAXPROCS=1" in label("go-gomaxprocs1")
+    assert "go-gomaxprocs1" not in variant_order()
+    assert "go-gomaxprocs1" not in {c.variant for c in matrix()}
+    assert "go-gomaxprocs1" not in {g.variant for g in quick_groups()}
+    assert [c.variant for c in matrix(["go-gomaxprocs1"], ["home"], ["cpu1"], [10])] == ["go-gomaxprocs1"]
+
+
+def test_the_diagnostic_has_no_build_of_its_own():
+    from bench.runner import build_argv
+
+    with pytest.raises(ValueError, match="go"):
+        build_argv("go-gomaxprocs1", Lock(commits={"go-showcase": "a46a903" + "0" * 33}))

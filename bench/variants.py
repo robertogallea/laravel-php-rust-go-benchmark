@@ -29,6 +29,7 @@ class Variant:
     base_variant: str | None = None  # built on top of this variant's image (an overlay, see overlays/)
     overlay: str | None = None  # directory under overlays/ holding the Dockerfile
     label: str | None = None  # name in figures and tables; defaults to the variant name
+    image_of: str | None = None  # runs another variant's image (no build of its own), e.g. the same image with other env
 
 
 _PHP_DEPLOYED_ENV = {
@@ -135,8 +136,24 @@ VARIANTS = {
     ),
 }
 
+# Diagnostic variants: runnable by name (`bench run --variants go-gomaxprocs1`) but not part of VARIANTS, so the
+# default matrix, the quick groups and the figures never include them.
+DIAGNOSTIC_VARIANTS = {
+    # The pinned Go image with the Go scheduler limited to one P. Explains Go's tail latency under `--cpus=1`
+    # (see docs/go-gomaxprocs1.md). Not a tuning proposal: a diagnostic.
+    "go-gomaxprocs1": Variant(
+        name="go-gomaxprocs1",
+        label="Go (diagnostic, GOMAXPROCS=1)",
+        source="go-showcase",
+        port=10000,
+        image_of="go",
+        env={**VARIANTS["go"].env, "GOMAXPROCS": "1"},
+    ),
+}
+
+
 def get_variant(name: str) -> Variant:
     try:
-        return VARIANTS[name]
+        return VARIANTS.get(name) or DIAGNOSTIC_VARIANTS[name]
     except KeyError:
-        raise KeyError(f"unknown variant {name!r}; choose from {sorted(VARIANTS)}") from None
+        raise KeyError(f"unknown variant {name!r}; choose from {sorted({**VARIANTS, **DIAGNOSTIC_VARIANTS})}") from None
