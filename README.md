@@ -78,6 +78,12 @@ bench figures --dataset full-five
 
 The dataset takes the PHP and Rust records from `results/raw`, Go from `results/full-go`, statics from `results/static-five` and the Render tables from `results/render-go`.
 
+`--lang it` draws the same figures with Italian words and number formats and writes them beside the English ones as `headline.it.png`, `cover.it.jpg`, `ALT.it.md` and so on. The English files are never touched, and regenerating them gives byte-identical output.
+
+```sh
+bench figures --dataset full-five --lang it
+```
+
 ## Prerequisites
 
 - Linux with Docker and BuildKit.

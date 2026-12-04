@@ -6,6 +6,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from .lang import LANGS
 from .protocol import PROFILES, PROTOCOL, Cell, Protocol, matrix
 from .runner import Harness, build_argv, subprocess_runner
 from .sources import BUILD_ROOT, LOCK_PATH, ROOT, SOURCES, Lock, export_argv, resolve_lock
@@ -97,6 +98,8 @@ def build_parser() -> argparse.ArgumentParser:
     fg.add_argument("--dataset", choices=["quick", "full", "full-five"], required=True)
     fg.add_argument("--results", type=Path, default=ROOT / "results", help="results directory (raw/ or quick/raw/, static/, render/)")
     fg.add_argument("--out", type=Path, default=None, help="default: figures/<dataset>")
+    fg.add_argument("--lang", choices=LANGS, default="en",
+                    help="language of the words and numbers in the figures; Italian outputs are written beside the English ones as <name>.it.<ext>")
 
     c = sub.add_parser("chart", help="raw JSON -> PNG latency chart")
     c.add_argument("--workload", default="home", choices=list(WORKLOADS))
@@ -391,7 +394,7 @@ def main(argv=None) -> int:
         from .figures import build_figures
 
         out = args.out or FIGURES_DIR / args.dataset
-        for path in build_figures(args.dataset, results=args.results, out=out):
+        for path in build_figures(args.dataset, results=args.results, out=out, lang=args.lang):
             print("wrote", path)
     elif args.command == "chart":
         from .chart import render_latency_chart

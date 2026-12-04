@@ -5,6 +5,7 @@ Rendering lives in figures.py; everything here is pure so it can be tested witho
 
 import statistics
 
+from . import lang as L
 from .render import RENDER_SERVICES
 from .variants import VARIANTS, get_variant
 
@@ -23,23 +24,23 @@ def variant_order() -> list[str]:
     return [v for v in PRESENTATION_ORDER if v in VARIANTS] + [v for v in VARIANTS if v not in PRESENTATION_ORDER]
 
 
-def label(variant: str) -> str:
+def label(variant: str, lang: str = "en") -> str:
     v = get_variant(variant)
-    return v.label or v.name
+    return L.VARIANT_LABELS.get(L.check(lang), {}).get(variant) or v.label or v.name
 
 
 def _wl_key(w):
     return WORKLOAD_ORDER.index(w) if w in WORKLOAD_ORDER else len(WORKLOAD_ORDER)
 
 
-def fmt_rate(x: float) -> str:
-    return f"{x:,.0f}" if x >= 100 else f"{x:.1f}"
+def fmt_rate(x: float, lang: str = "en") -> str:
+    return L.number(f"{x:,.0f}" if x >= 100 else f"{x:.1f}", lang)
 
 
-def fmt_ms(ms: float) -> str:
+def fmt_ms(ms: float, lang: str = "en") -> str:
     if ms >= 100:
-        return f"{ms:,.0f}"
-    return f"{ms:.1f}" if ms >= 1 else f"{ms:.2f}"
+        return L.number(f"{ms:,.0f}", lang)
+    return L.number(f"{ms:.1f}" if ms >= 1 else f"{ms:.2f}", lang)
 
 
 def per_workload(rows, metric, *, profile, concurrency) -> dict:
@@ -112,98 +113,91 @@ def costs_table(images: dict, build: dict, cold: dict) -> dict:
     return out
 
 
-def _fmt_duration(s):
+def _fmt_duration(s, lang="en"):
     if s is None:
         return "n/a"
-    return f"{int(s // 60)} min {round(s % 60)} s" if s >= 60 else f"{s:.1f} s"
+    return L.t(lang, "minutes", m=int(s // 60), s=round(s % 60)) if s >= 60 else L.number(f"{s:.1f} s", lang)
 
 
-def images_table(costs: dict) -> str:
-    rows = ["| Variant | Stored size | Compressed (docker save, gzip) | Clean build | Cold start, 1 CPU | Cold start, 0.1 CPU |",
-            "|---|---|---|---|---|---|"]
+def images_table(costs: dict, lang: str = "en") -> str:
+    rows = ["| " + " | ".join(L.TEXT[L.check(lang)]["images_header"]) + " |", "|---|---|---|---|---|---|"]
     for v, c in costs.items():
-        mb = lambda k: f"{c[k]:.1f} MB" if k in c else "n/a"
-        sec = lambda k: f"{c[k]:.2f} s" if k in c else "n/a"
-        rows.append(f"| {label(v)} | {mb('image_mb')} | {mb('gzip_mb')} | {_fmt_duration(c.get('build_s'))} "
+        mb = lambda k: L.number(f"{c[k]:.1f} MB", lang) if k in c else "n/a"
+        sec = lambda k: L.number(f"{c[k]:.2f} s", lang) if k in c else "n/a"
+        rows.append(f"| {label(v, lang)} | {mb('image_mb')} | {mb('gzip_mb')} | {_fmt_duration(c.get('build_s'), lang)} "
                     f"| {sec('cold_cpu1_s')} | {sec('cold_free_s')} |")
     return "\n".join(rows) + "\n"
 
 
-def render_tables(cold: dict | None, warm: dict | None) -> str:
+def render_tables(cold: dict | None, warm: dict | None, lang: str = "en") -> str:
     parts = []
     if cold:
         by: dict = {}
         for r in cold["records"]:
             if r["cold"]:
                 by.setdefault(r["service"], []).append(r)
-        rows = ["| Service | Cold samples | First byte of `/up` after spin-down (median) | `/` right after (median) |",
-                "|---|---|---|---|"]
+        rows = ["| " + " | ".join(L.TEXT[L.check(lang)]["render_cold_header"]) + " |", "|---|---|---|---|"]
         for svc, rs in by.items():
             up = statistics.median(r["up"]["ttfb_s"] for r in rs)
             home = statistics.median(r["home"]["total_s"] for r in rs)
-            rows.append(f"| {SERVICE_LABELS.get(svc, svc)} | {len(rs)} | {up:.1f} s | {home * 1000:,.0f} ms |")
+            rows.append(f"| {SERVICE_LABELS.get(svc, svc)} | {len(rs)} | {L.number(f'{up:.1f}', lang)} s | {L.number(f'{home * 1000:,.0f}', lang)} ms |")
         parts.append("\n".join(rows))
     if warm:
         svcs = list(warm["summary"])
         wls = sorted({w for s in warm["summary"].values() for w in s}, key=_wl_key)
-        rows = ["| Workload | " + " | ".join(f"{SERVICE_LABELS.get(s, s)} median" for s in svcs) + " |",
+        rows = [f"| {L.t(lang, 'render_warm_first')} | " + " | ".join(L.t(lang, "render_warm_median", service=SERVICE_LABELS.get(s, s)) for s in svcs) + " |",
                 "|---|" + "---|" * len(svcs)]
         for w in wls:
-            cells = [f"{warm['summary'][s][w]['total_s']['median'] * 1000:,.0f} ms" if w in warm["summary"][s] else "n/a" for s in svcs]
+            cells = [f"{L.number(format(warm['summary'][s][w]['total_s']['median'] * 1000, ',.0f'), lang)} ms" if w in warm["summary"][s] else "n/a" for s in svcs]
             rows.append(f"| {w} | " + " | ".join(cells) + " |")
         parts.append("\n".join(rows))
     return "\n\n".join(parts) + ("\n" if parts else "")
 
 
-def provenance(records: list[dict]) -> str:
+def provenance(records: list[dict], lang: str = "en") -> str:
     runs = max(r["meta"]["run"] for r in records)
     window = max(r["meta"]["measured_s"] for r in records)
-    return f"median of {runs} run{'s' if runs != 1 else ''}, {window} s measured window"
+    return L.t(lang, "run_one" if runs == 1 else "run_many", n=runs, w=window)
 
 
-def alt_headline(data: dict, metric="req/s") -> str:
+def alt_headline(data: dict, metric=None, lang: str = "en") -> str:
+    unit = L.t(lang, "rate_unit")
     parts = []
     for w, vals in data.items():
-        parts.append(f"{w}: " + ", ".join(f"{label(v)} {fmt_rate(x)} req/s" for v, x in vals.items()))
-    return (f"Grouped bar chart on a log scale of throughput in {metric} per workload at one CPU and 10 connections. "
-            + "; ".join(parts) + ".")
+        parts.append(f"{w}: " + ", ".join(f"{label(v, lang)} {fmt_rate(x, lang)} {unit}" for v, x in vals.items()))
+    return L.t(lang, "alt_headline", unit=metric or unit) + "; ".join(parts) + "."
 
 
-def alt_scaling(series: dict, workload: str) -> str:
-    parts = [f"{label(v)} " + ", ".join(f"{fmt_rate(y)} at {x}" for x, y in pts) for v, pts in series.items()]
-    return (f"Line chart on a log scale of {workload} throughput in req/s against concurrency (connections), one CPU. "
-            + "; ".join(parts) + ".")
+def alt_scaling(series: dict, workload: str, lang: str = "en") -> str:
+    parts = [f"{label(v, lang)} " + ", ".join(L.t(lang, "alt_scaling_at", rate=fmt_rate(y, lang), conc=x) for x, y in pts)
+             for v, pts in series.items()]
+    return L.t(lang, "alt_scaling", workload=workload, unit=L.t(lang, "rate_unit")) + "; ".join(parts) + "."
 
 
-def alt_latency(p50: dict, p99: dict) -> str:
+def alt_latency(p50: dict, p99: dict, lang: str = "en") -> str:
     def part(d):
-        return "; ".join(f"{w}: " + ", ".join(f"{label(v)} {fmt_ms(x)} ms" for v, x in vals.items()) for w, vals in d.items())
-    return ("Two bar panels on a log scale of latency in milliseconds per workload at one CPU and 10 connections. "
-            f"Median (p50): {part(p50)}. 99th percentile (p99): {part(p99)}.")
+        return "; ".join(f"{w}: " + ", ".join(f"{label(v, lang)} {fmt_ms(x, lang)} ms" for v, x in vals.items()) for w, vals in d.items())
+    return L.t(lang, "alt_latency", p50=part(p50), p99=part(p99))
 
 
-def alt_free(rps: dict, p99: dict) -> str:
+def alt_free(rps: dict, p99: dict, lang: str = "en") -> str:
     def part(d, f, unit):
-        return "; ".join(f"{w}: " + ", ".join(f"{label(v)} {f(x)}{unit}" for v, x in vals.items()) for w, vals in d.items())
-    return ("Two bar panels on a log scale for the free-tier profile (0.1 CPU, 512 MB) at 10 connections. "
-            f"Throughput: {part(rps, fmt_rate, ' req/s')}. 99th percentile latency: {part(p99, fmt_ms, ' ms')}.")
+        return "; ".join(f"{w}: " + ", ".join(f"{label(v, lang)} {f(x, lang)}{unit}" for v, x in vals.items()) for w, vals in d.items())
+    return L.t(lang, "alt_free", rps=part(rps, fmt_rate, " " + L.t(lang, "rate_unit")), p99=part(p99, fmt_ms, " ms"))
 
 
-def alt_memory(mem: dict) -> str:
-    parts = [f"{label(v)} idle {m['idle']:.0f} MiB, mean under load {m['mean']:.0f} MiB, peak {m['peak']:.0f} MiB" for v, m in mem.items()]
-    return ("Grouped bar chart of anonymous memory in MiB per variant at one CPU: idle after start, then mean and peak under "
-            "10-connection load (the highest of the workloads). " + "; ".join(parts) + ".")
+def alt_memory(mem: dict, lang: str = "en") -> str:
+    parts = [L.t(lang, "alt_memory_part", label=label(v, lang), idle=f"{m['idle']:.0f}", mean=f"{m['mean']:.0f}", peak=f"{m['peak']:.0f}")
+             for v, m in mem.items()]
+    return L.TEXT[L.check(lang)]["alt_memory"] + "; ".join(parts) + "."
 
 
-def alt_costs(costs: dict) -> str:
+def alt_costs(costs: dict, lang: str = "en") -> str:
     def part(key, f):
-        return ", ".join(f"{label(v)} {f(c[key])}" for v, c in costs.items() if key in c)
-    return ("Three horizontal bar panels per variant. Image size: " + part("image_mb", lambda x: f"{x:.1f} MB")
-            + ". Clean build time: " + part("build_s", lambda x: f"{x:.0f} s")
-            + " (the tuned image includes the deployed build it sits on). Local cold start to the first page at one CPU: "
-            + part("cold_cpu1_s", lambda x: f"{x:.2f} s") + ".")
+        return ", ".join(f"{label(v, lang)} {L.number(f(c[key]), lang)}" for v, c in costs.items() if key in c)
+    return L.t(lang, "alt_costs", image=part("image_mb", lambda x: f"{x:.1f} MB"), build=part("build_s", lambda x: f"{x:.0f} s"),
+               cold=part("cold_cpu1_s", lambda x: f"{x:.2f} s"))
 
 
-RENDER_CAPTION = ("Cold start is mostly platform time: instance scheduling, image pull and boot. "
-                  "Render builds the PHP service from a Dockerfile, and the Rust and Go services are pulled from GHCR. "
-                  "Latencies are curl timings from one probe location over the internet (one new connection per request).")
+RENDER_CAPTIONS = {lang: L.TEXT[lang]["render_caption"] for lang in L.LANGS}
+RENDER_CAPTION = RENDER_CAPTIONS["en"]
